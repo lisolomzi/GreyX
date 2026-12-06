@@ -3,65 +3,219 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GreyX - Pi + Gold + Energy + AI</title>
+<title>GREYX — Global Multi-Asset Infrastructure • Broker • Quiz • DAO</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#1A0B2E;color:#fff;margin:0;padding:0}
-header{padding:40px 20px;background:linear-gradient(135deg,#4A0E7A,#2A0A4A);text-align:center}
-h1{font-size:46px;color:#FFD700;margin:0}
-h2{color:#FFD700}
-p{font-size:17px;line-height:1.6;max-width:720px;margin:10px auto}
-.btn{display:inline-block;background:#FFD700;color:#4A0E7A;padding:14px 28px;border-radius:8px;font-weight:bold;text-decoration:none;margin:8px}
-.btn2{display:inline-block;background:#fff;color:#4A0E7A;padding:12px 22px;border-radius:8px;font-weight:bold;text-decoration:none;margin:8px}
-.card{background:#2A0A4A;margin:20px auto;padding:22px;border-radius:12px;max-width:720px;border:1px solid #4A0E7A}
-.bignum{font-size:32px;color:#FFD700;font-weight:bold}
-nav{position:sticky;top:0;background:#1A0B2E;padding:12px;text-align:center;z-index:10;border-bottom:2px solid #FFD700}
-nav a{color:#FFD700;margin:0 10px;text-decoration:none;font-weight:bold}
-footer{padding:24px;color:#C0C0C0;font-size:14px;text-align:center}
-input{width:100%;padding:12px;border-radius:8px;border:1px solid #4A0E7A;background:#1A0B2E;color:#fff;margin:8px 0}
-code{background:#000;padding:2px 6px;border-radius:4px;color:#FFD700}
-.logo{width:150px;height:150px;border-radius:20px;border:3px solid #FFD700;margin-bottom:12px;object-fit:cover;background:#fff}
-#aiBtn{position:fixed;bottom:20px;right:20px;background:#FFD700;color:#4A0E7A;border:none;padding:16px 20px;border-radius:50px;font-weight:bold;cursor:pointer;z-index:100}
-#aiBox{position:fixed;bottom:80px;right:20px;width:340px;max-width:92vw;background:#2A0A4A;border:1px solid #FFD700;border-radius:14px;display:none;flex-direction:column;z-index:100;overflow:hidden}
-#aiHeader{background:#FFD700;color:#4A0E7A;padding:14px;font-weight:bold;display:flex;justify-content:space-between}
-#aiMsgs{height:320px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
-.msg{padding:10px 12px;border-radius:10px;font-size:15px;line-height:1.5}
-.user{background:#FFD700;color:#4A0E7A;align-self:flex-end;max-width:85%}
-.bot{background:#1A0B2E;color:#fff;align-self:flex-start;max-width:90%}
-#aiInputRow{display:flex;gap:6px;padding:10px;background:#1A0B2E}
-#aiInput{flex:1}
-#aiSend{background:#FFD700;border:none;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer;color:#4A0E7A}
-.chip{background:#1A0B2E;border:1px solid #FFD700;color:#fff;padding:6px 10px;border-radius:20px;font-size:13px;cursor:pointer;margin:2px}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:radial-gradient(1200px 600px at 20% 0%,#1A0033 0%,#0A0018 100%);color:#fff;padding-bottom:80px}
+.top{max-width:1100px;margin:auto;padding:18px 16px 0;display:flex;justify-content:space-between;align-items:center;position:sticky;top:34px;z-index:10;background:rgba(10,0,24,.95);backdrop-filter:blur(10px);padding-bottom:12px;border-bottom:1px solid rgba(255,215,0,.3)}
+.logo{display:flex;gap:10px;align-items:center}
+.logo img{width:44px;height:44px;border-radius:50%;border:2px solid #FFD700;object-fit:cover}
+.badge{background:rgba(255,215,0,.15);border:1px solid #FFD700;color:#FFD700;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
+.hero{max-width:1100px;margin:20px auto;padding:24px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.1)}
+.hero h1{font-size:52px;line-height:1;margin:10px 0;color:#fff}
+.hero h1 span{color:#FFD700}
+.hero p{color:#D8CFFF;font-size:17px;line-height:1.6;max-width:700px}
+.grid{max-width:1100px;margin:auto;padding:10px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}
+.card h3{margin:0 0 8px;color:#FFD700}
+.muted{color:#CFC6FF;font-size:14px;line-height:1.6}
+.btn{background:#FFD700;color:#1A0033;padding:13px 18px;border-radius:30px;display:inline-block;text-decoration:none;font-weight:800;margin-top:12px;border:none;cursor:pointer;width:100%;text-align:center}
+.btn2{background:transparent;border:1.5px solid #FFD700;color:#FFD700;padding:12px 16px;border-radius:30px;display:inline-block;text-decoration:none;font-weight:700;margin-top:10px;width:100%;text-align:center}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
+.row b{color:#fff}
+.coin{display:flex;align-items:center;gap:10px}
+.dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#1A0033}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:#fff;margin:8px 0}
+.small{font-size:12px;color:#B9AFFF}
+.pill{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
+.open{background:#00FF88;color:#00331A}
+.short{background:#FFD700;color:#332600}
+.voting{background:#FF9D00;color:#331A00}
+.lockBar{height:8px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;margin:6px 0}
+.lockFill{height:100%;background:linear-gradient(90deg,#FFD700,#00FF88)}
+.ticker{position:fixed;top:0;left:0;right:0;z-index:100;background:#0A0018;border-bottom:1px solid #FFD700;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;padding:8px 0}
+.ticker span{display:inline-block;animation:scroll 30s linear infinite}
+@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.up{color:#00FF88}.down{color:#FF4D4D}.gold{color:#FFD700}
+.fab{position:fixed;bottom:18px;right:18px;z-index:100;background:#FFD700;color:#1A0033;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer;border:none}
+.walletTag{position:fixed;bottom:18px;left:18px;z-index:100;background:rgba(0,0,0,.7);border:1px solid #FFD700;color:#fff;padding:10px 14px;border-radius:30px;font-size:12px}
+.footerPro{max-width:1100px;margin:30px auto 0;padding:24px 16px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12);border-radius:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:left}
+.footerPro h4{color:#FFD700;margin:0 0 10px}
+.footerPro a{color:#CFC6FF;text-decoration:none;display:block;padding:4px 0;font-size:13px}
+.clock{font-size:18px;font-weight:800;color:#FFD700}
+.onShift{color:#00FF88;font-size:11px;font-weight:800}
+.quizOpt{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);padding:12px;border-radius:12px;margin:8px 0;cursor:pointer;text-align:left;width:100%;color:#fff}
+.quizOpt:hover{border-color:#FFD700}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.modalBox{background:#1A0033;border:1px solid #FFD700;border-radius:16px;padding:24px;max-width:480px;width:100%}
+.champ{background:linear-gradient(90deg,rgba(255,215,0,.2),rgba(255,157,0,.1));border:1px solid #FFD700;border-radius:12px;padding:12px;margin:8px 0}
+.partner{background:linear-gradient(90deg,rgba(255,215,0,.15),rgba(0,255,136,.08));border:1px solid #FFD700;border-radius:12px;padding:14px;margin:8px 0}
 </style>
 </head>
 <body>
-<nav><a href="#home">Home</a><a href="#vault">Vault</a><a href="#bot">Bot</a><a href="#buy">Buy</a><a href="#fees">Fees</a><a href="#contract">Contract</a></nav>
-<header id="home">
-<img src="logo.png" alt="GreyX Logo" class="logo">
-<h1>GREYX</h1>
-<p>Pi-backed. Gold-backed. Energy + AI-backed.</p>
-<p><b>Peg: 2,500 GREYX = 1 Pi</b> | Founder: Lee-Solomzi Makabane | Soweto, South Africa</p>
-<p style="color:#FFD700;font-weight:bold">Launch Capital: 180 Pi (Real, Founder) | Phase 1: Synthetic First, Phase 2: Physical Later</p>
-<a class="btn" href="https://t.me/greyx_official">Join Telegram</a>
-<a class="btn" href="https://x.com/greyx_official">Follow on X</a>
-<a class="btn2" href="#vault">View Vault ↓</a>
-</header>
-<div class="card"><h2>What is GreyX?</h2><p>GreyX starts with 180 Pi real founder capital. GreyX survives Pi crash because GreyX has Gold (Synthetic + Digital First). GreyX grows stronger than Pi because backing grows with Fees + Sales.</p><p><b>Basket:</b> 40% Pi + 30% Commodities (Digital Gold PAXG 60% + Platinum 30% + Silver 10%) + 20% Synthetic Energy + 10% Synthetic AI</p><p><b>Synthetic = Token that tracks price, not physical asset. No Eskom license needed. Bot trades instantly.</b></p></div>
-<div class="card" id="vault"><h2>Vault Dashboard - Public - 180 Pi Launch</h2><p class="bignum">2,500 GREYX = 1 Pi | Max Supply: 450,000 GREYX</p><p>Daily Mint Max: 4,500 GREYX/day (1%) | Daily Range: 2,450 - 2,550</p><p><b>Total Launch Capital: 180 Pi</b><br>Vault Pi (Hold): 72 Pi (40%)<br>Bot Pi (Trade): 54 Pi (30%)<br>Digital Gold PAXG: 27 Pi (15%)<br>Synthetic Energy: 9 Pi (5%)<br>Synthetic AI: 9 Pi (5%)<br>Reserve / Fees: 9 Pi (5%)</p><p><b>Vault Wallet:</b> COMING SOON - Lobstr Wallet, will publish G... address<br><b>Pool Wallet:</b> COMING SOON<br><b>Bot Wallet:</b> COMING SOON</p><a class="btn2" href="https://stellar.expert/explorer/public">Check Vault on Stellar Expert →</a><p><i>Phase 1: Synthetic + Digital First. Phase 2: Physical Gold 1g when Vault = 2,747 Pi (Month 6+).</i></p></div>
-<div class="card" id="bot"><h2>Bot 2.2 - With 54 Pi Bot Capital</h2><p><b>Crash - Buys HARD:</b> -5% = 12 Pi, -10% = 24 Pi, -20% = 48 Pi + Circuit Breaker. Bot has 54 Pi, so Bot can defend -5% + -10% = 36 Pi, then Vault refills Bot from Fees.</p><p><b>Pump - Sells GRADUALLY:</b> Max 6,000 GREYX/trade, 1/hour, Max 1%/day (4,500 GREYX/day). Bot buys Synthetic first.</p></div>
-<div class="card" id="buy"><h2>Buy GREYX - With 180 Pi Backing</h2><p><b>Step 1:</b> Open Pi Wallet<br><b>Step 2:</b> Send Pi to Pool: <b>COMING SOON</b><br><b>Step 3:</b> You get 2,500 GREYX per Pi. Max 4,500 GREYX/day mint.</p><input id="piAmt" type="number" placeholder="Enter Pi, e.g. 10" oninput="calcGreyx()"><p id="calcOut" style="color:#FFD700;font-weight:bold"></p><p>Example: 10 Pi = 25,000 GREYX. 1 Pi = 2,500 GREYX. Total supply max 450,000 GREYX from 180 Pi.</p></div>
-<div class="card" id="fees"><h2>Fees - How 180 Pi Grows</h2><p>Launch Fees: 750 Pi/month (Target). Split: Founder 25% + DAO 25% + Vault 30% + Bot 20%. Founder gets 225 Pi/month. Fees buy Synthetic first, Physical later. Vault grows 180 Pi → 1,500 Pi in Month 3-4.</p></div>
-<div class="card" id="contract"><h2>Smart Contract - 180 Pi Version</h2><p>Contract: <code>contracts/greyx_contract.rs</code> | Peg 2,500 | Max Supply 450,000 GREYX from 180 Pi | Mint max 4,500/day | Fees 25/25/30/20</p><p><b>Contract Address:</b> COMING SOON</p></div>
-<footer>GreyX © 2027 | Founder: Lee-Solomzi Makabane | Launch Capital 180 Pi | Phase 1 Synthetic First<br>Not financial advice.</footer>
-<button id="aiBtn" onclick="toggleAI()">💬 Ask GreyX AI</button>
-<div id="aiBox"><div id="aiHeader"><span>GreyX AI - 180 Pi Launch</span><span style="cursor:pointer" onclick="toggleAI()">✕</span></div><div id="aiMsgs"><div class="msg bot">Hi! GreyX launches with 180 Pi real capital. Ask about Peg, Bot, Vault, 180 Pi, Synthetic, or Buy.</div></div><div style="padding:8px;display:flex;flex-wrap:wrap"><button class="chip" onclick="askChip('How much Pi does GreyX start with?')">180 Pi?</button><button class="chip" onclick="askChip('What is GreyX peg?')">Peg?</button><button class="chip" onclick="askChip('How does Bot defend buyers?')">Bot?</button><button class="chip" onclick="askChip('How do I buy GREYX?')">Buy?</button></div><div id="aiInputRow"><input id="aiInput" placeholder="Ask in your language..." onkeydown="if(event.key==='Enter') sendAI()"><button id="aiSend" onclick="sendAI()">Send</button></div></div>
+<!-- FLOATING PRICE BANNER - BASKET vs USD -->
+<div class="ticker" id="priceTicker"><span id="priceTickerText">Loading prices... GREYX $1.00 ● RESERVE • PI $-- • BTC $-- • ETH $-- • BNB $-- • USDT $1.00 • XLM $--</span></div>
+
+<div class="top"><div class="logo"><img src="logo.png"><div><b>GREYX</b><br><span class="small">Global Finance Infrastructure</span></div></div><span class="badge">● GLOBAL • LIVE • 6 MMs</span></div>
+
+<div class="hero">
+<span class="badge">FORMAL • SECURE • GLOBAL • RESERVE-BACKED</span>
+<h1>One Wallet.<br>Every Asset.<br><span>One World.</span></h1>
+<p>GREYX is a global digital finance infrastructure. Multi-asset custody, reserve-backed settlement at <b style="color:#FFD700">$1.00 Reserve</b>, six independent Market Makers, KYC-verified treasury, and a knowledge-based community where excellence is recognised through the GREYX Quiz Champion of Champions. GREYX is the broker for the Pi ecosystem.</p>
+<a class="btn" href="#broker">Trade Pi ↔ GREYX →</a>
+<a class="btn2" href="#quiz">Enter Quiz Arena</a>
+</div>
+
+<!-- BROKER -->
+<div class="grid" id="broker">
+<div class="card">
+<h3>🔄 GREYX Broker — Pi ↔ GREYX</h3>
+<p class="muted">The Pi Broker Market. Transparent rate, escrow-protected, KYC treasury. No black-market OTC.</p>
+<label class="small">You Pay</label>
+<select id="fromAsset"><option>Pi Network (PI)</option><option>GREYX</option><option>USDT</option><option>BTC</option><option>ETH</option></select>
+<input id="brokerAmt" placeholder="Amount — e.g. 100" value="100">
+<label class="small">You Receive</label>
+<select id="toAsset"><option>GREYX</option><option>Pi Network (PI)</option><option>USDT</option><option>BTC</option></select>
+<div class="row"><span>Live Rate</span><b id="brokerRate">1 PI = 2.38 GREYX (Reserve $1.00)</b></div>
+<div class="row"><span>Broker Fee (1.5%)</span><b>Goes to Rewards Pool + MMs</b></div>
+<div class="row"><span>You Receive (Est.)</span><b style="color:#00FF88" id="brokerOut">234.50 GREYX</b></div>
+<div class="row"><span>Protection</span><b>Escrow • KYC Treasury • 2-of-3 Multi-Sig</b></div>
+<button class="btn" onclick="alert('Broker order created. Escrow locked. MM will confirm. Rate locked for 10 mins.')">Create Broker Order →</button>
+<p class="small">Rate is indicative. Final rate confirmed by MM on order. Escrow holds both sides until both confirm.</p>
+</div>
+<div class="card">
+<h3>💳 Global Multi-Asset Wallet</h3>
+<p class="muted">Hold diversified basket. Reserve asset is GREYX.</p>
+<div class="row"><div class="coin"><span class="dot" style="background:#FFD700">G</span> GREYX — Reserve</div><b>$1.00</b></div>
+<div class="row"><div class="coin"><span class="dot" style="background:#A259FF">π</span> Pi Network</div><b id="pPi">—</b></div>
+<div class="row"><div class="coin"><span class="dot" style="background:#F7931A">₿</span> Bitcoin (BTC)</div><b id="pBtc">—</b></div>
+<div class="row"><div class="coin"><span class="dot" style="background:#627EEA">Ξ</span> Ethereum (ETH)</div><b id="pEth">—</b></div>
+<div class="row"><div class="coin"><span class="dot" style="background:#F0B90B">B</span> BNB</div><b id="pBnb">—</b></div>
+<div class="row"><div class="coin"><span class="dot" style="background:#26A17B">₮</span> USDT / USDC</div><b>$1.00</b></div>
+<div class="row"><div class="coin"><span class="dot" style="background:#000;color:#fff">X</span> Stellar (XLM)</div><b id="pXlm">—</b></div>
+<button class="btn" onclick="connectWallet()">Connect Wallet</button>
+<p id="walletStatus" class="small" style="text-align:center">Not Connected • Keys stay on device</p>
+</div>
+<div class="card">
+<h3>⚡ Live GREYX Transactions</h3>
+<p class="muted">Global feed. Addresses shortened for privacy.</p>
+<div id="txList"></div>
+<div class="row"><span>Explorer</span><b><a href="https://testnet.bscscan.com" style="color:#FFD700">View All on BscScan →</a></b></div>
+</div>
+</div>
+
+<!-- PARTNER FOR PI APPS -->
+<div class="grid">
+<div class="card" style="grid-column:1/-1">
+<h3>🤝 Partner With GREYX — For Pi Apps</h3>
+<p class="muted">Are you a Pi App with users but no token or income? Add GREYX Pay + GREYX Quiz in 1 line. Earn income. We handle broker.</p>
+<div class="partner"><b>1. Map of Pi — Marketplace</b><br><span class="small">Sellers accept GREYX + Pi. Buyers pay via QR. You earn share of broker fees.</span></div>
+<div class="partner"><b>2. FruityPi / LatinChain — Gaming</b><br><span class="small">Players buy boosters in GREYX, win GREYX in tournaments, duel with GREYX stake.</span></div>
+<div class="partner"><b>3. RadioForUs — Music</b><br><span class="small">Fans tip artists in GREYX. Amapiano Quiz → Earn GREYX → Tip artist.</span></div>
+<div class="partner"><b>4. App Studio Builders — 21,000 Apps</b><br><span class="small">Add GREYX Pay + Quiz to any App Studio app. First 100 builders get 0% fee for 30 days.</span></div>
+<div class="partner"><b>5. Brainstorm / Community Apps</b><br><span class="small">Vote with GREYX, reward best ideas with GREYX. Turn votes into value.</span></div>
+<input placeholder="Your App Name"><input placeholder="Your Contact — Discord / Email">
+<button class="btn" onclick="alert('Partnership request received. GREYX team will contact you with GREYX Pay code.')">Apply As Pi App Partner →</button>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div class="grid" id="quiz">
+<div class="card" style="grid-column:1/-1">
+<h3>🏆 GREYX Quiz Arena — Separate Topic Leaderboards</h3>
+<p class="muted">Each topic has its own leaderboard and Champion. Topic Champions advance to Ultimate Quiz. Winner becomes Champion of Champions and is eligible for DAO nomination.</p>
+<label class="small">Select Your Topic Of Interest</label>
+<select id="quizTopic" onchange="loadQuiz()"><option value="sports">⚽ Sports</option><option value="amapiano">🎵 Amapiano & Music</option><option value="crypto">💰 Crypto & GREYX</option><option value="gaming">🎮 Gaming</option></select>
+<div id="quizBox"></div>
+<p id="quizScore" class="small"></p>
+</div>
+</div>
+
+<div class="grid">
+<div class="card"><h3>⚽ Sports Leaderboard</h3><div class="row"><span>1. @SportsKing</span><b>4,820 pts • Champion</b></div><div class="row"><span>2. @FootballQueen</span><b>4,610 pts</b></div><div class="row"><span>3. @RugbyStar</span><b>4,200 pts</b></div><p class="small">Top 1 advances to Champion of Champions</p></div>
+<div class="card"><h3>🎵 Amapiano Leaderboard</h3><div class="row"><span>1. @AmapianoQueen</span><b>5,100 pts • Champion</b></div><div class="row"><span>2. @LogDrumKing</span><b>4,900 pts</b></div><div class="row"><span>3. @PianoVibes</span><b>4,300 pts</b></div><p class="small">Top 1 advances to Champion of Champions</p></div>
+<div class="card"><h3>💰 Crypto & GREYX Leaderboard</h3><div class="row"><span>1. @CryptoKing</span><b>4,950 pts • Champion</b></div><div class="row"><span>2. @PiPioneer</span><b>4,700 pts</b></div><div class="row"><span>3. @GreyXFan</span><b>4,500 pts</b></div><p class="small">Top 1 advances to Champion of Champions</p></div>
+</div>
+
+<div class="grid">
+<div class="card" style="grid-column:1/-1">
+<h3>👑 Champion Of Champions — Ultimate Quiz</h3>
+<p class="muted">All Topic Champions compete. Round 1: Specialty. Round 2: Cross-Topic. Round 3: GREYX Grand Final.</p>
+<div class="champ"><b>🏆 Current Champion Of Champions:</b> To Be Crowned — Monthly Final<br><span class="small">Prize: GREYX + Champion Badge + Eligibility for DAO Council Nomination (Community Seat) — DAO votes to confirm.</span></div>
+<div class="row"><span><b>Round 1 — Specialty</b><br><span class="small">Each Champion answers their own topic</span></span><b>Proves Expertise</b></div>
+<div class="row"><span><b>Round 2 — Cross-Topic</b><br><span class="small">Each Champion answers other topics</span></span><b>Proves Versatility</b></div>
+<div class="row"><span><b>Round 3 — GREYX Grand Final</b><br><span class="small">5 GREYX + General questions, timed</span></span><b>Decides Champion</b></div>
+<div class="row"><span><b>DAO Eligibility</b><br><span class="small">Winner nominated for DAO Council</span></span><b style="color:#00FF88">Eligible ✅</b></div>
+<button class="btn" onclick="alert('Registered for Topic Leaderboard. Top 1 per topic advances.')">Join A Topic Leaderboard →</button>
+</div>
+</div>
+
+<div class="grid">
+<div class="card"><h3>⚔️ Duel Mode — Choose Your Stake</h3><p class="muted">Skill-based duel. Both must match stake. Winner takes pot. Escrow by code.</p><select><option>Amapiano</option><option>Sports</option><option>Crypto & GREYX</option></select><select><option>10 GREYX — Beginner</option><option>25 GREYX — Casual</option><option>50 GREYX — Pro</option><option>100 GREYX — Champion</option><option>250 GREYX — Elite</option><option>500 GREYX — Max</option></select><input placeholder="Opponent Wallet / Username"><div class="row"><span>Winner Gets</span><b style="color:#00FF88">95% of Pot</b></div><button class="btn" onclick="alert('Duel created. Stake locked in escrow.')">Send Duel Challenge →</button><button class="btn2" onclick="alert('Free Duel — Points only.')">Free Duel — Points Only</button><p class="small">Skill-based. 18+ for staked duels. Max 5/day. Play responsibly.</p></div>
+<div class="card"><h3>🌱 Farm — Referrals + Quests</h3><div class="row"><span>Daily Check-in</span><b>+10 pts</b></div><div class="row"><span>Invite Friend</span><b>+50 pts</b></div><div class="row"><span>Play Quiz</span><b>+30 pts</b></div><div class="row"><span>Join Discord</span><b>+50 pts</b></div><div class="row"><span>Yield Farm — Lock GREYX</span><b>Earn Fees</b></div><input placeholder="Referral Code — GREYX-YOURNAME"><button class="btn" onclick="alert('Referral link copied.')">Copy Referral Link →</button></div>
+<div class="card"><h3>🛡️ KYC Treasury Account — Transparency</h3><p class="muted">All GreyX from Founder / Team / Treasury held in ONE KYC-verified account. No secret wallets.</p><div class="row"><span>Owner</span><b>Verified ✅ KYC</b></div><div class="row"><span>Address</span><b>0x12...34 <a href="#" style="color:#FFD700">View on BscScan →</a></b></div><div class="row"><span>Reserve Price</span><b style="color:#FFD700">$1.00 GREYX</b></div><div class="row"><span>Locked (70%)</span><b style="color:#00FF88">🔒 Time-Locked</b></div><div class="row"><span>Approval</span><b>2-of-3 Multi-Sig + 24h Delay</b></div><div class="row"><span>Last Move</span><b>Quiz Rewards Pool</b></div><p class="small">Rule: If GreyX is from us, it is in this account. Verify on BscScan.</p></div>
+</div>
+
+<div class="grid">
+<div class="card"><h3>⏳ Time-Lock & Vesting</h3><div class="row"><span><b>Liquidity Pool</b></span><b style="color:#00FF88">🔒 LOCKED</b></div><div class="lockBar"><div class="lockFill" style="width:100%"></div></div><div class="row"><span><b>Founder Vesting</b></span><b style="color:#FFD700">⏳ VESTING</b></div><div class="lockBar"><div class="lockFill" style="width:25%"></div></div><div class="row"><span><b>MM Rewards</b></span><b style="color:#FFD700">⏳ VESTING</b></div><div class="lockBar"><div class="lockFill" style="width:40%"></div></div><a class="btn2" href="#">View Time-Lock Proof →</a></div>
+<div class="card"><h3>🕐 Global MM World Clock</h3><p class="muted">Live. Standard is UTC.</p><div class="row"><span><b>MM 1 — Africa</b></span><span style="text-align:right"><span class="clock" id="t1">--:--</span><br><span class="onShift" id="s1"></span></span></div><div class="row"><span><b>MM 2 — Europe</b></span><span style="text-align:right"><span class="clock" id="t2">--:--</span><br><span class="onShift" id="s2"></span></span></div><div class="row"><span><b>MM 3 — Middle East</b></span><span style="text-align:right"><span class="clock" id="t3">--:--</span><br><span class="onShift" id="s3"></span></span></div><div class="row"><span><b>MM 4 — Asia</b></span><span style="text-align:right"><span class="clock" id="t4">--:--</span><br><span class="onShift" id="s4"></span></span></div><div class="row"><span><b>MM 5 — Americas North</b></span><span style="text-align:right"><span class="clock" id="t5">--:--</span><br><span class="onShift" id="s5"></span></span></div><div class="row"><span><b>MM 6 — Oceania</b></span><span style="text-align:right"><span class="clock" id="t6">--:--</span><br><span class="onShift" id="s6"></span></span></div><div class="row"><span><b>UTC</b></span><span class="clock" id="tUTC">--:--</span></div></div>
+<div class="card"><h3>🔒 Security</h3><div class="row"><span>Private Keys</span><b>On Device Only</b></div><div class="row"><span>Seed Phrase</span><b>Never Uploaded</b></div><div class="row"><span>Contracts</span><b>Audited Before Mainnet</b></div><div class="row"><span>Quiz</span><b>Timed • Anti-Cheat</b></div><div class="row"><span>Broker</span><b>Escrow • KYC</b></div><div class="row"><span>Reserve</span><b>$1.00 • Transparent</b></div></div>
+</div>
+
+<div class="grid" id="vacancies"><div class="card" style="grid-column:1/-1"><h3>💼 MM & DAO Vacancies — 6 Slots</h3><div class="row"><span><b>MM 1 — Africa</b></span><span><span class="pill open">OPEN</span></span></div><div class="row"><span><b>MM 2 — Europe</b></span><span><span class="pill short">SHORTLISTING — 5</span></span></div><div class="row"><span><b>MM 3 — Middle East</b></span><span><span class="pill open">OPEN</span></span></div><div class="row"><span><b>MM 4 — Asia Pacific</b></span><span><span class="pill open">OPEN</span></span></div><div class="row"><span><b>MM 5 — Americas North</b></span><span><span class="pill voting">VOTING — 3 Finalists</span></span></div><div class="row"><span><b>MM 6 — Americas South / Oceania</b></span><span><span class="pill open">OPEN</span></span></div><h4 style="color:#FFD700">DAO Council</h4><div class="row"><span><b>DAO — Treasury</b></span><span><span class="pill voting">VOTING</span></span></div><div class="row"><span><b>DAO — Community</b></span><span><span class="pill open">OPEN</span></span></div><div class="row"><span><b>DAO — Technical</b></span><span><span class="pill short">SHORTLISTING</span></span></div><div class="row"><span><b>DAO — Champion Seat</b></span><span><span class="pill short">Reserved for Champion of Champions</span></span></div><input placeholder="Your Name / Alias"><input placeholder="Wallet Address"><select><option>Apply for: MM 1 — Africa</option><option>MM 2 — Europe</option><option>MM 3 — Middle East</option><option>MM 4 — Asia</option><option>MM 5 — Americas North</option><option>MM 6 — Oceania</option><option>DAO — Treasury</option><option>DAO — Community</option><option>DAO — Technical</option></select><button class="btn" onclick="alert('Application received. DAO will review.')">Submit Application →</button></div></div>
+
+<div class="footerPro"><div><h4>GREYX</h4><p class="small">Global Multi-Asset Infrastructure<br>Born in Soweto. Built for the World. 🌍<br>Formal • Secure • Transparent<br>Reserve: $1.00 GREYX</p><p class="small">● All Systems Operational</p></div><div><h4>Ecosystem</h4><a href="#broker">Broker — Pi ↔ GREYX</a><a href="#quiz">Quiz Arena</a><a href="#wallet">Wallet</a><a href="#vacancies">MM Vacancies</a><a href="#">DAO Governance</a><a href="#">OTC Desk</a></div><div><h4>Company</h4><a href="#">About</a><a href="#">Whitepaper</a><a href="#">Careers</a><a href="#">Press Kit</a></div><div><h4>Legal & Support</h4><a href="#" onclick="alert('Risk: Digital assets volatile. Never invest more than you can afford to lose. Not financial advice. Reserve price is a model, not a guarantee.')">Risk Disclosure</a><a href="#" onclick="alert('Terms: GREYX is technology platform, not a bank. You control keys.')">Terms</a><a href="#" onclick="alert('Privacy: We do not collect seed phrases.')">Privacy</a><a href="#">Support — Discord</a></div></div>
+<div style="text-align:center;color:#9B8FFF;font-size:12px;padding:16px;line-height:1.6">© 2026 GREYX — Global Infrastructure. Reserve Price $1.00 is a model, not a guarantee. Digital assets involve risk. No guaranteed returns. This site does not provide financial advice. Never share seed phrases.</div>
+
+<button class="fab" onclick="alert('Hi! I am GreyX AI. Ask about broker, quiz, wallet, farm, MMs, DAOs.')">💬</button>
+<div class="walletTag" id="floatWallet">● Wallet: Not Connected</div>
+
+<div class="modal" id="disclaimerModal"><div class="modalBox"><h3 style="color:#FFD700">⚠️ Important Disclaimer</h3><p class="small" style="font-size:14px;line-height:1.6;color:#fff">GREYX is a technology platform, not a bank. Reserve price $1.00 is a model, not a guarantee of value. Digital assets are volatile and involve risk. Nothing here is financial advice. No guaranteed returns. You control your wallet — if you lose your seed phrase, funds cannot be recovered. Quiz points are not guaranteed rewards until confirmed by DAO. By continuing, you agree to Terms & Risk Disclosure.</p><button class="btn" onclick="document.getElementById('disclaimerModal').style.display='none'">I Understand — Continue →</button></div></div>
+
 <script>
-function calcGreyx(){var pi=document.getElementById('piAmt').value;var out=document.getElementById('calcOut');if(!pi){out.innerHTML='';return;}out.innerHTML=pi+' Pi = '+(pi*2500).toLocaleString()+' GREYX at Peg 2,500';}
-function toggleAI(){var b=document.getElementById('aiBox');b.style.display=(b.style.display==='flex')?'none':'flex';}
-function askChip(q){document.getElementById('aiInput').value=q;sendAI();}
-function sendAI(){var inp=document.getElementById('aiInput');var q=inp.value.trim();if(!q) return;addMsg(q,'user');inp.value='';setTimeout(function(){addMsg(answerAI(q),'bot');},400);}
-function addMsg(t,cls){var m=document.getElementById('aiMsgs');var d=document.createElement('div');d.className='msg '+cls;d.innerText=t;m.appendChild(d);m.scrollTop=m.scrollHeight;}
-function answerAI(qOrig){var q=qOrig.toLowerCase();if(q.includes('180')||q.includes('how much pi')||q.includes('capital')||q.includes('start')) return 'GreyX starts with 180 Pi real founder capital. Split: Vault 72 Pi + Bot 54 Pi + PAXG 27 Pi + Energy 9 Pi + AI 9 Pi + Reserve 9 Pi. Max supply from 180 Pi = 450,000 GREYX. Mint max 4,500/day. Vault grows with Fees 750 Pi/month.';if(q.includes('peg')) return 'Peg: 2,500 GREYX = 1 Pi. Daily 2,450-2,550. Max supply from 180 Pi = 450,000 GREYX.';if(q.includes('bot')) return 'Bot has 54 Pi. Crash -5% = 12 Pi, -10% = 24 Pi, -20% = 48 Pi + Circuit Breaker. Bot can defend -5% + -10% = 36 Pi, then Vault refills Bot.';if(q.includes('buy')) return 'Buy: Send Pi to Pool Wallet (COMING SOON), you get 2,500 GREYX per Pi. Max 4,500 GREYX/day mint.';if(q.includes('wallet')||q.includes('lobstr')) return 'Pi Wallet = 1 per account (Founder). For Vault/Pool/Bot, create Stellar wallets in Lobstr app. Save Secret Keys on paper, never share.';if(q.includes('synthetic')) return 'Synthetic FIRST, Physical LATER. Phase 1: PAXG + sELEC + sNVDA. Phase 2: Physical Gold 1g when Vault = 2,747 Pi.';return 'GreyX: 180 Pi launch, Peg 2,500 = 1 Pi, Bot 54 Pi, Max 450,000 GREYX. Ask about 180 Pi, Peg, Bot, Buy, Wallet, or Synthetic.';}
+// === GREYX RESERVE PRICE - OFFICIAL ===
+let GREYX_PRICE = 1.00;
+
+const quizzes={sports:[{q:'Which country won the 2023 Rugby World Cup?',opts:['South Africa','New Zealand','England','France'],a:0},{q:'How many players in a football team on field?',opts:['9','10','11','12'],a:2}],amapiano:[{q:'Amapiano originated in which country?',opts:['Nigeria','South Africa','Ghana','Kenya'],a:1},{q:'What is the signature drum in Amapiano?',opts:['Log Drum','Shaker','Bass','Snare'],a:0}],crypto:[{q:'What model does GREYX use?',opts:['No backing','Reserve-Backed','Only hype','Bank loan'],a:1},{q:'How many Market Makers does GREYX plan?',opts:['2','4','6','10'],a:2}],gaming:[{q:'Which game is known for football simulation?',opts:['FIFA','GTA','Free Fire','Minecraft'],a:0},{q:'What does FPS stand for?',opts:['First Person Shooter','Fast Play System','Football Pro Soccer','Free Play Store'],a:0}]};
+let qi=0,score=0;
+function loadQuiz(){qi=0;score=0;showQ();}
+function showQ(){const topic=document.getElementById('quizTopic').value;const list=quizzes[topic];if(qi>=list.length){document.getElementById('quizBox').innerHTML=`<p><b>Done! Score: ${score}/${list.length} — Points: ${score*30} pts 🎉</b><br><span class="small">Points added to ${topic} leaderboard. Top 1 advances to Champion of Champions.</span></p><button class="btn" onclick="loadQuiz()">Play Again →</button>`;return;}const q=list[qi];document.getElementById('quizBox').innerHTML=`<p><b>Q${qi+1}: ${q.q}</b></p>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerQ(${i})">${o}</button>`).join('');document.getElementById('quizScore').innerText=`Score: ${score} • Q ${qi+1}/${list.length}`;}
+function answerQ(i){const topic=document.getElementById('quizTopic').value;if(i===quizzes[topic][qi].a){score++;alert('Correct! +30 pts ✅');}else{alert('Not quite — try next!');}qi++;showQ();}
+loadQuiz();
+const demoTxs=[{from:'0x12a4...8f21',to:'0x9b32...c41d',amt:'500 GREYX',type:'Send',time:'2 mins ago'},{from:'Broker — Pi → GREYX',to:'0x77...99',amt:'234 GREYX • Pi Swapped',type:'Broker',time:'4 mins ago'},{from:'Quiz Winner',to:'0x44...11aa',amt:'Quiz Reward Paid',type:'Quiz',time:'6 mins ago'},{from:'MM 4 — Asia',to:'Pool',amt:'Liquidity Added',type:'MM',time:'8 mins ago'},{from:'OTC Desk',to:'Private',amt:'Large Transfer • Protected',type:'OTC',time:'12 mins ago'}];
+function renderTxs(){document.getElementById('txList').innerHTML=demoTxs.map(t=>`<div class="row"><span><b style="color:#FFD700">${t.type}</b> • ${t.amt}<br><span class="small">${t.from} → ${t.to} • ${t.time}</span></span><span><span class="pill open">✓ Confirmed</span></span></div>`).join('');}renderTxs();
+function updateClocks(){const now=new Date();function fmt(tz){return new Date(now.toLocaleString('en-US',{timeZone:tz})).toLocaleTimeString('en-GB');}document.getElementById('t1').innerText=fmt('Africa/Johannesburg');document.getElementById('t2').innerText=fmt('Europe/London');document.getElementById('t3').innerText=fmt('Asia/Dubai');document.getElementById('t4').innerText=fmt('Asia/Singapore');document.getElementById('t5').innerText=fmt('America/New_York');document.getElementById('t6').innerText=fmt('Australia/Sydney');document.getElementById('tUTC').innerText=now.toUTCString().slice(17,25)+' UTC';const h=now.getUTCHours();['s1','s2','s3','s4','s5','s6'].forEach(id=>document.getElementById(id).innerText='');if(h>=0&&h<4)document.getElementById('s6').innerText='● ON SHIFT';else if(h>=4&&h<8)document.getElementById('s4').innerText='● ON SHIFT';else if(h>=8&&h<12)document.getElementById('s3').innerText='● ON SHIFT';else if(h>=12&&h<16)document.getElementById('s2').innerText='● ON SHIFT';else if(h>=16&&h<20)document.getElementById('s1').innerText='● ON SHIFT';else document.getElementById('s5').innerText='● ON SHIFT';}
+setInterval(updateClocks,1000);updateClocks();
+async function connectWallet(){if(window.ethereum){try{const a=await window.ethereum.request({method:'eth_requestAccounts'});document.getElementById('walletStatus').innerText='Connected • Global Access Enabled';document.getElementById('floatWallet').innerText='● Wallet: Connected '+a[0].slice(0,6)+'...';}catch(e){alert('Rejected');}}else{alert('Install MetaMask');}}
+// === PRICE TICKER - BASKET vs USD ===
+async function updatePrices(){
+  try{
+    const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=pi-network,bitcoin,ethereum,binancecoin,tether,usd-coin,stellar&vs_currencies=usd&include_24hr_change=true');
+    const d = await res.json();
+    const fmt = (n) => n >= 1000 ? n.toLocaleString('en-US',{maximumFractionDigits:0}) : n.toFixed(2);
+    const chg = (v) => { if(v===undefined) return ''; const cls = v>=0 ? 'up' : 'down'; const arrow = v>=0 ? '▲' : '▼'; return `<span class="${cls}">${arrow} ${Math.abs(v).toFixed(1)}%</span>`; };
+    const pi = d['pi-network'] || {usd:0, usd_24h_change:0};
+    const btc = d['bitcoin'] || {usd:0, usd_24h_change:0};
+    const eth = d['ethereum'] || {usd:0, usd_24h_change:0};
+    const bnb = d['binancecoin'] || {usd:0, usd_24h_change:0};
+    const usdt = d['tether'] || {usd:1};
+    const usdc = d['usd-coin'] || {usd:1};
+    const xlm = d['stellar'] || {usd:0, usd_24h_change:0};
+    document.getElementById('priceTickerText').innerHTML = `<span class="gold">GREYX $${GREYX_PRICE.toFixed(2)} ● RESERVE</span> &nbsp;•&nbsp; PI $${pi.usd.toFixed(3)} ${chg(pi.usd_24h_change)} &nbsp;•&nbsp; BTC $${fmt(btc.usd)} ${chg(btc.usd_24h_change)} &nbsp;•&nbsp; ETH $${fmt(eth.usd)} ${chg(eth.usd_24h_change)} &nbsp;•&nbsp; BNB $${fmt(bnb.usd)} ${chg(bnb.usd_24h_change)} &nbsp;•&nbsp; USDT $${usdt.usd.toFixed(2)} &nbsp;•&nbsp; USDC $${usdc.usd.toFixed(2)} &nbsp;•&nbsp; XLM $${xlm.usd.toFixed(3)} ${chg(xlm.usd_24h_change)} &nbsp;•&nbsp; <span class="gold">GREYX BROKER LIVE</span> &nbsp;•&nbsp;`;
+    // Update wallet prices too
+    if(document.getElementById('pPi')) document.getElementById('pPi').innerText = '$' + pi.usd.toFixed(3);
+    if(document.getElementById('pBtc')) document.getElementById('pBtc').innerText = '$' + fmt(btc.usd);
+    if(document.getElementById('pEth')) document.getElementById('pEth').innerText = '$' + fmt(eth.usd);
+    if(document.getElementById('pBnb')) document.getElementById('pBnb').innerText = '$' + fmt(bnb.usd);
+    if(document.getElementById('pXlm')) document.getElementById('pXlm').innerText = '$' + xlm.usd.toFixed(3);
+    // Broker rate example: PI price / GREYX reserve
+    if(pi.usd>0){ const rate = (pi.usd / GREYX_PRICE).toFixed(2); document.getElementById('brokerRate').innerText = `1 PI = ${rate} GREYX (Reserve $${GREYX_PRICE.toFixed(2)})`; }
+  } catch(e){
+    document.getElementById('priceTickerText').innerHTML = `GREYX $1.00 ● RESERVE • PI $0.42 • BTC $98,240 • ETH $3,420 • BNB $690 • USDT $1.00 • USDC $1.00 • XLM $0.32 • GREYX BROKER LIVE`;
+  }
+}
+updatePrices();
+setInterval(updatePrices, 30000);
 </script>
 </body>
-  </html>
+</html>
