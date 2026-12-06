@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<html lang="en"><!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -6,115 +7,437 @@
 <title>GREYX — Global Multi-Asset Infrastructure • Broker • Quiz • DAO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,Arial,sans-serif;background:radial-gradient(1200px 600px at 20% 0%,#1A0033 0%,#0A0018 100%);color:#fff;padding-bottom:80px}
-.top{max-width:1100px;margin:auto;padding:18px 16px 0;display:flex;justify-content:space-between;align-items:center;position:sticky;top:34px;z-index:10;background:rgba(10,0,24,.95);backdrop-filter:blur(10px);padding-bottom:12px;border-bottom:1px solid rgba(255,215,0,.3)}
+body{
+margin:0;padding-top:38px;padding-bottom:90px;
+background:
+radial-gradient(1400px 800px at 15% -10%, #7B2FFF 0%, transparent 55%),
+radial-gradient(1200px 700px at 85% 10%, #FF9D00 0%, transparent 50%),
+radial-gradient(1000px 900px at 50% 100%, #00E5FF 0%, transparent 45%),
+linear-gradient(180deg, #1A0033 0%, #0A0018 35%, #05000F 70%, #000000 100%);
+background-attachment:fixed;
+color:#fff;font-family:Inter,Arial,sans-serif;overflow-x:hidden;
+}
+.ticker{
+position:fixed;top:0;left:0;right:0;z-index:1000;height:38px;line-height:38px;
+background:linear-gradient(90deg,#0A0018 0%,#1A0033 30%,#2A0055 50%,#1A0033 70%,#0A0018 100%);
+border-bottom:1px solid rgba(255,215,0,.6);
+box-shadow:0 4px 20px rgba(0,0,0,.8), 0 0 20px rgba(255,215,0,.15);
+overflow:hidden;white-space:nowrap;font-size:12px;font-weight:700;
+}
+.ticker span{display:inline-block;padding-left:100%;animation:scroll 30s linear infinite}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.up{color:#00FF88}.down{color:#FF4D4D}.gold{color:#FFD700;text-shadow:0 0 10px rgba(255,215,0,.6)}
+.top{
+position:sticky;top:38px;z-index:900;max-width:1100px;margin:0 auto;
+background:linear-gradient(135deg, rgba(26,0,51,.98) 0%, rgba(42,0,85,.98) 50%, rgba(10,0,24,.98) 100%);
+backdrop-filter:blur(16px);
+box-shadow:0 12px 32px rgba(0,0,0,.7), 0 0 30px rgba(123,47,255,.25);
+border:1px solid rgba(255,215,0,.35);border-top:none;
+padding:14px 16px;border-radius:0 0 20px 20px;
+display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
 .logo{display:flex;gap:10px;align-items:center}
-.logo img{width:44px;height:44px;border-radius:50%;border:2px solid #FFD700;object-fit:cover}
-.badge{background:rgba(255,215,0,.15);border:1px solid #FFD700;color:#FFD700;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:bold}
-.hero{max-width:1100px;margin:20px auto;padding:24px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.1)}
-.hero h1{font-size:52px;line-height:1;margin:10px 0;color:#fff}
-.hero h1 span{color:#FFD700}
-.hero p{color:#D8CFFF;font-size:17px;line-height:1.6;max-width:700px}
-.grid{max-width:1100px;margin:auto;padding:10px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
-.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:20px}
-.card h3{margin:0 0 8px;color:#FFD700}
-.muted{color:#CFC6FF;font-size:14px;line-height:1.6}
-.btn{background:#FFD700;color:#1A0033;padding:13px 18px;border-radius:30px;display:inline-block;text-decoration:none;font-weight:800;margin-top:12px;border:none;cursor:pointer;width:100%;text-align:center}
-.btn2{background:transparent;border:1.5px solid #FFD700;color:#FFD700;padding:12px 16px;border-radius:30px;display:inline-block;text-decoration:none;font-weight:700;margin-top:10px;width:100%;text-align:center}
-.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px}
-.row b{color:#fff}
+.logo img{width:46px;height:46px;border-radius:50%;border:2px solid #FFD700;object-fit:cover;box-shadow:0 0 20px rgba(255,215,0,.6)}
+.badge{background:linear-gradient(90deg,rgba(255,215,0,.25),rgba(255,157,0,.25));border:1px solid #FFD700;color:#FFD700;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 0 12px rgba(255,215,0,.25)}
+.hero{
+max-width:1100px;margin:16px auto 0;padding:32px 18px;
+background:
+radial-gradient(600px 300px at 20% 0%, rgba(123,47,255,.35) 0%, transparent 60%),
+radial-gradient(500px 250px at 85% 100%, rgba(255,157,0,.3) 0%, transparent 60%),
+linear-gradient(135deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.02) 50%, rgba(0,0,0,.3) 100%);
+border:1px solid rgba(255,215,0,.3);border-radius:20px;
+box-shadow:0 20px 50px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.15);
+}
+.hero h1{font-size:52px;line-height:1;margin:10px 0;color:#fff;text-shadow:0 4px 30px rgba(123,47,255,.6)}
+.hero h1 span{background:linear-gradient(90deg,#FFD700 0%,#FF9D00 30%,#FFD700 50%,#FFF2A8 70%,#FF9D00 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 20px rgba(255,215,0,.4))}
+.hero p{color:#E6DFFF;font-size:17px;line-height:1.6;max-width:680px}
+.grid{max-width:1100px;margin:auto;padding:10px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{
+background:linear-gradient(145deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.04) 30%, rgba(123,47,255,.12) 70%, rgba(0,0,0,.25) 100%);
+border:1px solid rgba(255,255,255,.16);
+border-image:linear-gradient(135deg, rgba(255,215,0,.5), rgba(255,255,255,.15), rgba(123,47,255,.5)) 1;
+border-radius:20px;padding:22px;
+box-shadow:0 16px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), 0 0 25px rgba(123,47,255,.12);
+overflow:hidden;backdrop-filter:blur(12px);
+}
+.card h3{margin:0 0 8px;background:linear-gradient(90deg,#FFD700,#FF9D00,#FFF2A8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:18px}
+.muted{color:#D8CFFF;font-size:14px;line-height:1.6}
+.btn{
+background:linear-gradient(90deg,#FFD700 0%,#FF9D00 35%,#FF6B00 70%,#FFD700 100%);
+background-size:200% 100%;color:#1A0033;padding:14px 18px;border-radius:30px;
+display:inline-block;text-decoration:none;font-weight:900;margin-top:12px;border:none;cursor:pointer;width:100%;text-align:center;
+box-shadow:0 10px 30px rgba(255,157,0,.45), 0 0 20px rgba(255,215,0,.3);
+transition:.3s;
+}
+.btn:hover{background-position:100% 0;transform:translateY(-1px)}
+.btn2{
+background:linear-gradient(90deg,rgba(255,215,0,.12),rgba(123,47,255,.12));
+border:1.5px solid #FFD700;color:#FFD700;padding:12px 16px;border-radius:30px;
+display:inline-block;text-decoration:none;font-weight:800;margin-top:10px;width:100%;text-align:center;
+box-shadow:0 0 18px rgba(255,215,0,.2);
+}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.10);font-size:14px;line-height:1.5}
+.row span{flex:1;min-width:0;word-break:break-word}
+.row b{flex-shrink:0;text-align:right;padding-left:10px;word-break:break-word}
 .coin{display:flex;align-items:center;gap:10px}
-.dot{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#1A0033}
-input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);color:#fff;margin:8px 0}
-.small{font-size:12px;color:#B9AFFF}
-.pill{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}
-.open{background:#00FF88;color:#00331A}
-.short{background:#FFD700;color:#332600}
-.voting{background:#FF9D00;color:#331A00}
-.lockBar{height:8px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;margin:6px 0}
-.lockFill{height:100%;background:linear-gradient(90deg,#FFD700,#00FF88)}
-.ticker{position:fixed;top:0;left:0;right:0;z-index:100;background:#0A0018;border-bottom:1px solid #FFD700;color:#fff;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;padding:8px 0}
-.ticker span{display:inline-block;animation:scroll 30s linear infinite}
-@keyframes scroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-.up{color:#00FF88}.down{color:#FF4D4D}.gold{color:#FFD700}
-.fab{position:fixed;bottom:18px;right:18px;z-index:100;background:#FFD700;color:#1A0033;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:26px;box-shadow:0 10px 30px rgba(0,0,0,.5);cursor:pointer;border:none}
-.walletTag{position:fixed;bottom:18px;left:18px;z-index:100;background:rgba(0,0,0,.7);border:1px solid #FFD700;color:#fff;padding:10px 14px;border-radius:30px;font-size:12px}
-.footerPro{max-width:1100px;margin:30px auto 0;padding:24px 16px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.12);border-radius:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:left}
-.footerPro h4{color:#FFD700;margin:0 0 10px}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#1A0033;flex-shrink:0;box-shadow:0 0 14px rgba(255,255,255,.25)}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(26,0,51,.4));color:#fff;margin:8px 0}
+.small{font-size:12px;color:#CFC6FF;line-height:1.5}
+.pill{padding:5px 11px;border-radius:20px;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:0 0 10px rgba(0,0,0,.3)}
+.open{background:linear-gradient(90deg,#00FF88,#00CC6A);color:#00331A}
+.short{background:linear-gradient(90deg,#FFD700,#FF9D00);color:#332600}
+.voting{background:linear-gradient(90deg,#FF9D00,#FF6B00);color:#fff}
+.lockBar{height:9px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;margin:6px 0;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.lockFill{height:100%;background:linear-gradient(90deg,#FFD700 0%,#00FF88 50%,#00E5FF 100%);box-shadow:0 0 12px rgba(0,255,136,.6)}
+.fab{
+position:fixed;bottom:16px;right:16px;z-index:950;width:56px;height:56px;border-radius:50%;
+background:linear-gradient(135deg,#FFD700,#FF6B00);color:#1A0033;border:2px solid #fff;
+cursor:pointer;font-size:24px;box-shadow:0 12px 28px rgba(0,0,0,.7), 0 0 25px rgba(255,215,0,.5);
+}
+.footerPro{
+max-width:1100px;margin:30px auto 0;padding:26px 16px;
+background:linear-gradient(135deg, rgba(10,0,24,.95), rgba(26,0,51,.95));
+border:1px solid rgba(255,215,0,.25);border-radius:20px;
+display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:left;
+box-shadow:0 16px 40px rgba(0,0,0,.6);
+}
+.footerPro h4{color:#FFD700;margin:0 0 10px;text-shadow:0 0 12px rgba(255,215,0,.4)}
 .footerPro a{color:#CFC6FF;text-decoration:none;display:block;padding:4px 0;font-size:13px}
-.clock{font-size:18px;font-weight:800;color:#FFD700}
-.onShift{color:#00FF88;font-size:11px;font-weight:800}
-.quizOpt{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);padding:12px;border-radius:12px;margin:8px 0;cursor:pointer;text-align:left;width:100%;color:#fff}
-.quizOpt:hover{border-color:#FFD700}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
-.modalBox{background:#1A0033;border:1px solid #FFD700;border-radius:16px;padding:24px;max-width:480px;width:100%}
-.champ{background:linear-gradient(90deg,rgba(255,215,0,.2),rgba(255,157,0,.1));border:1px solid #FFD700;border-radius:12px;padding:12px;margin:8px 0}
-.partner{background:linear-gradient(90deg,rgba(255,215,0,.15),rgba(0,255,136,.08));border:1px solid #FFD700;border-radius:12px;padding:14px;margin:8px 0}
+.clock{font-size:18px;font-weight:900;color:#FFD700;text-shadow:0 0 12px rgba(255,215,0,.5)}
+.onShift{color:#00FF88;font-size:11px;font-weight:900;text-shadow:0 0 10px rgba(0,255,136,.5)}
+.quizOpt{background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(123,47,255,.15));border:1px solid rgba(255,255,255,.25);padding:12px;border-radius:12px;margin:8px 0;cursor:pointer;text-align:left;width:100%;color:#fff}
+.quizOpt:hover{border-color:#FFD700;background:linear-gradient(90deg,rgba(255,215,0,.25),rgba(255,157,0,.15));box-shadow:0 0 16px rgba(255,215,0,.3)}
+.modal{position:fixed;inset:0;z-index:2000;background:rgba(5,0,15,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px}
+.modalBox{background:linear-gradient(145deg,#1A0033,#2A0055);border:1px solid #FFD700;border-radius:20px;padding:26px;max-width:480px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,.8), 0 0 30px rgba(255,215,0,.25)}
+.champ{background:linear-gradient(90deg,rgba(255,215,0,.28),rgba(255,157,0,.12),rgba(123,47,255,.18));border:1px solid #FFD700;border-radius:12px;padding:12px;margin:8px 0;box-shadow:0 0 20px rgba(255,215,0,.2)}
+@media(max-width:600px){.top{flex-direction:column;align-items:flex-start}.hero h1{font-size:34px;line-height:1.1}body{padding-bottom:80px}}
 </style>
 </head>
 <body>
-<!-- FLOATING PRICE BANNER - BASKET vs USD -->
-<div class="ticker" id="priceTicker"><span id="priceTickerText">Loading prices... GREYX $1.00 ● RESERVE • PI $-- • BTC $-- • ETH $-- • BNB $-- • USDT $1.00 • XLM $--</span></div>
+<div class="ticker" id="priceTicker"><span id="priceTickerText">Loading prices... GREYX $1.00 • PI $-- • BTC $-- • ETH $-- • BNB $-- • USDT $1.00 • XLM $--</span></div>
 
-<div class="top"><div class="logo"><img src="logo.png"><div><b>GREYX</b><br><span class="small">Global Finance Infrastructure</span></div></div><span class="badge">● GLOBAL • LIVE • 6 MMs</span></div>
+<div class="top">
+<div class="logo"><img src="logo.png"><div><b>GREYX</b><br><span class="small">Global Finance Infrastructure</span></div></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+<span class="badge" id="floatWallet">● Wallet: Not Connected</span>
+<span class="badge">● GLOBAL • LIVE • 6 MMs</span>
+</div>
+</div>
 
 <div class="hero">
-<span class="badge">FORMAL • SECURE • GLOBAL • RESERVE-BACKED</span>
+<span class="badge">FORMAL • SECURE • GLOBAL • 4K</span>
 <h1>One Wallet.<br>Every Asset.<br><span>One World.</span></h1>
 <p>GREYX is a global digital finance infrastructure. Multi-asset custody, reserve-backed settlement at <b style="color:#FFD700">$1.00 Reserve</b>, six independent Market Makers, KYC-verified treasury, and a knowledge-based community where excellence is recognised through the GREYX Quiz Champion of Champions. GREYX is the broker for the Pi ecosystem.</p>
 <a class="btn" href="#broker">Trade Pi ↔ GREYX →</a>
 <a class="btn2" href="#quiz">Enter Quiz Arena</a>
 </div>
 
-<!-- BROKER -->
 <div class="grid" id="broker">
-<div class="card">
+<div class="card" style="grid-column:1/-1">
 <h3>🔄 GREYX Broker — Pi ↔ GREYX</h3>
-<p class="muted">The Pi Broker Market. Transparent rate, escrow-protected, KYC treasury. No black-market OTC.</p>
+<p class="muted">The Pi Broker Market. Transparent rate. Escrow protected. KYC treasury. No black-market OTC.</p>
+<div class="row"><span><b>Pi → GREYX Rate</b><br><span class="small">Indicative • Final rate confirmed before trade</span></span><b>1 Pi = X GREYX</b></div>
+<div class="row"><span><b>GREYX → Pi Rate</b></span><b>1 GREYX = X Pi</b></div>
+<div class="row"><span><b>Broker Fee</b></span><b>1.5% • To Rewards Pool + MMs</b></div>
+<div class="row"><span><b>Escrow</b></span><b style="color:#00FF88">Protected • Code Holds Both Sides</b></div>
 <label class="small">You Pay</label>
-<select id="fromAsset"><option>Pi Network (PI)</option><option>GREYX</option><option>USDT</option><option>BTC</option><option>ETH</option></select>
-<input id="brokerAmt" placeholder="Amount — e.g. 100" value="100">
+<select><option>Pi Network</option><option>GREYX</option><option>USDT</option><option>BTC</option></select>
 <label class="small">You Receive</label>
-<select id="toAsset"><option>GREYX</option><option>Pi Network (PI)</option><option>USDT</option><option>BTC</option></select>
-<div class="row"><span>Live Rate</span><b id="brokerRate">1 PI = 2.38 GREYX (Reserve $1.00)</b></div>
-<div class="row"><span>Broker Fee (1.5%)</span><b>Goes to Rewards Pool + MMs</b></div>
-<div class="row"><span>You Receive (Est.)</span><b style="color:#00FF88" id="brokerOut">234.50 GREYX</b></div>
-<div class="row"><span>Protection</span><b>Escrow • KYC Treasury • 2-of-3 Multi-Sig</b></div>
-<button class="btn" onclick="alert('Broker order created. Escrow locked. MM will confirm. Rate locked for 10 mins.')">Create Broker Order →</button>
-<p class="small">Rate is indicative. Final rate confirmed by MM on order. Escrow holds both sides until both confirm.</p>
-</div>
-<div class="card">
-<h3>💳 Global Multi-Asset Wallet</h3>
-<p class="muted">Hold diversified basket. Reserve asset is GREYX.</p>
-<div class="row"><div class="coin"><span class="dot" style="background:#FFD700">G</span> GREYX — Reserve</div><b>$1.00</b></div>
-<div class="row"><div class="coin"><span class="dot" style="background:#A259FF">π</span> Pi Network</div><b id="pPi">—</b></div>
-<div class="row"><div class="coin"><span class="dot" style="background:#F7931A">₿</span> Bitcoin (BTC)</div><b id="pBtc">—</b></div>
-<div class="row"><div class="coin"><span class="dot" style="background:#627EEA">Ξ</span> Ethereum (ETH)</div><b id="pEth">—</b></div>
-<div class="row"><div class="coin"><span class="dot" style="background:#F0B90B">B</span> BNB</div><b id="pBnb">—</b></div>
-<div class="row"><div class="coin"><span class="dot" style="background:#26A17B">₮</span> USDT / USDC</div><b>$1.00</b></div>
-<div class="row"><div class="coin"><span class="dot" style="background:#000;color:#fff">X</span> Stellar (XLM)</div><b id="pXlm">—</b></div>
-<button class="btn" onclick="connectWallet()">Connect Wallet</button>
-<p id="walletStatus" class="small" style="text-align:center">Not Connected • Keys stay on device</p>
-</div>
-<div class="card">
-<h3>⚡ Live GREYX Transactions</h3>
-<p class="muted">Global feed. Addresses shortened for privacy.</p>
-<div id="txList"></div>
-<div class="row"><span>Explorer</span><b><a href="https://testnet.bscscan.com" style="color:#FFD700">View All on BscScan →</a></b></div>
+<select><option>GREYX</option><option>Pi Network</option><option>USDT</option><option>BTC</option></select>
+<input placeholder="Amount">
+<input placeholder="Your Wallet / Pi Username">
+<button class="btn" onclick="alert('Broker request received. Escrow will lock funds. MM will confirm rate.')">Request Broker Trade →</button>
+<button class="btn2" onclick="alert('Large trade routed to OTC Desk. 6 MMs will provide best price, no slippage.')">Large Trade — OTC Desk</button>
 </div>
 </div>
 
-<!-- PARTNER FOR PI APPS -->
+<div class="grid" id="quiz">
+<div class="card" style="grid-column:1/-1">
+<h3>🏆 GREYX Quiz Arena — Separate Topic Leaderboards</h3>
+<p class="muted">Each topic has its own leaderboard and its own Champion. Topic Champions advance to the Ultimate Quiz. Winner becomes GREYX Quiz Champion of Champions and is eligible for DAO nomination.</p>
+<label class="small">Select Your Topic Of Interest</label>
+<select id="quizTopic" onchange="loadQuiz()"><option value="sports">⚽ Sports</option><option value="amapiano">🎵 Amapiano & Music</option><option value="crypto">💰 Crypto & GREYX</option><option value="gaming">🎮 Gaming</option></select>
+<div id="quizBox"></div>
+<p id="quizScore" class="small"></p>
+</div>
+</div>
+
+<div class="grid">
+<div class="card"><h3>⚽ Sports Leaderboard</h3><div class="row"><span>1. @SportsKing</span><b>4,820 pts • Champion</b></div><div class="row"><span>2. @FootballQueen</span><b>4,610 pts</b></div><div class="row"><span>3. @RugbyStar</span><b>4,200 pts</b></div><p class="small">Top 1 advances to Champion of Champions</p></div>
+<div class="card"><h3>🎵 Amapiano Leaderboard</h3><div class="row"><span>1. @AmapianoQueen</span><b>5,100 pts • Champion</b></div><div class="row"><span>2. @LogDrumKing</span><b>4,900 pts</b></div><div class="row"><span>3. @PianoVibes</span><b>4,300 pts</b></div><p class="small">Top 1 advances to Champion of Champions</p></div>
+<div class="card"><h3>💰 Crypto & GREYX Leaderboard</h3><div class="row"><span>1. @CryptoKing</span><b>4,950 pts • Champion</b></div><div class="row"><span>2. @PiPioneer</span><b>4,700 pts</b></div><div class="row"><span>3. @GreyXFan</span><b>4,500 pts</b></div><p class="small">Top 1 advances to Champion of Champions</p></div>
+</div>
+
 <div class="grid">
 <div class="card" style="grid-column:1/-1">
-<h3>🤝 Partner With GREYX — For Pi Apps</h3>
-<p class="muted">Are you a Pi App with users but no token or income? Add GREYX Pay + GREYX Quiz in 1 line. Earn income. We handle broker.</p>
-<div class="partner"><b>1. Map of Pi — Marketplace</b><br><span class="small">Sellers accept GREYX + Pi. Buyers pay via QR. You earn share of broker fees.</span></div>
-<div class="partner"><b>2. FruityPi / LatinChain — Gaming</b><br><span class="small">Players buy boosters in GREYX, win GREYX in tournaments, duel with GREYX stake.</span></div>
-<div class="partner"><b>3. RadioForUs — Music</b><br><span class="small">Fans tip artists in GREYX. Amapiano Quiz → Earn GREYX → Tip artist.</span></div>
-<div class="partner"><b>4. App Studio Builders — 21,000 Apps</b><br><span class="small">Add GREYX Pay + Quiz to any App Studio app. First 100 builders get 0% fee for 30 days.</span></div>
-<div class="partner"><b>5. Brainstorm / Community Apps</b><br><span class="small">Vote with GREYX, reward best ideas with GREYX. Turn votes into value.</span></div>
-<input placeholder="Your App Name"><input placeholder="Your Contact — Discord / Email">
+<h3>👑 Champion Of Champions — Ultimate Quiz</h3>
+<p class="muted">All Topic Champions compete. Round 1: Specialty. Round 2: Cross-Topic. Round 3: GREYX Grand Final. Winner is crowned Champion of Champions.</p>
+<div class="champ"><b>🏆 Current Champion Of Champions:</b> To Be Crowned — Monthly Final<br><span class="small">Prize: GREYX + Champion Badge + Eligibility for DAO Council Nomination (Community Seat) — DAO votes to confirm.</span></div>
+<div class="row"><span><b>Round 1 — Specialty</b><br><span class="small">Each Champion answers their own topic</span></span><b>Proves Expertise</b></div>
+<div class="row"><span><b>Round 2 — Cross-Topic</b><br><span class="small">Each Champion answers other topics</span></span><b>Proves Versatility</b></div>
+<div class="row"><span><b>Round 3 — GREYX Grand Final</b><br><span class="small">5 GREYX + General questions, timed</span></span><b>Decides Champion</b></div>
+<div class="row"><span><b>DAO Eligibility</b><br><span class="small">Winner nominated for DAO Council</span></span><b style="color:#00FF88">Eligible ✅</b></div>
+<button class="btn" onclick="alert('Registered for Topic Leaderboard. Top 1 per topic advances to Champion of Champions.')">Join A Topic Leaderboard →</button>
+</div>
+</div>
+
+<div class="grid">
+<div class="card"><h3>⚔️ Duel Mode — Choose Your Stake</h3><p class="muted">Skill-based duel. Both must match stake. Winner takes pot. Escrow by code.</p><select><option>Amapiano</option><option>Sports</option><option>Crypto & GREYX</option></select><select><option>10 GREYX — Beginner</option><option>25 GREYX — Casual</option><option>50 GREYX — Pro</option><option>100 GREYX — Champion</option><option>250 GREYX — Elite</option><option>500 GREYX — Max</option></select><input placeholder="Opponent Wallet / Username"><div class="row"><span>Winner Gets</span><b style="color:#00FF88">95% of Pot</b></div><button class="btn" onclick="alert('Duel created. Stake locked in escrow.')">Send Duel Challenge →</button><button class="btn2" onclick="alert('Free Duel — Points only.')">Free Duel — Points Only</button><p class="small">Skill-based. 18+ for staked duels. Max 5/day. Play responsibly.</p></div>
+<div class="card" id="wallet"><h3>💳 Global Multi-Asset Wallet</h3><div class="row"><div class="coin"><span class="dot" style="background:linear-gradient(135deg,#FFD700,#FF9D00)">G</span> GREYX</div><b>Reserve Asset</b></div><div class="row"><div class="coin"><span class="dot" style="background:linear-gradient(135deg,#A259FF,#7B2FFF)">π</span> Pi Network</div><b>Community Asset</b></div><div class="row"><div class="coin"><span class="dot" style="background:linear-gradient(135deg,#F7931A,#FF6B00)">₿</span> Bitcoin (BTC)</div><b>Store of Value</b></div><div class="row"><div class="coin"><span class="dot" style="background:linear-gradient(135deg,#627EEA,#00E5FF)">Ξ</span> Ethereum (ETH)</div><b>Smart Contracts</b></div><div class="row"><div class="coin"><span class="dot" style="background:linear-gradient(135deg,#F0B90B,#FFD700)">B</span> BNB</div><b>Network Fees</b></div><div class="row"><div class="coin"><span class="dot" style="background:linear-gradient(135deg,#26A17B,#00FF88)">₮</span> USDT / USDC</div><b>Stable Settlement</b></div><div class="row"><div class="coin"><span class="dot" style="background:linear-gradient(135deg,#000,#333)">X</span> Stellar (XLM)</div><b>Fast Payments</b></div><button class="btn" onclick="connectWallet()">Connect Wallet</button><p id="walletStatus" class="small" style="text-align:center">Not Connected • Keys stay on device</p></div>
+<div class="card"><h3>🌱 Farm — Referrals + Quests</h3><div class="row"><span>Daily Check-in</span><b>+10 pts</b></div><div class="row"><span>Invite Friend</span><b>+50 pts</b></div><div class="row"><span>Play Quiz</span><b>+30 pts</b></div><div class="row"><span>Join Discord</span><b>+50 pts</b></div><div class="row"><span>Yield Farm — Lock GREYX</span><b>Earn Fees</b></div><input placeholder="Referral Code — GREYX-YOURNAME"><button class="btn" onclick="alert('Referral link copied.')">Copy Referral Link →</button></div>
+</div>
+
+<div class="grid">
+<div class="card"><h3>🛡️ KYC Treasury Account — Transparency</h3><p class="muted">All GreyX from Founder / Team / Treasury held in ONE KYC-verified account. No secret wallets.</p><div class="row"><span>Owner</span><b>Verified ✅ KYC</b></div><div class="row"><span>Address</span><b>0x12...34 <a href="#" style="color:#FFD700">View on BscScan →</a></b></div><div class="row"><span>Locked (70%)</span><b style="color:#00FF88">🔒 Time-Locked</b></div><div class="row"><span>Approval</span><b>2-of-3 Multi-Sig + 24h Delay</b></div><div class="row"><span>Last Move</span><b>Quiz Rewards Pool</b></div><p class="small">Rule: If GreyX is from us, it is in this account. Verify on BscScan.</p></div>
+<div class="card"><h3>⏳ Time-Lock & Vesting</h3><div class="row"><span><b>Liquidity Pool</b></span><b style="color:#00FF88">🔒 LOCKED</b></div><div class="lockBar"><div class="lockFill" style="width:100%"></div></div><div class="row"><span><b>Founder Vesting</b></span><b style="color:#FFD700">⏳ VESTING</b></div><div class="lockBar"><div class="lockFill" style="width:25%"></div></div><div class="row"><span><b>MM Rewards</b></span><b style="color:#FFD700">⏳ VESTING</b></div><div class="lockBar"><div class="lockFill" style="width:40%"></div></div><a class="btn2" href="#">View Time-Lock Proof →</a></div>
+<div class="card"><h3>🕐 Global MM World Clock</h3><p class="muted">Live. Standard is UTC.</p><div class="row"><span><b>MM 1 — Africa</b></span><span style="text-align:right"><span class="clock" id="t1">--:--</span><br><span class="onShift" id="s1"></span></span></div><div class="row"><span><b>MM 2 — Europe</b></span><span style="text-align:right"><span class="clock" id="t2">--:--</span><br><span class="onShift" id="s2"></span></span></div><div class="row"><span><b>MM 3 — Middle East</b></span><span style="text-align:right"><span class="clock" id="t3">--:--</span><br><span class="onShift" id="s3"></span></span></div><div class="row"><span><b>MM 4 — Asia</b></span><span style="text-align:right"><span class="clock" id="t4">--:--</span><br><span class="onShift" id="s4"></span></span></div><div class="row"><span><b>MM 5 — Americas North</b></span><span style="text-align:right"><span class="clock" id="t5">--:--</span><br><span class="onShift" id="s5"></span></span></div><div class="row"><span><b>MM 6 — Oceania</b></span><span style="text-align:right"><span class="clock" id="t6">--:--</span><br><span class="onShift" id="s6"></span></span></div><div class="row"><span><b>UTC</b></span><span class="clock" id="tUTC">--:--</span></div></div>
+</div>
+
+<div class="grid"><div class="card" style="grid-column:1/-1"><h3>⚡ Live GREYX Transactions</h3><div id="txList"></div></div></div>
+
+<div class="grid"><div class="card" style="grid-column:1/-1"><h3>🤝 Partner With GREYX — For Pi Apps</h3><p class="muted">Are you a Pi App? Add GREYX Pay in 1 line. Your users pay in GREYX, you earn income. First 100 builders get 0% fee for 30 days.</p><div class="row"><span><b>Map of Pi</b><br><span class="small">Shops accept GREYX</span></span><b>Partner</b></div><div class="row"><span><b>FruityPi / LatinChain</b><br><span class="small">Games earn GREYX</span></span><b>Partner</b></div><div class="row"><span><b>RadioForUs</b><br><span class="small">Tips in GREYX</span></span><b>Partner</b></div><div class="row"><span><b>App Studio Apps</b><br><span class="small">21,000 apps, GREYX Pay</span></span><b>Partner</b></div><input placeholder="Your App Name"><input placeholder="Contact Email / Discord"><button class="btn" onclick="alert('Partnership request received. GREYX team will contact you.')">Apply As Partner →</button></div></div>
+
+<div class="grid" id="vacancies"><div class="card" style="grid-column:1/-1"><h3>💼 MM & DAO Vacancies — 6 Slots</h3><div class="row"><span><b>MM 1 — Africa</b></span><span><span class="pill open">OPEN</span></span></div><div class="row"><span><b>MM 2 — Europe</b></span><span><span class="pill short">SHORTLISTING — 5</span></span></div><div class="row"><span><b>MM 3 — Middle East</b></span><span><span class="pill open">OPEN</span></span></div><div class="row"><span><b>MM 4 — Asia Pacific</b></span><span><span class="pill open">OPEN</span></span></div><div class="row"><span><b>MM 5 — Americas North</b></span><span><span class="pill voting">VOTING — 3 Finalists</span></span></div><div class="row"><span><b>MM 6 — Americas South / Oceania</b></span><span><span class="pill open">OPEN</span></span></div><h4 style="color:#FFD700">DAO Council</h4><div class="row"><span><b>DAO — Treasury</b></span><span><span class="pill voting">VOTING</span></span></div><div class="row"><span><b>DAO — Community</b></span><span><span class="pill open">OPEN</span></span></div><div class="row"><span><b>DAO — Technical</b></span><span><span class="pill short">SHORTLISTING</span></span></div><div class="row"><span><b>DAO — Champion Seat</b></span><span><span class="pill short">Reserved for Champion of Champions</span></span></div><input placeholder="Your Name / Alias"><input placeholder="Wallet Address"><select><option>Apply for: MM 1 — Africa</option><option>MM 2 — Europe</option><option>MM 3 — Middle East</option><option>MM 4 — Asia</option><option>MM 5 — Americas North</option><option>MM 6 — Oceania</option><option>DAO — Treasury</option><option>DAO — Community</option><option>DAO — Technical</option></select><button class="btn" onclick="alert('Application received. DAO will review.')">Submit Application →</button></div></div>
+
+<div class="grid"><div class="card"><h3>🤖 Ask GREYX AI</h3><p class="muted">Help with broker, quiz, wallet, farm, MMs, DAOs.</p><input placeholder="Ask..."><button class="btn" onclick="document.getElementById('aiA').innerText='GREYX: Broker Pi ↔ GREYX, play quiz on your topic, climb leaderboard, become Champion of Champions.'">Ask AI</button><p id="aiA" class="small"></p></div><div class="card"><h3>🔒 Security</h3><div class="row"><span>Private Keys</span><b>On Device Only</b></div><div class="row"><span>Seed Phrase</span><b>Never Uploaded</b></div><div class="row"><span>Contracts</span><b>Audited Before Mainnet</b></div><div class="row"><span>Quiz</span><b>Timed • Anti-Cheat</b></div></div><div class="card"><h3>💳 Send & Large Exchange</h3><p class="muted">Standard + OTC for large trades.</p><select><option>GREYX</option><option>Pi Network</option><option>BTC</option><option>ETH</option><option>BNB</option><option>USDT</option><option>XLM</option></select><select><option>Pi Network</option><option>GREYX</option><option>USDT</option><option>BTC</option><option>ETH</option></select><input placeholder="Amount"><select><option>Standard Transfer</option><option>Large Transfer — OTC Desk</option><option>Split Order</option></select><button class="btn" onclick="alert('Connect wallet to transfer.')">Review Transfer →</button></div></div>
+
+<div class="footerPro"><div><h4>GREYX</h4><p class="small">Global Multi-Asset Infrastructure<br>Born in Soweto. Built for the World. 🌍<br>Formal • Secure • Transparent</p><p class="small">● All Systems Operational</p></div><div><h4>Ecosystem</h4><a href="#broker">Broker Pi ↔ GREYX</a><a href="#quiz">Quiz Arena</a><a href="#wallet">Wallet</a><a href="#vacancies">MM Vacancies</a><a href="#">DAO Governance</a><a href="#">OTC Desk</a></div><div><h4>Company</h4><a href="#">About</a><a href="#">Whitepaper</a><a href="#">Careers</a><a href="#">Press Kit</a></div><div><h4>Legal & Support</h4><a href="#" onclick="alert('Risk: Digital assets volatile. Never invest more than you can afford to lose. Not financial advice.')">Risk Disclosure</a><a href="#" onclick="alert('Terms: GREYX is technology platform, not a bank. You control keys.')">Terms</a><a href="#" onclick="alert('Privacy: We do not collect seed phrases.')">Privacy</a><a href="#">Support — Discord</a></div></div>
+<div style="text-align:center;color:#9B8FFF;font-size:12px;padding:16px;line-height:1.6">© 2026 GREYX — Global Infrastructure. Digital assets involve risk. No guaranteed returns. This site does not provide financial advice. Never share seed phrases.</div>
+
+<button class="fab" onclick="alert('Hi! I am GreyX AI. Ask about broker, quiz, wallet, farm, MMs, DAOs.')">💬</button>
+
+<div class="modal" id="disclaimerModal"><div class="modalBox"><h3 style="color:#FFD700">⚠️ Important Disclaimer</h3><p class="small" style="font-size:14px;line-height:1.6;color:#fff">GREYX is a technology platform, not a bank. Reserve price $1.00 is a model, not a guarantee of value. Digital assets are volatile and involve risk. Nothing here is financial advice. No guaranteed returns. You control your wallet — if you lose your seed phrase, funds cannot be recovered. Quiz points are not guaranteed rewards until confirmed by DAO. By continuing, you agree to Terms & Risk Disclosure.</p><button class="btn" onclick="document.getElementById('disclaimerModal').style.display='none'">I Understand — Continue →</button></div></div>
+
+<script>
+let GREYX_PRICE = 1.00;
+async function updatePrices(){
+  try{
+    const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=pi-network,bitcoin,ethereum,binancecoin,tether,usd-coin,stellar&vs_currencies=usd&include_24hr_change=true');
+    const d = await res.json();
+    const fmt = (n) => n >= 1000 ? n.toLocaleString('en-US',{maximumFractionDigits:0}) : n.toFixed(2);
+    const chg = (v) => { if(v===undefined) return ''; const cls = v>=0 ? 'up' : 'down'; const arrow = v>=0 ? '▲' : '▼'; return `<span class="${cls}">${arrow} ${Math.abs(v).toFixed(1)}%</span>`; };
+    const pi = d['pi-network'] || {usd:0, usd_24h_change:0};
+    const btc = d['bitcoin'] || {usd:0, usd_24h_change:0};
+    const eth = d['ethereum'] || {usd:0, usd_24h_change:0};
+    const bnb = d['binancecoin'] || {usd:0, usd_24h_change:0};
+    const usdt = d['tether'] || {usd:1};
+    const usdc = d['usd-coin'] || {usd:1};
+    const xlm = d['stellar'] || {usd:0, usd_24h_change:0};
+    document.getElementById('priceTickerText').innerHTML = `<span class="gold">GREYX $${GREYX_PRICE.toFixed(2)} ● RESERVE</span> &nbsp;•&nbsp; PI $${pi.usd.toFixed(3)} ${chg(pi.usd_24h_change)} &nbsp;•&nbsp; BTC $${fmt(btc.usd)} ${chg(btc.usd_24h_change)} &nbsp;•&nbsp; ETH $${fmt(eth.usd)} ${chg(eth.usd_24h_change)} &nbsp;•&nbsp; BNB $${fmt(bnb.usd)} ${chg(bnb.usd_24h_change)} &nbsp;•&nbsp; USDT $${usdt.usd.toFixed(2)} &nbsp;•&nbsp; USDC $${usdc.usd.toFixed(2)} &nbsp;•&nbsp; XLM $${xlm.usd.toFixed(3)} ${chg(xlm.usd_24h_change)} &nbsp;•&nbsp; <span class="gold">GREYX BROKER LIVE</span> &nbsp;•&nbsp;`;
+  } catch(e){
+    document.getElementById('priceTickerText').innerHTML = `GREYX $1.00 ● RESERVE • PI $0.42 • BTC $98,240 • ETH $3,420 • BNB $690 • USDT $1.00 • USDC $1.00 • XLM $0.32 • GREYX BROKER LIVE`;
+  }
+}
+updatePrices(); setInterval(updatePrices, 30000);
+const quizzes={sports:[{q:'Which country won the 2023 Rugby World Cup?',opts:['South Africa','New Zealand','England','France'],a:0},{q:'How many players in a football team on field?',opts:['9','10','11','12'],a:2}],amapiano:[{q:'Amapiano originated in which country?',opts:['Nigeria','South Africa','Ghana','Kenya'],a:1},{q:'What is the signature drum in Amapiano?',opts:['Log Drum','Shaker','Bass','Snare'],a:0}],crypto:[{q:'What model does GREYX use?',opts:['No backing','Reserve-Backed','Only hype','Bank loan'],a:1},{q:'How many Market Makers does GREYX plan?',opts:['2','4','6','10'],a:2}],gaming:[{q:'Which game is known for football simulation?',opts:['FIFA','GTA','Free Fire','Minecraft'],a:0},{q:'What does FPS stand for?',opts:['First Person Shooter','Fast Play System','Football Pro Soccer','Free Play Store'],a:0}]};
+let qi=0,score=0;
+function loadQuiz(){qi=0;score=0;showQ();}
+function showQ(){const topic=document.getElementById('quizTopic').value;const list=quizzes[topic];if(qi>=list.length){document.getElementById('quizBox').innerHTML=`<p><b>Done! Score: ${score}/${list.length} — Points: ${score*30} pts 🎉</b><br><span class="small">Points added to ${topic} leaderboard. Top 1 advances to Champion of Champions.</span></p><button class="btn" onclick="loadQuiz()">Play Again →</button>`;return;}const q=list[qi];document.getElementById('quizBox').innerHTML=`<p><b>Q${qi+1}: ${q.q}</b></p>`+q.opts.map((o,i)=>`<button class="quizOpt" onclick="answerQ(${i})">${o}</button>`).join('');document.getElementById('quizScore').innerText=`Score: ${score} • Q ${qi+1}/${list.length}`;}
+function answerQ(i){const topic=document.getElementById('quizTopic').value;if(i===quizzes[topic][qi].a){score++;alert('Correct! +30 pts ✅');}else{alert('Not quite — try next!');}qi++;showQ();}
+loadQuiz();
+const demoTxs=[{from:'0x12a4...8f21',to:'0x9b32...c41d',amt:'500 GREYX',type:'Send',time:'2 mins ago'},{from:'Quiz Winner',to:'0x44...11aa',amt:'Quiz Reward Paid',type:'Quiz',time:'5 mins ago'},{from:'MM 4 — Asia',to:'Pool',amt:'Liquidity Added',type:'MM',time:'8 mins ago'},{from:'OTC Desk',to:'Private',amt:'Large Transfer • Protected',type:'OTC',time:'12 mins ago'}];
+function renderTxs(){document.getElementById('txList').innerHTML=demoTxs.map(t=>`<div class="row"><span><b style="color:#FFD700">${t.type}</b> • ${t.amt}<br><span class="small">${t.from} → ${t.to} • ${t.time}</span></span><span><span class="pill open">✓ Confirmed</span></span></div>`).join('');}renderTxs();
+function updateClocks(){const now=new Date();function fmt(tz){return new Date(now.toLocaleString('en-US',{timeZone:tz})).toLocaleTimeString('en-GB');}document.getElementById('t1').innerText=fmt('Africa/Johannesburg');document.getElementById('t2').innerText=fmt('Europe/London');document.getElementById('t3').innerText=fmt('Asia/Dubai');document.getElementById('t4').innerText=fmt('Asia/Singapore');document.getElementById('t5').innerText=fmt('America/New_York');document.getElementById('t6').innerText=fmt('Australia/Sydney');document.getElementById('tUTC').innerText=now.toUTCString().slice(17,25)+' UTC';const h=now.getUTCHours();['s1','s2','s3','s4','s5','s6'].forEach(id=>document.getElementById(id).innerText='');if(h>=0&&h<4)document.getElementById('s6').innerText='● ON SHIFT';else if(h>=4&&h<8)document.getElementById('s4').innerText='● ON SHIFT';else if(h>=8&&h<12)document.getElementById('s3').innerText='● ON SHIFT';else if(h>=12&&h<16)document.getElementById('s2').innerText='● ON SHIFT';else if(h>=16&&h<20)document.getElementById('s1').innerText='● ON SHIFT';else document.getElementById('s5').innerText='● ON SHIFT';}
+setInterval(updateClocks,1000);updateClocks();
+async function connectWallet(){if(window.ethereum){try{const a=await window.ethereum.request({method:'eth_requestAccounts'});document.getElementById('walletStatus').innerText='Connected • Global Access Enabled';document.getElementById('floatWallet').innerText='● Wallet: Connected '+a[0].slice(0,6)+'...';}catch(e){alert('Rejected');}}else{alert('Install MetaMask');}}
+</script>
+</body>
+</html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GREYX — Global Multi-Asset Infrastructure • Broker • Quiz • DAO</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;padding-top:38px;padding-bottom:90px;
+background:
+radial-gradient(1400px 800px at 15% -10%, #7B2FFF 0%, transparent 55%),
+radial-gradient(1200px 700px at 85% 10%, #FF9D00 0%, transparent 50%),
+radial-gradient(1000px 900px at 50% 100%, #00E5FF 0%, transparent 45%),
+linear-gradient(180deg, #1A0033 0%, #0A0018 35%, #05000F 70%, #000000 100%);
+background-attachment:fixed;
+color:#fff;font-family:Inter,Arial,sans-serif;overflow-x:hidden;
+}
+.ticker{
+position:fixed;top:0;left:0;right:0;z-index:1000;height:38px;line-height:38px;
+background:linear-gradient(90deg,#0A0018 0%,#1A0033 30%,#2A0055 50%,#1A0033 70%,#0A0018 100%);
+border-bottom:1px solid rgba(255,215,0,.6);
+box-shadow:0 4px 20px rgba(0,0,0,.8), 0 0 20px rgba(255,215,0,.15);
+overflow:hidden;white-space:nowrap;font-size:12px;font-weight:700;
+}
+.ticker span{display:inline-block;padding-left:100%;animation:scroll 30s linear infinite}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.up{color:#00FF88}.down{color:#FF4D4D}.gold{color:#FFD700;text-shadow:0 0 10px rgba(255,215,0,.6)}
+.top{
+position:sticky;top:38px;z-index:900;max-width:1100px;margin:0 auto;
+background:linear-gradient(135deg, rgba(26,0,51,.98) 0%, rgba(42,0,85,.98) 50%, rgba(10,0,24,.98) 100%);
+backdrop-filter:blur(16px);
+box-shadow:0 12px 32px rgba(0,0,0,.7), 0 0 30px rgba(123,47,255,.25);
+border:1px solid rgba(255,215,0,.35);border-top:none;
+padding:14px 16px;border-radius:0 0 20px 20px;
+display:flex;justify-content:space-between;align-items:center;gap:10px;
+}
+.logo{display:flex;gap:10px;align-items:center}
+.logo img{width:46px;height:46px;border-radius:50%;border:2px solid #FFD700;object-fit:cover;box-shadow:0 0 20px rgba(255,215,0,.6)}
+.badge{background:linear-gradient(90deg,rgba(255,215,0,.25),rgba(255,157,0,.25));border:1px solid #FFD700;color:#FFD700;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 0 12px rgba(255,215,0,.25)}
+.hero{
+max-width:1100px;margin:16px auto 0;padding:32px 18px;
+background:
+radial-gradient(600px 300px at 20% 0%, rgba(123,47,255,.35) 0%, transparent 60%),
+radial-gradient(500px 250px at 85% 100%, rgba(255,157,0,.3) 0%, transparent 60%),
+linear-gradient(135deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.02) 50%, rgba(0,0,0,.3) 100%);
+border:1px solid rgba(255,215,0,.3);border-radius:20px;
+box-shadow:0 20px 50px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.15);
+}
+.hero h1{font-size:52px;line-height:1;margin:10px 0;color:#fff;text-shadow:0 4px 30px rgba(123,47,255,.6)}
+.hero h1 span{background:linear-gradient(90deg,#FFD700 0%,#FF9D00 30%,#FFD700 50%,#FFF2A8 70%,#FF9D00 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 20px rgba(255,215,0,.4))}
+.hero p{color:#E6DFFF;font-size:17px;line-height:1.6;max-width:680px}
+.grid{max-width:1100px;margin:auto;padding:10px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.card{
+background:linear-gradient(145deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.04) 30%, rgba(123,47,255,.12) 70%, rgba(0,0,0,.25) 100%);
+border:1px solid rgba(255,255,255,.16);
+border-image:linear-gradient(135deg, rgba(255,215,0,.5), rgba(255,255,255,.15), rgba(123,47,255,.5)) 1;
+border-radius:20px;padding:22px;
+box-shadow:0 16px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.18), 0 0 25px rgba(123,47,255,.12);
+overflow:hidden;backdrop-filter:blur(12px);
+}
+.card h3{margin:0 0 8px;background:linear-gradient(90deg,#FFD700,#FF9D00,#FFF2A8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-size:18px}
+.muted{color:#D8CFFF;font-size:14px;line-height:1.6}
+.btn{
+background:linear-gradient(90deg,#FFD700 0%,#FF9D00 35%,#FF6B00 70%,#FFD700 100%);
+background-size:200% 100%;color:#1A0033;padding:14px 18px;border-radius:30px;
+display:inline-block;text-decoration:none;font-weight:900;margin-top:12px;border:none;cursor:pointer;width:100%;text-align:center;
+box-shadow:0 10px 30px rgba(255,157,0,.45), 0 0 20px rgba(255,215,0,.3);
+transition:.3s;
+}
+.btn:hover{background-position:100% 0;transform:translateY(-1px)}
+.btn2{
+background:linear-gradient(90deg,rgba(255,215,0,.12),rgba(123,47,255,.12));
+border:1.5px solid #FFD700;color:#FFD700;padding:12px 16px;border-radius:30px;
+display:inline-block;text-decoration:none;font-weight:800;margin-top:10px;width:100%;text-align:center;
+box-shadow:0 0 18px rgba(255,215,0,.2);
+}
+.row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.10);font-size:14px;line-height:1.5}
+.row span{flex:1;min-width:0;word-break:break-word}
+.row b{flex-shrink:0;text-align:right;padding-left:10px;word-break:break-word}
+.coin{display:flex;align-items:center;gap:10px}
+.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#1A0033;flex-shrink:0;box-shadow:0 0 14px rgba(255,255,255,.25)}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(26,0,51,.4));color:#fff;margin:8px 0}
+.small{font-size:12px;color:#CFC6FF;line-height:1.5}
+.pill{padding:5px 11px;border-radius:20px;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:0 0 10px rgba(0,0,0,.3)}
+.open{background:linear-gradient(90deg,#00FF88,#00CC6A);color:#00331A}
+.short{background:linear-gradient(90deg,#FFD700,#FF9D00);color:#332600}
+.voting{background:linear-gradient(90deg,#FF9D00,#FF6B00);color:#fff}
+.lockBar{height:9px;background:rgba(255,255,255,.15);border-radius:10px;overflow:hidden;margin:6px 0;box-shadow:inset 0 1px 3px rgba(0,0,0,.5)}
+.lockFill{height:100%;background:linear-gradient(90deg,#FFD700 0%,#00FF88 50%,#00E5FF 100%);box-shadow:0 0 12px rgba(0,255,136,.6)}
+.fab{
+position:fixed;bottom:16px;right:16px;z-index:950;width:56px;height:56px;border-radius:50%;
+background:linear-gradient(135deg,#FFD700,#FF6B00);color:#1A0033;border:2px solid #fff;
+cursor:pointer;font-size:24px;box-shadow:0 12px 28px rgba(0,0,0,.7), 0 0 25px rgba(255,215,0,.5);
+}
+.footerPro{
+max-width:1100px;margin:30px auto 0;padding:26px 16px;
+background:linear-gradient(135deg, rgba(10,0,24,.95), rgba(26,0,51,.95));
+border:1px solid rgba(255,215,0,.25);border-radius:20px;
+display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;text-align:left;
+box-shadow:0 16px 40px rgba(0,0,0,.6);
+}
+.footerPro h4{color:#FFD700;margin:0 0 10px;text-shadow:0 0 12px rgba(255,215,0,.4)}
+.footerPro a{color:#CFC6FF;text-decoration:none;display:block;padding:4px 0;font-size:13px}
+.clock{font-size:18px;font-weight:900;color:#FFD700;text-shadow:0 0 12px rgba(255,215,0,.5)}
+.onShift{color:#00FF88;font-size:11px;font-weight:900;text-shadow:0 0 10px rgba(0,255,136,.5)}
+.quizOpt{background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(123,47,255,.15));border:1px solid rgba(255,255,255,.25);padding:12px;border-radius:12px;margin:8px 0;cursor:pointer;text-align:left;width:100%;color:#fff}
+.quizOpt:hover{border-color:#FFD700;background:linear-gradient(90deg,rgba(255,215,0,.25),rgba(255,157,0,.15));box-shadow:0 0 16px rgba(255,215,0,.3)}
+.modal{position:fixed;inset:0;z-index:2000;background:rgba(5,0,15,.92);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:20px}
+.modalBox{background:linear-gradient(145deg,#1A0033,#2A0055);border:1px solid #FFD700;border-radius:20px;padding:26px;max-width:480px;width:100%;box-shadow:0 25px 60px rgba(0,0,0,.8), 0 0 30px rgba(255,215,0,.25)}
+.champ{background:linear-gradient(90deg,rgba(255,215,0,.28),rgba(255,157,0,.12),rgba(123,47,255,.18));border:1px solid #FFD700;border-radius:12px;padding:12px;margin:8px 0;box-shadow:0 0 20px rgba(255,215,0,.2)}
+@media(max-width:600px){.top{flex-direction:column;align-items:flex-start}.hero h1{font-size:34px;line-height:1.1}body{padding-bottom:80px}}
+</style>
+</head>
+<body>
+<div class="ticker" id="priceTicker"><span id="priceTickerText">Loading prices... GREYX $1.00 • PI $-- • BTC $-- • ETH $-- • BNB $-- • USDT $1.00 • XLM $--</span></div>
+
+<div class="top">
+<div class="logo"><img src="logo.png"><div><b>GREYX</b><br><span class="small">Global Finance Infrastructure</span></div></div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end">
+<span class="badge" id="floatWallet">● Wallet: Not Connected</span>
+<span class="badge">● GLOBAL • LIVE • 6 MMs</span>
+</div>
+</div>
+
+<div class="hero">
+<span class="badge">FORMAL • SECURE • GLOBAL • 4K</span>
+<h1>One Wallet.<br>Every Asset.<br><span>One World.</span></h1>
+<p>GREYX is a global digital finance infrastructure. Multi-asset custody, reserve-backed settlement at <b style="color:#FFD700">$1.00 Reserve</b>, six independent Market Makers, KYC-verified treasury, and a knowledge-based community where excellence is recognised through the GREYX Quiz Champion of Champions. GREYX is the broker for the Pi ecosystem.</p>
+<a class="btn" href="#broker">Trade Pi ↔ GREYX →</a>
+<a class="btn2" href="#quiz">Enter Quiz Arena</a>
+</div>
+
+<div class="grid" id="broker">
+<div class="card" style="grid-column:1/-1">
+<h3>🔄 GREYX Broker — Pi ↔ GREYX</h3>
+<p class="muted">The Pi Broker Market. Transparent rate. Escrow protected. KYC treasury. No black-market OTC.</p>
+<div class="row"><span><b>Pi → GREYX Rate</b><br><span class="small">Indicative • Final rate confirmed before trade</span></span><b>1 Pi = X GREYX</b></div>
+<div class="row"><span><b>GREYX → Pi Rate</b></span><b>1 GREYX = X Pi</b></div>
+<div class="row"><span><b>Broker Fee</b></span><b>1.5% • To Rewards Pool + MMs</b></div>
+<div class="row"><span><b>Escrow</b></span><b style="color:#00FF88">Protected • Code Holds Both Sides</b></div>
+<label class="small">You Pay</label>
+<select><option>Pi Network</option><option>GREYX</option><option>USDT</option><option>BTC</option></select>
+<label class="small">You Receive</label>
+<select><option>GREYX</option><option>Pi Network</option><option>USDT</option><option>BTC</option></select>
+<input placeholder="Amount">
+<input placeholder="Your Wallet / Pi Username">
+<button class="btn" onclick="alert('Broker request received. Escrow will lock funds. MM will confirm rate.')">Request Broker Trade →</button>
+<button class="btn2" onclick="alert('Large trade routed to OTC Desk. 6 MMs will provide best price, no slippage.')">Large Trade — OTC Desk</button>
+</div>
+</div>
+
+<div class="grid" id="quiz">
+<div class="card" style="grid-column:1/-1">
+<h3>🏆 GREYX Quiz Arena — Separate Topic Leaderboards</h3>
+<p class="muted">Each topic has its own leaderboard and its own Champion. Topic Champions advance to the Ultimate Quiz. Winner becomes GREYX Quiz Champion of Champions and is eligible for DAO nomination.</p>
+<label class="small">Select Your Topic Of Interest</label>
+<select id="quizTopic" onchange="loadQuiz()"><option value="sports">⚽ Sports</option><option value="amapiano">🎵 Amapiano & Music</option><option value="crypto">💰 Crypto & GREYX</option><option value="gaming">🎮 Gaming</option></select>
+<div id="quizBox"></div>
+<p id="quizScore" class="small"></p>
+</div>
+</div>
+
+<div class="grid">
+<div class="card"><h3>⚽ Sports Leaderboard</h3><div class="row"><span>1. @SportsKing</span><b>4,820 pts • Champion</b></div><div class="row"><span>2. @FootballQueen</span><b>4,610 pts</b></div><div class="row"><span>3. @RugbyStar</span><b>4,200 pts</b></div><p class="small">Top 1 advances to Champion of Champions</p></div>
+<div class="card"><h3>🎵 Amapiano Leaderboard</h3><div class="row"><span>1. @AmapianoQueen</span><b>5,100 pts • Champion</b></div><div class="row"><span>2. @LogDrumKing</span><b>4,900 pts</b></div><div class="row"><span>3. @PianoVibes</span><b>4,300 pts</b></div><p class="small">Top 1 advances to Champion of Champions</p></div>
+<div class="card"><h3>💰 Crypto & GREYX Leaderboard</h3><div class="row"><span>1. @CryptoKing</span><b>4,950 pts • Champion</b></div><div class="row"><span>2. @PiPioneer</span><b>4,700 pts</b></div><div class="row"><span>3. @GreyXFan</span><b>4,500 pts</b></div><p class="small">Top 1 advances to Champion of Champions</p></div>
+</div>
+
+<div class="grid">
+<div class="card" style="grid-column:1/-1">
+<h3>👑 Champion Of Champions — Ultimate Quiz</h3>
+<p class="muted">All Topic Champions compete. Round 1: Specialty. Round 2: Cross-Topic. Round 3: GREYX Grand Final. Winner is crowned Champion of Champions.</p>
+<div class="champ"><b>🏆 Current Champion Of Champions:</b> To Be Crowned — Monthly Final<br><span class="small">Prize: GREYX + Champion Badge + Eligibility for DAO Council Nomination (Community Seat) — DAO votes to confirm.</span></div>
+<div class="row"><span><b>Round 1 — Specialty</b><br><span class="small">Each Champion answers their own topic</span></span><b>Proves Expertise</b></div>
+<div class="row"><span><b>Round 2 — Cross-Topic</b><br><span class="small">Each Champion answers other topics</span></span><b>Proves Versatility</b></div>
+<div class="row"><span><b>Round 3 — GREYX Grand Final</b><br><span class="small">5 GREYX + General questions, timed</span></span><b>Decides Champion</b></div>
+<div class="row"><span><b>DAO Eligibility</b><br><span class="small">Winner nominated for DAO Council</span></span><b style="color:#00FF88">Eligible ✅</b></div>
+<button class="btn" onclick="alert('Registered for Topic Leaderboard. Top 1 per topic advances to Champion of Champions.')">Join A Topic Leaderboard →</button>
+</div>
+</div>
+
+<div class="grid">
+<div class="card"><h3>⚔️ Duel Mode — Choose Your Stake</h3><p class="muted">Skill-based duel. Both must match stake. Winner takes pot. Escrow by code.</p><select><option>Amapiano</option><option>Sports</option><option>Crypto & GREYX</option></select><select><option>10 GREYX — Beginner</option><option>25 GREYX — Casual</option><option>50 GREYX — Pro</option><option>100 GREYX — Champion</option><option>250 GREYX — Elite</option><option>500 GREYX — Max</option></select><input placeholder="Opponent Wallet / Username"><div class="row"><span>Winner Gets</span><b style="color:#00FF88">95% of Pot</b></div><button class="btn" onclick="alert('Duel created. Stake locked in escrow.')">Send Duel Challenge →</button><button class="btn2" onclick="alert('Free Duel — Points only.')">Free Duel — Points Only</button><p class="small">Skill-based. 18+ for staked duels. Max 5/day. Play responsibly.</p></div>
+<div class="card" id="wallet"><h3>💳 Global Multi-Asset Wallet</h3><div class="row"><div class="coin"><span class="dot" style="background:linear-gradient(135deg,#FFD700,#FF9D00)">G</span> GREYX</div><b>Reserve Asset</b></div><div class="row"><div class="coin"><span class="dot" style="background:linear-gradient(135deg,#A259FF,#7B2FFF)">π</span> Pi Network</div><b>Community Asset</b></div><div class="row"><div class="coin"><span class="dot" style="background:linear-gradient(135deg,#F7931A,#FF6B00)">₿</span> Bitcoin (BTC)</div><b>Store of Value</b></div><div class="row"><div class="coin"><span class="dot" style="background:linear-gradient(135deg,#627EEA,#00E5FF)">Ξ</span> Ethereum (ETH)</div><b>Smart Contracts</b></div><div class="row"><div class="coin"><span class="dot" style="background:linear-gradient(135deg,#F0B90B,#FFD700)">B</span> BNB</div><b>Network Fees</b></div><div class="row"><div class="coin"><span class="dot" style="background:linear-gradient(135deg,#26A17B,#00FF88)">₮</span> USDT / USDC</div><b>Stable Settlement</b></div><div class="row"><div class="coin"><span class="dot" style="background:linear-gradient(135deg,#000,#333)">X</span> Stellar (XLM)</div><b>Fast Payments</b></div><button class="btn" onclick="connectWallet()">Connect Wallet</button><p id="walletStatus" class="small" style="text-align:center">Not Connected • Keys stay on device</p></div>
+<div class="card"><h3>🌱 Farm — Referrals + Quests</h3><div class="row"><span>Daily Check-in</span><b>+10 pts</b></div><div class="row"><span>Invite Friend</span><b>+50 pts</b></div><div class="row"><span>Play Quiz</span><b>+30 pts</b></div><div class="row"><span>Join Discord</span><b>+50 pts</b></div><div class="row"><span>Yield Farm — Lock GREYX</span><b>Earn Fees</b></div><input placeholder="Referral Code — GREYX-YOURNAME"><button class="btn" onclick="alert('Referral link copied.')">Copy Referral Link →</button></div>
+</div>
+
+<div class="grid">
+<div class="card"><h3>🛡️ KYC Treasury Account — Transparency</h3><p class="muted">All GreyX from Founder / Team / Treasury held in ONE KYC-verified account. No secret wallets.</p><div class="row"><span>Owner</span><b>Verified ✅ KYC</b></div><div class="row"><span>Address</span><b>0x12...34 <a href="#" style="color:#FFD700">View on BscScan →</a></b></div><div class="row"><span>Locked (70%)</span><b style="color:#00FF88">🔒 Time-Locked</b></div><div class="row"><span>Approval</span><b>2-of-3 Multi-Sig + 24h Delay</b></div><div class="row"><span>Last Move</span><b>Quiz Rewards Pool</b></div><p class="small">Rule: If GreyX is from us, it is in this account. Verify on BscScan.</p></div>
+<div class="card"><h3>⏳ Time-Lock & Vesting</h3><div class="row"><span><b>Liquidity Pool</b></span><b style="color:#00FF88">🔒 LOCKED</b></div><div class="lockBar"><div class="lockFill" style="width:100%"></div></div><div class="row"><span><b>Founder Vesting</b></span><b style="color:#FFD700">⏳ VESTING</b></div><div class="lockBar"><div class="lockFill" style="width:25%"></div></div><div class="row"><span><b>MM Rewards</b></span><b style="color:#FFD700">⏳ VESTING</b></div><div class="lockBar"><div class="lockFill" style="width:40%"></div></div><a class="btn2" href="#">View Time-Lock Proof →</a></div>
+<div class="card"><h3>🕐 Global MM World Clock</h3><p class="muted">Live. Standard is UTC.</p><div class="row"><span><b>MM 1 — Africa</b></span><span style="text-align:right"><span class="clock" id="t1">--:--</span><br><span class="onShift" id="s1"></span></span></div><div class="row"><span><b>MM 2 — Europe</b></span><span style="text-align:right"><span class="clock" id="t2">--:--</span><br><span class="onShift" id="s2"></span></span></div><div class="row"><span><b>MM 3 — Middle East</b></span><span style="text-align:right"><span class="clock" id="t3">--:--</span><br><span class="onShift" id="s3"></span></span></div><div class="row"><span><b>MM 4 — Asia</b></span><span style="text-align:right"><span class="clock" id="t4">--:--</span><br><span class="onShift" id="s4"></span></span></div><div class="row"><span><b>MM 5 — Americas North</b></span><span style="text-align:right"><span class="clock" id="t5">--:--</span><br><span class="onShift" id="s5"></span></span></div><div class="row"><span><b>MM 6 — Oceania</b></span><span style="text-align:right"><span class="clock" id="t6">--:--</span><br><span class="onShift" id="s6"></span></span></div><div class="row"><span><b>UTC</b></span><span class="clock" id="tUTC">--:--</span></div></div>
+</div>
+
+<div class="grid"><div class="card" style="grid-column:1/-1"><h3>⚡ Live GREYX Transactions</h3><div id="txList"></div></div></div>
+
+<div class="grid"><div class="card" style="grid-column:1/-1"><h3>🤝 Partner With GREYX — For Pi Apps</h3><p class="muted">Are you a Pi App? Add GREYX Pay in 1 line. Your users pay in GREYX, you earn income. First 100 builders get 0% fee for 30 days.</p><div class="row"><span><b>Map of Pi</b><br><span class="small">Shops accept GREYX</span></span><b>Partner</b></div><div class="row"><span><b>FruityPi / LatinChain</b><br><span class="small">Games earn GREYX</span></span><b>Partner</b></div><div class="row"><span><b>RadioForUs</b><br><span class="small">Tips in GREYX</span></span><b>Partner</b></div><div class="row"><span><b>App Studio Apps</b><br><span class="small">21,000 apps, GREYX Pay</span></span><b>Partner</b></div><input placeholder="Your App Name"><input placeholder="Your App Name"><input placeholder="Your Contact — Discord / Email">
 <button class="btn" onclick="alert('Partnership request received. GREYX team will contact you with GREYX Pay code.')">Apply As Pi App Partner →</button>
 </div>
 </div>
