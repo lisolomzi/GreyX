@@ -3,192 +3,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GREYX v1.3 — Not For Traders, For Holders — Pi SDK + All AI</title>
-<!-- Pi SDK - Required for Pi Browser -->
+<title>GREYX™ — Not For Traders, For Holders — © 2026 GREYX™</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0a0a0f;color:#e8e8ef;font-family:Inter,system-ui,sans-serif;line-height:1.55;padding:14px}
-.top{max-width:1150px;margin:0 auto}
-.hero{background:linear-gradient(135deg,#1a1033,#0f1e3a 55%,#0a2a2a);border:1px solid #2a2a3a;border-radius:20px;padding:24px 20px;margin-bottom:12px}
-.hero h1{font-size:30px;line-height:1.1}.hero h1 span{color:#c9b8ff}.hero p{color:#b8b8cc;margin-top:8px}
+body{background:#0a0a0f;color:#e8e8ef;font-family:Inter,system-ui,sans-serif;line-height:1.6;padding:0}
+.top{max-width:1150px;margin:0 auto;padding:14px}
+.sticky{position:sticky;top:0;z-index:90;background:#0a0a0f;border-bottom:1px solid #2a2a3a;padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.sticky a{background:#13131c;color:#fff;border:1px solid #2a2a3a;padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px}
+.sticky a:hover{background:#ffd84d;color:#111}
+.hero{background:linear-gradient(135deg,#1a1033,#0f1e3a 55%,#0a2a2a);border:1px solid #2a2a3a;border-radius:20px;padding:26px 20px;margin:14px 0;text-align:center}
+.hero img{width:140px;height:140px;object-fit:cover;border-radius:18px;border:2px solid #ffd84d;box-shadow:0 0 30px rgba(255,216,77,.35)}
+.hero h1{font-size:30px;line-height:1.1;margin-top:12px}.hero h1 span{color:#c9b8ff}.hero p{color:#b8b8cc;margin-top:8px}
 .badge{display:inline-block;background:#ffd84d;color:#111;padding:6px 12px;border-radius:999px;font-weight:800;font-size:12px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.tabs button{background:#13131c;color:#fff;border:1px solid #2a2a3a;padding:10px 14px;border-radius:999px;cursor:pointer;font-weight:700}
-.tabs button.active{background:#ffd84d;color:#111}
-.toggle{display:flex;gap:8px;align-items:center;background:#13131c;border:1px solid #2a2a3a;border-radius:12px;padding:10px 12px;margin:10px 0;flex-wrap:wrap}
-.toggle button{padding:8px 14px;border-radius:999px;border:1px solid #333344;background:#1e1e2e;color:#fff;cursor:pointer;font-weight:700}
-.toggle button.active{background:#fff;color:#111}
-.page{display:none}.page.active{display:block}
+.section{scroll-margin-top:70px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:760px){.grid{grid-template-columns:1fr}.hero h1{font-size:24px}}
 .card{background:#13131c;border:1px solid #262633;border-radius:16px;padding:16px;margin-bottom:12px}
-.card h3{font-size:17px;margin-bottom:6px}.muted{color:#a8a8bb;font-size:13px}.small{font-size:12px;color:#9a9aad}
+.card h2{font-size:20px;margin-bottom:8px;color:#ffd84d}.card h3{font-size:17px;margin-bottom:6px}.muted{color:#a8a8bb;font-size:13px}.small{font-size:12px;color:#9a9aad}
 .row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px dashed #2a2a3a;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}th,td{padding:8px;border-bottom:1px solid #262633;text-align:left}th{color:#ffd84d}
 .pill{display:inline-block;background:#1e1e2e;border:1px solid #333344;padding:4px 10px;border-radius:999px;font-size:12px;margin:2px}
 .btn{display:inline-block;background:#ffd84d;color:#111;font-weight:800;padding:11px 16px;border-radius:12px;text-decoration:none;margin-top:10px;cursor:pointer;border:none}
 .btn2{display:inline-block;background:#fff;color:#111;font-weight:800;padding:11px 16px;border-radius:12px;margin-top:10px;cursor:pointer;border:none}
+.btn3{display:inline-block;background:#7dffb8;color:#111;font-weight:800;padding:11px 16px;border-radius:12px;margin-top:10px;cursor:pointer;border:none}
 input,select,textarea{width:100%;background:#0f0f16;border:1px solid #2a2a3a;color:#fff;padding:11px;border-radius:12px;margin-top:8px}
 .kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}.kpi div{background:#17171f;border:1px solid #262633;border-radius:12px;padding:12px;text-align:center}.kpi b{font-size:19px;display:block}.kpi span{font-size:12px;color:#aaa}
-footer{color:#888;font-size:12px;text-align:center;padding:16px}
+footer{color:#888;font-size:12px;text-align:center;padding:20px;line-height:1.6}
 .post{background:#0f0f16;border:1px solid #262633;border-radius:12px;padding:12px;margin-top:10px}
-.aiBox{background:#0f1e1a;border:1px solid #2a4a3a;border-radius:12px;padding:12px;margin-top:10px}
-.aiBox b{color:#7dffb8}
-.chatFab{position:fixed;right:16px;bottom:16px;background:#ffd84d;color:#111;font-weight:800;padding:14px 16px;border-radius:999px;border:none;cursor:pointer;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.aiBox{background:#0f1e1a;border:1px solid #2a4a3a;border-radius:12px;padding:12px;margin-top:10px}.aiBox b{color:#7dffb8}
+.toggle{display:flex;gap:8px;align-items:center;background:#13131c;border:1px solid #2a2a3a;border-radius:12px;padding:10px 12px;margin:10px 0;flex-wrap:wrap}
+.toggle button{padding:8px 14px;border-radius:999px;border:1px solid #333344;background:#1e1e2e;color:#fff;cursor:pointer;font-weight:700}
+.toggle button.active{background:#fff;color:#111}
+.chatFab{position:fixed;right:16px;bottom:16px;background:#ffd84d;color:#111;font-weight:800;padding:14px 16px;border-radius:999px;border:none;cursor:pointer;z-index:99}
 .chatBox{position:fixed;right:16px;bottom:76px;width:340px;max-width:calc(100vw - 32px);background:#13131c;border:1px solid #333344;border-radius:16px;padding:14px;display:none;z-index:99}
 .chatMsg{background:#0f0f16;border:1px solid #262633;border-radius:10px;padding:10px;margin-top:8px;font-size:13px}
 .ok{color:#7dffb8}.warn{color:#ffd84d}.bad{color:#ff8a8a}
-.piBox{background:#1a1033;border:1px solid #4a3a8a;border-radius:12px;padding:12px;margin-top:10px}
+.piBox{background:#1a1033;border:1px solid #5a3aff;border-radius:12px;padding:14px;margin:12px 0}
+.refBox{background:#0f1e1a;border:1px solid #2a4a3a;border-radius:12px;padding:14px;margin:12px 0}
+.marketCard{background:#0f0f16;border:1px solid #262633;border-radius:12px;padding:12px;margin-top:10px}
 </style>
 </head>
 <body>
-<div class="top">
+
+<div class="sticky">
+<a href="#top">🏠 Top</a><a href="#dashboard">💜 Dashboard</a><a href="#home">1. Home</a><a href="#baskets">2. Baskets</a><a href="#bonus">3. Bonus</a><a href="#locks">4. Locks</a><a href="#forum">5. Forum</a><a href="#market">7. Marketplace</a><a href="#referral">🔗 Referrals</a><a href="#join">6. Join</a>
+</div>
+
+<div class="top" id="top">
 <div class="hero">
-<span class="badge">GREYX v9.2.1 FULL v2 • WEBSITE v1.3 • 1 FILE • 6 PAGES • ALL 12 AI • PI SDK</span>
-<h1>GREYX — Not For Traders.<br><span>For Holders.</span></h1>
-<p>Holders who came together with one goal: <b style="color:#fff">Giving Value To Their Trust.</b> Updates are for improvement purposes — Website + GREYX Token Rules. Core never changes: 21M Max, 1 Pi = 1,000 GREYX, Founder Locked 3 Years.</p>
-<div class="kpi"><div><b>1 Pi = 1,000 GREYX</b><span>Peg • First 30 Days</span></div><div><b>21,000,000</b><span>Max Supply</span></div><div><b>$100 → $100,100</b><span>Start → 1,000 Holders x $100</span></div></div>
-<div class="piBox"><b>🟣 Pi Wallet — v1.3 NEW:</b> <span id="piStatus">Not Connected — Click Connect Pi</span><br><button class="btn" onclick="connectPi()">Connect Pi Wallet</button> <button class="btn2" onclick="testPiPayment()">Test Pay 1 Pi (Testnet)</button><p class="small" id="piUser">Pi SDK: If you open this outside Pi Browser, it will show DEMO mode. Inside Pi Browser, it connects real Pi Wallet. For Mainnet, change sandbox:false in code below.</p></div>
+<img src="logo.png" alt="GREYX™ Logo — © 2026 GREYX™" onerror="this.style.display='none'">
+<div class="small">GREYX™ Logo — Gold X = Gold 35% + Trust • Purple = Pi + Royal • © 2026 GREYX™</div>
+<span class="badge">GREYX™ v9.2.1 FULL v2 • WEBSITE v1.6 • ONE PAGE • ONE STOP SHOP • ALL 12 AI • MARKETPLACE + REFERRALS • © 2026 GREYX™</span>
+<h1>GREYX™ — Not For Traders.<br><span>For Holders.</span></h1>
+<p>Holders who came together with one goal: <b style="color:#fff">Giving Value To Their Trust.</b> Updates are for improvement purposes — Website + GREYX™ Token Rules. Core never changes: 21M Max, 1 Pi = 1,000 GREYX™, Founder Locked 3 Years.</p>
+<div class="kpi"><div><b>1 Pi = 1,000 GREYX™</b><span>Peg • First 30 Days</span></div><div><b>21,000,000</b><span>Max Supply</span></div><div><b>$100 → $100,100</b><span>Start → 1,000 Holders x $100</span></div></div>
 </div>
 
-<div class="tabs">
-<button class="active" onclick="show('home',this)">1. Home</button>
-<button onclick="show('baskets',this)">2. Baskets</button>
-<button onclick="show('bonus',this)">3. Bonus</button>
-<button onclick="show('locks',this)">4. Locks</button>
-<button onclick="show('forum',this)">5. Forum • AI</button>
-<button onclick="show('join',this)">6. Join / Dashboard</button>
+<!-- FUSED DASHBOARD — Capitec-style + TymeBank-style + Pi Theme -->
+<div class="card section" id="dashboard"><h2>💜 GREYX™ Dashboard — Fused System (Capitec Simple + TymeBank Easy + Pi Theme)</h2>
+<p class="muted">Own design, own code, own colours — Inspired by Capitec + TymeBank function, NOT copied. Pi Theme + GREYX™ Gold + Purple.</p>
+<div class="kpi"><div><b id="dashGreyx">1,000 GREYX™</b><span>GREYX™ Balance</span></div><div><b id="dashPi">5 Pi</b><span>Pi Balance</span></div><div><b id="dashLock">1,000 GREYX™</b><span>Locked</span></div></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" onclick="depositPi()">💜 Deposit Pi</button><button class="btn2" onclick="document.getElementById('locks').scrollIntoView({behavior:'smooth'})">🔒 Lock</button><button class="btn2" onclick="document.getElementById('market').scrollIntoView({behavior:'smooth'})">🛒 Marketplace</button><button class="btn3" onclick="document.getElementById('referral').scrollIntoView({behavior:'smooth'})">🔗 Referrals</button></div>
+
+<div class="piBox" id="pi">
+<h3>🟣 Pi Login + Pi Deposit — Pi SDK (Testnet Now, Mainnet Later)</h3>
+<p class="small" id="piStatus">Not logged in. Click Login With Pi — Pi Browser will ask permission. No Pi = No Bonus.</p>
+<button class="btn2" onclick="loginPi()">🟣 Login With Pi</button>
+<button class="btn" onclick="depositPi()">💜 Deposit 1 Pi (Testnet Demo)</button>
+<button class="btn2" onclick="depositPi5()">Deposit 5 Pi</button>
+<p class="small">To go live: Paste your App ID into <b>YOUR_PI_APP_ID</b> in code. For now, demo mode.</p>
+<p class="small" id="piTx">Last Pi Tx: None yet — Deposit to see Tx Hash here.</p>
 </div>
 
-<div class="toggle"><b>Pi Transactions:</b> <button id="btnTest" class="active" onclick="setMode('TESTNET')">TESTNET</button><button id="btnMain" onclick="setMode('MAINNET')">MAINNET</button><span class="small" id="modeNote">Showing TESTNET — Fake Pi, for testing.</span> <span class="pill">AI Auditor: <span class="ok">● LIVE</span></span> <span class="pill">AI Risk: <span class="ok">● SAFE 1.2</span></span> <span class="pill" id="piModePill">Pi: <span class="warn">DEMO</span></span></div>
+<h3>✅ TymeBank-style Onboarding — 3 Steps, Pi Way (No Paperwork)</h3>
+<div class="row"><span><b>Step 1:</b> Login With Pi</span><b id="step1">⏳ Not Done</b></div>
+<div class="row"><span><b>Step 2:</b> Pi KYC ✅ Check</span><b id="step2">⏳ Not Done</b></div>
+<div class="row"><span><b>Step 3:</b> Deposit 1 Pi + Lock 500 GREYX™</span><b id="step3">⏳ Not Done</b></div>
+<p class="small">Capitec-style: Balance shows immediately. TymeBank-style: 3 steps, no forms. Pi-style: Pi does KYC for you.</p>
+</div>
 
-<!-- PAGE 1 HOME -->
-<div id="home" class="page active">
+<div class="toggle"><b>Pi Transactions:</b> <button id="btnTest" class="active" onclick="setMode('TESTNET')">TESTNET</button><button id="btnMain" onclick="setMode('MAINNET')">MAINNET</button><span class="small" id="modeNote">Showing TESTNET — Fake Pi, for testing.</span> <span class="pill">AI Auditor: <span class="ok">● LIVE</span></span> <span class="pill">AI Risk: <span class="ok">● SAFE 1.2</span></span></div>
+
+<!-- SECTION 1 HOME -->
+<div class="card section" id="home"><h2>1. HOME — Pool + AI</h2>
 <div class="grid">
-<div class="card"><h3>💧 Starting Pool + AI Dynamic Cap (Auto)</h3><p class="muted">AI updates cap daily. Cap = Pool × 2%.</p><div class="row"><span>Pool Now</span><b id="poolNow">$10,100</b></div><div class="row"><span>AI Dynamic Cap Today</span><b id="capAuto">$202.00</b></div><div class="row"><span>Pool $100 → Cap</span><b>$100</b></div><div class="row"><span>Pool $100,100 → Cap</span><b>$2,002</b></div><div class="row"><span>Pool $500,000 → Cap</span><b>$10,000</b></div><div class="aiBox"><b>🤖 AI DYNAMIC CAP:</b> <span id="capNote">Pool $10,100 × 2% = Cap $202. Updated daily by AI.</span></div></div>
-<div class="card"><h3>🏦 2 Pools + AI Risk Checker</h3><div class="row"><span><b>REAL Pool</b></span><b>$100 → $100,100</b></div><div class="row"><span><b>TEST Pool</b></span><b>1M → 5M TEST</b></div><div class="aiBox"><b>🤖 AI RISK CHECKER:</b> Demand / Liquidity = <b>1.2</b> <span class="ok">● SAFE — Green</span><br><span class="small">If &gt;2.0 = Warn: Don't launch Mainnet. If &lt;0.5 = Warn: Pool too high.</span></div><div class="aiBox"><b>🤖 AI COLLUSION DETECTOR:</b><br><span class="ok">✅ No Collusion — Last check 5 min ago.</span></div></div>
+<div><h3>💧 Starting Pool + AI Dynamic Cap (Auto)</h3><div class="row"><span>Pool Now</span><b id="poolNow">$10,100</b></div><div class="row"><span>AI Dynamic Cap Today</span><b id="capAuto">$202.00</b></div><div class="row"><span>Pool $100 → Cap</span><b>$100</b></div><div class="row"><span>Pool $100,100 → Cap</span><b>$2,002</b></div><div class="aiBox"><b>🤖 AI DYNAMIC CAP:</b> <span id="capNote">Pool $10,100 × 2% = Cap $202. Updated daily by AI.</span></div></div>
+<div><h3>🏦 2 Pools + AI Risk + AI Collusion</h3><div class="row"><span><b>REAL Pool</b></span><b>$100 → $100,100</b></div><div class="row"><span><b>TEST Pool</b></span><b>1M → 5M TEST</b></div><div class="aiBox"><b>🤖 AI RISK:</b> Demand / Liquidity = <b>1.2</b> <span class="ok">● SAFE Green</span></div><div class="aiBox"><b>🤖 AI COLLUSION:</b> <span class="ok">✅ No Collusion — Last check 5 min ago.</span></div></div>
 </div>
-<div class="card"><h3>🛡️ AI Auditor — 24/7</h3><div class="row"><span>AI Auditor Status</span><b class="ok">✅ 30 Days Clean</b></div><div class="row"><span>Wash Trades</span><b>0</b></div><div class="row"><span>Fake Volume</span><b>0</b></div><div class="row"><span>Double Bonus Attempts</span><b>0</b></div><div class="row"><span>Fake Pi Attempts</span><b>0</b></div><div class="row"><span>Last Audit</span><b>5 min ago</b></div></div>
-<div class="card"><h3>📡 Live Pi Transactions — <span id="liveMode1">TESTNET</span> <button class="btn2" onclick="refreshTx()">Refresh From Pi</button></h3><table><tr><th>Time</th><th>Mode</th><th>Type</th><th>Amount</th><th>Tx Hash</th><th>Status</th></tr><tbody id="txHome"></tbody></table><p class="small">v1.3: When connected in Pi Browser, this table will show YOUR real Pi Tx from Pi Wallet. Demo data shown until connected. Discreet: No full wallet, no balance.</p></div>
-<div class="card"><h3>🎯 Testing Target</h3><div class="row"><span>Testers</span><b>1,000</b></div><div class="row"><span>TEST Trades</span><b>10,000</b></div><div class="row"><span>TEST OTC</span><b>10 (Split)</b></div><div class="row"><span>Test MMs / DAO</span><b>6 / 6</b></div><div class="row"><span>Quiz + Forum + Podcast</span><b>1,000 + 500 + 500</b></div></div>
-</div>
-
-<!-- PAGE 2 BASKETS -->
-<div id="baskets" class="page">
-<div class="card"><h3>🧺 Baskets — Synthetic Now, Real As Per Growth</h3><p class="muted">No XRP. No DOGE. No Bank Coins.</p><table><tr><th>Basket</th><th>%</th><th>Role</th></tr><tr><td>🥇 Gold</td><td><b>35%</b></td><td>Trust, Stability</td></tr><tr><td>💵 USDT</td><td><b>25%</b></td><td>Liquidity</td></tr><tr><td>₿ BTC</td><td><b>15%</b></td><td>Digital Gold — Max 21M in ~2140</td></tr><tr><td>🤖 AI</td><td><b>15%</b></td><td>Future</td></tr><tr><td>🥈 Silver</td><td><b>10%</b></td><td>Industrial, Real Early</td></tr></table></div>
-<div class="card"><h3>📈 AI Price Tracker</h3><div class="row"><span>Gold</span><b>$2,600 / oz <span class="ok">↑</span></b></div><div class="row"><span>Silver</span><b>$32 / oz <span class="ok">↑</span></b></div><div class="row"><span>BTC</span><b>$97,000 <span class="bad">↓</span></b></div><div class="row"><span>AI Index</span><b>1,420 <span class="ok">↑</span></b></div><div class="row"><span>USDT</span><b>$1.00</b></div><div class="row"><span>Basket Value</span><b>$10,100</b></div></div>
-<div class="card"><h3>🔄 AI Rebalancer</h3><div class="aiBox"><b>🤖 AI REBALANCER:</b> Next at Pool <b>$50,000</b> → Buy <b>$7,500 Real Baskets</b> (Gold $2,625 + USDT $1,875 + BTC $1,125 + AI $1,125 + Silver $750).</div><div class="row"><span>Pool $75.60</span><b>0% Real</b></div><div class="row"><span>Pool $10,000</span><b>5% Real</b></div><div class="row"><span>Pool $100,000</span><b>30% Real</b></div><div class="row"><span>Pool $500,000</span><b>100% Real</b></div></div>
-<div class="card"><h3>📡 Pi → Baskets — <span class="liveMode">TESTNET</span></h3><table><tr><th>Time</th><th>Pi Deposit</th><th>→ Baskets</th><th>Tx</th><th>Status</th></tr><tbody class="txBaskets"></tbody></table></div>
+<h3>🛡️ AI Auditor — 24/7</h3><div class="row"><span>Status</span><b class="ok">✅ 30 Days Clean</b></div><div class="row"><span>Wash Trades / Fake Volume / Double Bonus / Fake Pi</span><b>0 / 0 / 0 / 0</b></div>
+<h3>📡 Live Pi Transactions — <span id="liveMode1">TESTNET</span></h3><table><tr><th>Time</th><th>Mode</th><th>Type</th><th>Amount</th><th>Tx Hash</th><th>Status</th></tr><tbody id="txHome"></tbody></table><p class="small">Discreet: Tx Hash short, no full wallet, no balance. Masked G...XyZ.</p>
+<h3>🎯 Testing Target</h3><div class="row"><span>Testers / TEST Trades / TEST OTC / MMs / DAO</span><b>1,000 / 10,000 / 10 / 6 / 6</b></div><div class="row"><span>Quiz + Forum + Podcast</span><b>1,000 + 500 + 500</b></div>
 </div>
 
-<!-- PAGE 3 BONUS -->
-<div id="bonus" class="page">
-<div class="card"><h3>🎁 Launch Bonus — 50/50, 100 People, 500 GREYX Each</h3><div class="row"><span><b>50 Top Buyers</b> — HAS Liquidity</span><b>500 Each</b></div><div class="row"><span><b>50 Top Testers</b> — Skills + Liquidity + Progress</span><b>500 Each</b></div><div class="row"><span><b>Total Vault</b></span><b>50,000 GREYX</b></div><div class="row"><span><b>Both Groups</b></span><b>1,000 GREYX</b></div><p class="small"><b>HAS:</b> Pi Deposited + GREYX Locked + Volume, not wallet balance. <b>Cap:</b> Bonus ≤ Purchase.</p></div>
-<div class="card"><h3>⏳ Vesting — 120 Days + AI Vesting Tracker</h3><table><tr><th>Payout</th><th>When</th><th>Amount</th><th>Sellable?</th></tr><tr><td>1</td><td>Launch Day</td><td>100 GREYX</td><td>NO — Locked</td></tr><tr><td>2</td><td>Day 30</td><td>100 GREYX</td><td>YES</td></tr><tr><td>3</td><td>Day 60</td><td>100 GREYX</td><td>YES</td></tr><tr><td>4</td><td>Day 90</td><td>100 GREYX</td><td>YES</td></tr><tr><td>5</td><td>Day 120</td><td>100 GREYX</td><td>YES</td></tr></table><div class="aiBox"><b>🤖 AI VESTING TRACKER:</b> Payout <b>2/5</b> — 100 GREYX Sellable In <b>12 Days</b> — Lock: 1,000 GREYX, 8 Months Left, Rewards <b>24 GREYX</b>.</div><button class="btn" onclick="claimBonus()">Claim Bonus Payout (Pi SDK)</button><p class="small" id="bonusClaimOut">Connect Pi Wallet to claim. Demo will show: Claim request sent to Pi.</p></div>
-<div class="card"><h3>📡 Pi For Bonus — <span class="liveMode">TESTNET</span></h3><table><tr><th>Holder</th><th>Pi Deposited</th><th>Score</th><th>Bonus Tx</th><th>Status</th></tr><tbody class="txBonus"></tbody></table></div>
+<!-- SECTION 2 BASKETS -->
+<div class="card section" id="baskets"><h2>2. BASKETS — Synthetic Now, Real As Per Growth</h2><p class="muted">No XRP. No DOGE. No Bank Coins.</p>
+<table><tr><th>Basket</th><th>%</th><th>Role</th></tr><tr><td>🥇 Gold</td><td><b>35%</b></td><td>Trust, Stability</td></tr><tr><td>💵 USDT</td><td><b>25%</b></td><td>Liquidity</td></tr><tr><td>₿ BTC</td><td><b>15%</b></td><td>Digital Gold — Max 21M in ~2140, fees only after</td></tr><tr><td>🤖 AI</td><td><b>15%</b></td><td>Future</td></tr><tr><td>🥈 Silver</td><td><b>10%</b></td><td>Industrial, Cheap, Real Early</td></tr></table>
+<h3>📈 AI Price Tracker</h3><div class="row"><span>Gold $2,600 ↑ / Silver $32 ↑ / BTC $97,000 ↓ / AI Index 1,420 ↑ / USDT $1.00</span><b>Basket $10,100</b></div>
+<h3>🔄 AI Rebalancer</h3><div class="aiBox"><b>🤖 AI REBALANCER:</b> Next at Pool <b>$50,000</b> → Buy <b>$7,500 Real Baskets</b>.</div><div class="row"><span>Pool $75.60 / $10,000 / $100,000 / $500,000</span><b>0% / 5% / 30% / 100% Real</b></div>
+<h3>📡 Pi → Baskets — <span class="liveMode">TESTNET</span></h3><table><tr><th>Time</th><th>Pi Deposit</th><th>→ Baskets</th><th>Tx</th><th>Status</th></tr><tbody class="txBaskets"></tbody></table>
 </div>
 
-<!-- PAGE 4 LOCKS -->
-<div id="locks" class="page">
-<div class="card"><h3>🔒 Lock Rewards — 0.3% → 0.5% → 1%</h3><table><tr><th>Period</th><th>Per Month</th><th>Per Year</th><th>Who?</th></tr><tr><td>Year 1</td><td><b>0.3%</b></td><td>3.66%</td><td>Any lock</td></tr><tr><td>Year 2</td><td><b>0.5%</b></td><td>6.17%</td><td>Lock 3+ mo</td></tr><tr><td>Year 3-5</td><td><b>1%</b></td><td>12.68%</td><td>Lock 6+ mo</td></tr><tr><td>Year 6+</td><td><b>0.5%</b></td><td>6.17%</td><td>Halve</td></tr></table></div>
-<div class="card"><h3>📦 Separate Locks + Rewards Loss</h3><div class="row"><span>Max Locks</span><b>5</b></div><div class="row"><span>Min Lock</span><b>100 GREYX</b></div><div class="row"><span>Max Per Holder</span><b>100,000 GREYX</b></div><div class="row"><span>Dynamic Cap</span><b>Pool × 2%</b></div><table><tr><th>Commit</th><th>Held</th><th>Kept</th><th>Lost</th></tr><tr><td>12 mo</td><td>1 mo (8%)</td><td>0%</td><td>100% + 5 GREYX</td></tr><tr><td>12 mo</td><td>6 mo (50%)</td><td>25%</td><td>75% + 5 GREYX</td></tr><tr><td>12 mo</td><td>11 mo (92%)</td><td>85%</td><td>15% + 5 GREYX</td></tr><tr><td>6 mo</td><td>5 mo (83%)</td><td>70%</td><td>30% + 5 GREYX</td></tr></table><label class="small">Lock Amount (GREYX)</label><input id="lockAmt" type="number" value="1000"><label class="small">Lock Term</label><select id="lockTerm"><option value="1">1 Month</option><option value="3">3 Months</option><option value="6">6 Months</option><option value="12" selected>12 Months</option></select><button class="btn" onclick="createLock()">Create Lock (Pi SDK)</button><p class="small" id="lockOut">Demo: Lock created locally. In Pi Browser, this sends Pi payment for lock.</p></div>
-<div class="card"><h3>🛑 Ceasure</h3><p class="muted">Vault 4.2M. When empty + Pool ≥$300k + Fees ≥$20k/mo × 90 days: STOP Quiz/Duel/Podcast/Launch/Farm, CONTINUE Lock Only From Fees. If Fees $0, rewards pause (0%), principal safe.</p></div>
-<div class="card"><h3>📡 Pi Locked — <span class="liveMode">TESTNET</span></h3><table><tr><th>Holder</th><th>Lock</th><th>Term</th><th>Tx</th><th>Status</th></tr><tbody class="txLocks"></tbody></table></div>
+<!-- SECTION 3 BONUS -->
+<div class="card section" id="bonus"><h2>3. BONUS — 50/50, 100 People, 500 GREYX™ Each</h2><div class="row"><span><b>50 Top Buyers</b> — HAS Liquidity</span><b>500 Each</b></div><div class="row"><span><b>50 Top Testers</b> — Skills + Liquidity + Progress</span><b>500 Each</b></div><div class="row"><span><b>Total Vault / Both Groups</b></span><b>50,000 / 1,000 GREYX™</b></div><p class="small"><b>HAS:</b> Pi Deposited + GREYX™ Locked + Volume, not wallet balance. <b>Cap:</b> Bonus ≤ Purchase. <b>HAS Min:</b> 1 Pi + 1,000 GREYX™ Held + 500 Locked 3+ Mo. <b>Top:</b> 5 Pi + 5,000 GREYX™ + 1,000 Locked.</p>
+<h3>⏳ Vesting — 120 Days + AI Vesting Tracker</h3><table><tr><th>Payout</th><th>When</th><th>Amount</th><th>Sellable?</th></tr><tr><td>1</td><td>Launch Day</td><td>100 GREYX™</td><td>NO — Locked</td></tr><tr><td>2</td><td>Day 30</td><td>100 GREYX™</td><td>YES</td></tr><tr><td>3</td><td>Day 60</td><td>100 GREYX™</td><td>YES</td></tr><tr><td>4</td><td>Day 90</td><td>100 GREYX™</td><td>YES</td></tr><tr><td>5</td><td>Day 120</td><td>100 GREYX™</td><td>YES</td></tr></table><div class="aiBox"><b>🤖 AI VESTING TRACKER:</b> Payout <b>2/5</b> — 100 GREYX™ Sellable In <b>12 Days</b> — Lock: 1,000 GREYX™, 8 Months Left, Rewards Earned <b>24 GREYX™</b>.</div>
+<h3>📡 Pi For Bonus — <span class="liveMode">TESTNET</span></h3><table><tr><th>Holder</th><th>Pi Deposited</th><th>Score</th><th>Bonus Tx</th><th>Status</th></tr><tbody class="txBonus"></tbody></table>
 </div>
 
-<!-- PAGE 5 FORUM -->
-<div id="forum" class="page">
-<div class="card"><h3>💬 Community Forum — Moderated By AI</h3><p class="muted">AI moderates, DAO bans. AI never bans alone.</p><div><span class="pill">Announcements</span><span class="pill">General</span><span class="pill">Quiz + Learn</span><span class="pill">Ideas + Votes</span><span class="pill">Help + Support</span></div><div class="aiBox"><b>🤖 AI WEEKLY SUMMARY:</b> Top 5 Ideas: Silver 10%, Dynamic Cap, Forum AI, Pi Tx Visible, 6 Pages. Top 5 Holders: G...XyZ (85), G...AbC (78), G...DeF (76).</div><div class="aiBox"><b>🤖 AI AUTO-TRANSLATE:</b> <button class="btn" onclick="translatePost()">Translate → English / Zulu / Xhosa / Afrikaans</button> <span class="small" id="transOut">Original: "Ngiyabonga GREYX" → English: "Thank you GREYX"</span></div></div>
-<div class="card"><h3>✍️ Post In Forum</h3><input id="forumName" placeholder="Your masked wallet e.g. G...XyZ"><textarea id="forumText" rows="3" placeholder="Write: I locked 1,000 GREYX..."></textarea><button class="btn" onclick="postForum()">Post — AI Will Moderate In 5s</button><div id="forumPosts"></div></div>
-<div class="card"><h3>💬 Recent Posts</h3><div class="post"><b>G...XyZ — Pi-Verified ✅ — Locked 🔒 — Score 85</b><br>I locked 1,000 GREYX for 12 months. No whale can dump. What about Silver 10%?<br><span class="small">AI: ✅ Approved in 5s | Likes 12 | Tx: TEST...a1b2</span></div></div>
+<!-- SECTION 4 LOCKS -->
+<div class="card section" id="locks"><h2>4. LOCKS — 0.3% → 0.5% → 1%</h2><p class="muted">Fees first, vault second, never print beyond 21M. Fees ≥2x Rewards.</p><table><tr><th>Period</th><th>Per Month</th><th>Per Year</th><th>Who?</th></tr><tr><td>Year 1</td><td><b>0.3%</b></td><td>3.66%</td><td>Any lock</td></tr><tr><td>Year 2</td><td><b>0.5%</b></td><td>6.17%</td><td>Lock 3+ mo</td></tr><tr><td>Year 3-5</td><td><b>1%</b></td><td>12.68%</td><td>Lock 6+ mo</td></tr><tr><td>Year 6+</td><td><b>0.5%</b></td><td>6.17%</td><td>Halve</td></tr></table><div class="row"><span>Max Locks / Min Lock / Max Per Holder / Dynamic Cap</span><b>5 / 100 GREYX™ / 100,000 / Pool × 2%</b></div><table><tr><th>Commit</th><th>Held</th><th>Kept</th><th>Lost</th></tr><tr><td>12 mo</td><td>1 mo (8%)</td><td>0%</td><td>100% + 5 GREYX™</td></tr><tr><td>12 mo</td><td>6 mo (50%)</td><td>25%</td><td>75% + 5 GREYX™</td></tr><tr><td>12 mo</td><td>11 mo (92%)</td><td>85%</td><td>15% + 5 GREYX™</td></tr><tr><td>6 mo</td><td>5 mo (83%)</td><td>70%</td><td>30% + 5 GREYX™</td></tr></table><h3>🛑 Ceasure</h3><p class="muted">Vault 4.2M. When empty + Pool ≥$300k + Fees ≥$20k/mo × 90 days: STOP Quiz/Duel/Podcast/Launch/Farm, CONTINUE Lock Only From Fees. If Fees $0, rewards pause (0%), principal safe.</p><h3>📡 Pi Locked — <span class="liveMode">TESTNET</span></h3><table><tr><th>Holder</th><th>Lock</th><th>Term</th><th>Tx</th><th>Status</th></tr><tbody class="txLocks"></tbody></table></div>
+
+<!-- SECTION 5 FORUM -->
+<div class="card section" id="forum"><h2>5. FORUM — Moderated By AI</h2><p class="muted">AI moderates, DAO bans. AI never bans alone.</p><div><span class="pill">Announcements</span><span class="pill">General</span><span class="pill">Quiz + Learn</span><span class="pill">Ideas + Votes</span><span class="pill">Help + Support</span></div><div class="aiBox"><b>🤖 AI WEEKLY SUMMARY:</b> Top Ideas: Silver 10%, Dynamic Cap, Forum AI, Pi Tx Visible. Top Questions: How to lock? When bonus? How to deposit Pi?</div><div class="aiBox"><b>🤖 AI AUTO-TRANSLATE:</b> <button class="btn" onclick="translatePost()">Translate → English / Zulu / Xhosa / Afrikaans</button> <span class="small" id="transOut">Original: "Ngiyabonga GREYX" → English: "Thank you GREYX"</span></div><p class="small"><b>AI Auto-Removes:</b> Scam, fake wallet, "Send Pi to me", hate, spam 3x. <b>Warns:</b> Warn 1 = Hidden, Warn 2 = Mute 24h, Warn 3 = DAO votes ban + KYC revoked.</p><h3>✍️ Post In Forum</h3><input id="forumName" placeholder="Your masked wallet e.g. G...XyZ"><textarea id="forumText" rows="3" placeholder="Write: I locked 1,000 GREYX..."></textarea><button class="btn" onclick="postForum()">Post — AI Will Moderate In 5s</button><div id="forumPosts"></div><div class="post"><b>G...XyZ — Pi-Verified ✅ — Locked 🔒 — Score 85 — Referred 12 ✅</b><br>I locked 1,000 GREYX™ for 12 months. No whale can dump. What about Silver 10%?<br><span class="small">AI: ✅ Approved in 5s | Likes 12 | Tx: TEST...a1b2</span></div></div>
+
+<!-- SECTION 7 MARKETPLACE — NEW v1.6 -->
+<div class="card section" id="market"><h2>7. PI MARKETPLACE — Buy / Sell With Pi Only</h2><p class="muted">Pi only, no Rand, no bank. Pi Wallet pays, AI moderates, DAO checks scam. GREYX™ Bonus: Buyer + Seller get +5 Score if both Pi-Verified + Locked.</p>
+<div class="aiBox"><b>🤖 AI MARKETPLACE MODERATOR:</b> <span class="ok">✅ No Scam Listings — Last check 5 min ago.</span> AI removes fake listings, price 10x too high, "Send Pi first" scams.</div>
+<h3>🛒 Listings</h3>
+<div class="marketCard"><b>🥇 Gold Coin 1 oz — 50 Pi</b><br>Seller: G...XyZ — Pi-Verified ✅ — Locked 🔒 — Score 85 — Referred 12 ✅<br><span class="small">Location: Soweto, Gauteng — Delivery: Meet / Courier — Condition: New</span><br><button class="btn" onclick="buyPi('Gold Coin 1 oz',50)">💜 Buy With Pi — 50 Pi</button> <button class="btn2" onclick="alert('Chat Seller — Demo: Pi Chat will open in real Pi App')">💬 Chat Seller</button><br><span class="small" id="buyOut1"></span></div>
+<div class="marketCard"><b>📱 Phone — 20 Pi</b><br>Seller: G...AbC — Pi-Verified ✅ — Score 78<br><span class="small">Location: Gauteng — Delivery: Meet — Condition: Good</span><br><button class="btn" onclick="buyPi('Phone',20)">💜 Buy With Pi — 20 Pi</button><br><span class="small" id="buyOut2"></span></div>
+<div class="marketCard"><b>👕 GREYX™ Hoodie — 2 Pi</b><br>Seller: GREYX™ Official — Pi-Verified ✅<br><span class="small">Size: M / L / XL — Delivery: Courier — © 2026 GREYX™</span><br><button class="btn" onclick="buyPi('GREYX Hoodie',2)">💜 Buy With Pi — 2 Pi</button></div>
+<h3>✍️ List Your Item For Pi (Demo)</h3><input id="mTitle" placeholder="Item title e.g. Gold Coin 1 oz"><input id="mPrice" type="number" placeholder="Price in Pi e.g. 50"><input id="mLoc" placeholder="Location e.g. Soweto, Gauteng"><button class="btn" onclick="listItem()">List Item — AI Will Moderate In 5s</button><div id="marketPosts"></div>
 </div>
 
-<!-- PAGE 6 JOIN -->
-<div id="join" class="page">
-<div class="card"><h3>🟣 Pi Connect — v1.3 NEW</h3><div class="piBox"><b>Pi SDK Status:</b> <span id="piStatus2">Not Connected</span><br><button class="btn" onclick="connectPi()">Connect Pi Wallet</button> <button class="btn2" onclick="depositPi()">Deposit 1 Pi → 1,000 GREYX (Pi SDK)</button><p class="small" id="piDepositOut">Testnet: Uses Pi Testnet. Mainnet: Change sandbox:false in code + use Pi Mainnet Wallet. Always test in Testnet first.</p></div><p class="small"><b>How to go Mainnet:</b> In code below, change <code>Pi.init({version:"2.0", sandbox:true})</code> to <code>sandbox:false</code> + add your Pi App API Key from Developer Portal. Then host on HTTPS + link to greyx.pi domain.</p></div>
-<div class="card"><h3>🧮 Calculator + AI Dynamic Cap (Auto)</h3><label class="small">Total Pool Now ($)</label><input id="pool" type="number" value="10100"><label class="small">Your Deposit ($)</label><input id="dep" type="number" value="100"><label class="small">Your Purchase (GREYX)</label><input id="buy" type="number" value="1000"><div class="row"><span>Your Dynamic Cap</span><b id="capOut">$202.00</b></div><div class="row"><span>Your Max Bonus</span><b id="bonusOut">500 GREYX</b></div><p class="small" id="note">Pool $10,100 → Cap $202.</p></div>
-<div class="card"><h3>🏆 AI Auto-Scoring — Live Leaderboard</h3><table><tr><th>Rank</th><th>Holder</th><th>Skills</th><th>Liq.</th><th>Prog.</th><th>Total</th><th>Qualify?</th></tr><tr><td>1</td><td>G...XyZ</td><td>92</td><td>85</td><td>88</td><td><b>88.5</b></td><td><span class="ok">✅ MM/DAO</span></td></tr><tr><td>2</td><td>G...AbC</td><td>88</td><td>80</td><td>84</td><td><b>84.5</b></td><td><span class="warn">⏳ Near</span></td></tr><tr><td>3</td><td>G...DeF</td><td>80</td><td>78</td><td>82</td><td><b>80.0</b></td><td>—</td></tr></table></div>
-<div class="card"><h3>⚠️ AI Auto-Warn Feed</h3><div class="row"><span>MM G...Mm1 — Uptime 88% (&lt;90%)</span><b class="warn">⚠️ Warn 1</b></div><div class="row"><span>DAO G...Da2 — Skipped 24h Vote</span><b class="warn">⚠️ Warn 1</b></div><div class="row"><span>Holder G...XyZ — Early Sell Blocked</span><b class="ok">✅ Resolved</b></div></div>
-<div class="card"><h3>🛡️ AI Fraud / Fake Pi Detector</h3><div class="row"><span>Pi KYC Verified</span><b class="ok">✅ Yes</b></div><div class="row"><span>Pi Deposit Confirmed On Pi Blockchain</span><b class="ok">✅ Yes</b></div><div class="row"><span>No Double-Spend</span><b class="ok">✅ Yes</b></div><div class="row"><span>Testnet Claimed As Mainnet?</span><b class="ok">✅ No</b></div></div>
-<div class="card"><h3>📡 Your Pi Transactions — <span class="liveMode">TESTNET</span></h3><table><tr><th>Time</th><th>Type</th><th>Amount</th><th>Tx</th><th>Status</th></tr><tbody class="txMine"></tbody></table></div>
-<div class="card"><h3>📜 DAO, MM, Champion</h3><p class="muted"><b>MMs:</b> 6, Cap ≤20%, Uptime 90%+, Queue &lt;2h, OTC Split, Earnings Mon+Thu. <b>DAO:</b> 6 (1 Founder + 5 Elected), Vote 4/6, 24h Delay. <b>Champion:</b> Top 1 per Quiz Topic (10 Topics) → 1 Champion → DAO Seat + 500 GREYX Vesting.</p></div>
+<!-- GREYX REFERRALS — NEW v1.6 -->
+<div class="card section" id="referral"><h2>🔗 GREYX™ REFERRALS — Not Pi Referrals</h2>
+<div class="refBox"><b>🤖 GREYX™ REFERRAL RULES (AI Checked):</b><br>
+- Referral counts ONLY when new holder does ALL 3: <b>Pi KYC ✅ + Deposit 1 Pi + Lock 500 GREYX™ for 3+ Months</b><br>
+- <b>You get +10 Score</b> per real referral, <b>They get +5 Score</b> for joining via real holder<br>
+- <b>No free GREYX™ coins</b> for referral — Score = Bonus eligibility, not print beyond 21M<br>
+- <b>Max 20 referrals</b> per holder, <b>Direct only</b> — No Level 2, No Pyramid<br>
+- <b>AI Anti-Farm:</b> Same phone / same wallet / same IP / 20 in 1 hour = Flagged, DAO removes points + 5 GREYX™ fine<br>
+- If your referral breaks lock early, you lose +10 Score for that referral.
+</div>
+<h3>Your GREYX™ Referral Link</h3><p class="small">Your link is based on your masked wallet, not full wallet. Share on WhatsApp, Forum, TikTok.</p>
+<input id="refLink" value="https://greyx.vercel.app/?ref=G...XyZ" readonly>
+<button class="btn" onclick="copyRef()">📋 Copy My Referral Link</button> <span class="small" id="copyOut"></span>
+<div class="row"><span>Your Referrals (Real, Completed All 3)</span><b id="refCount">12</b></div>
+<div class="row"><span>Your Referral Score Earned</span><b id="refScore">+120 Score (12 × 10)</b></div>
+<div class="row"><span>Referrals Pending (Signed Up, Not Yet Locked)</span><b>3 — Waiting For Lock</b></div>
+<h3>🏆 Referral Leaderboard</h3><table><tr><th>Rank</th><th>Holder</th><th>Referrals</th><th>Score From Referrals</th></tr><tr><td>1</td><td>G...XyZ</td><td>12</td><td>+120</td></tr><tr><td>2</td><td>G...AbC</td><td>8</td><td>+80</td></tr><tr><td>3</td><td>G...DeF</td><td>5</td><td>+50</td></tr></table>
+<p class="small">How to refer: Share link → Friend Login With Pi → Pi KYC → Deposit 1 Pi → Lock 500 GREYX™ → AI checks → You +10, Friend +5.</p>
+<button class="btn3" onclick="simulateRef()">🎁 Simulate Referral — Thabo Joins Via Your Link (Demo)</button>
+<p class="small" id="refSim"></p>
 </div>
 
-<footer>GREYX Website v1.3 — 1 File, 6 Pages, All 12 AI + Pi SDK Connect (Testnet + Mainnet) • Updates For Improvement Purposes — Website + GREYX Rules • Core Never Changes • GREYX v9.2.1 FULL v2 Wins If Website Disagrees • Pi KYC Required • Synthetic Until $10,000 • Host on HTTPS + Link to greyx.pi</footer>
+<!-- SECTION 6 JOIN -->
+<div class="card section" id="join"><h2>6. JOIN / DASHBOARD — Calculator + Leaderboard + Warn + Fraud</h2>
+<h3>🧮 Calculator + AI Dynamic Cap (Auto)</h3><label class="small">Total Pool Now ($)</label><input id="pool" type="number" value="10100"><label class="small">Your Deposit ($)</label><input id="dep" type="number" value="100"><label class="small">Your Purchase (GREYX™)</label><input id="buy" type="number" value="1000"><div class="row"><span>Your Dynamic Cap</span><b id="capOut">$202.00</b></div><div class="row"><span>Your Max Bonus</span><b id="bonusOut">500 GREYX™</b></div><p class="small" id="note">Pool $10,100 → Cap $202.</p>
+<h3>🏆 AI Auto-Scoring — Live Leaderboard (With Referrals)</h3><table><tr><th>Rank</th><th>Holder</th><th>Skills</th><th>Liq.</th><th>Prog.</th><th>Referrals</th><th>Total</th><th>Qualify?</th></tr><tr><td>1</td><td>G...XyZ</td><td>92</td><td>85</td><td>88</td><td>12 (+120)</td><td><b>88.5</b></td><td><span class="ok">✅ MM/DAO</span></td></tr><tr><td>2</td><td>G...AbC</td><td>88</td><td>80</td><td>84</td><td>8 (+80)</td><td><b>84.5</b></td><td><span class="warn">⏳ Near</span></td></tr><tr><td>3</td><td>G...DeF</td><td>80</td><td>78</td><td>82</td><td>5 (+50)</td><td><b>80.0</b></td><td>—</td></tr></table>
+<h3>⚠️ AI Auto-Warn Feed</h3><div class="row"><span>MM G...Mm1 — Uptime 88% (&lt;90%)</span><b class="warn">⚠️ Warn 1</b></div><div class="row"><span>DAO G...Da2 — Skipped 24h Vote</span><b class="warn">⚠️ Warn 1</b></div><div class="row"><span>Holder G...XyZ — Early Sell Blocked</span><b class="ok">✅ Resolved</b></div>
+<h3>🛡️ AI Fraud / Fake Pi Detector</h3><div class="row"><span>Pi KYC Verified / Pi Blockchain Confirmed / No Double-Spend / Testnet As Mainnet? / Referral Farm?</span><b class="ok">✅ Yes / ✅ Yes / ✅ Yes / ✅ No / ✅ No</b></div>
+<h3>📡 Your Pi Transactions — <span class="liveMode">TESTNET</span></h3><table><tr><th>Time</th><th>Type</th><th>Amount</th><th>Tx</th><th>Status</th></tr><tbody class="txMine"></tbody></table>
+<h3>📜 DAO, MM, Champion</h3><p class="muted"><b>MMs:</b> 6, 1 per region, Cap ≤20%, Uptime 90%+, Queue &lt;2h, OTC Split, Earnings Mon+Thu. <b>DAO:</b> 6 (1 Founder + 5 Elected), Vote 4/6, 24h Delay, No Own-Interest. <b>Champion:</b> Top 1 per Quiz Topic (10 Topics) → 1 Champion → DAO Seat + 500 GREYX™ Vesting.</p>
 </div>
 
-<!-- AI CHATBOT -->
-<button class="chatFab" onclick="toggleChat()">🤖 Ask GREYX AI</button>
-<div class="chatBox" id="chatBox"><b>🤖 GREYX AI Chatbot</b><div class="chatMsg" id="chatAns">Hi! Ask me: How to lock? How to deposit Pi? When is bonus? What is dynamic cap?</div><input id="chatQ" placeholder="Ask: How to lock?"><button class="btn" onclick="askAI()">Ask AI</button></div>
+<footer>
+<b>© 2026 GREYX™ — All Rights Reserved.</b><br>
+GREYX™ Logo, Website, and GREYX™ v9.2.1 FULL v2 Document © 2026 GREYX™. Do Not Copy Without Permission.<br>
+GREYX™ Website v1.6 — ONE PAGE • ONE STOP SHOP • 7 Sections (Dashboard + 6 + Marketplace + Referrals) • All 12 AI + Pi Login + Pi Deposit (Pi SDK) + GREYX™ Referrals + Pi Marketplace • Updates For Improvement Purposes — Website + GREYX™ Rules • Core Never Changes • GREYX™ v9.2.1 FULL v2 Wins If Website Disagrees • Pi KYC Required • Synthetic Until $10,000<br>
+Pi .pi Domain Auction Ended Sept 30, 2025 — Now In Claim Phase. Bidding Closed. Fused System: Capitec Function + TymeBank Function + Pi Theme — Own Code, Own Design, No Copyright Copy.
+</footer>
+</div>
+
+<button class="chatFab" onclick="toggleChat()">🤖 Ask GREYX™ AI</button>
+<div class="chatBox" id="chatBox"><b>🤖 GREYX™ AI Chatbot — Answers in 10s — Zulu / Xhosa / Afrikaans / English</b><div class="chatMsg" id="chatAns">Hi! Ask me: How to lock? How to deposit Pi? When is bonus? What is referral? How to buy in marketplace?</div><input id="chatQ" placeholder="Ask: How to refer?"><button class="btn" onclick="askAI()">Ask AI</button><p class="small">Demo: AI answers from GREYX™ rules. Real version: Live AI + Pi SDK.</p></div>
 
 <script>
-// ===== PI SDK SETUP - v1.3 =====
-// TESTNET NOW: sandbox:true
-// FOR MAINNET: Change to sandbox:false + Add your Pi App API key in Developer Portal
-// Host this file on HTTPS (Vercel / Netlify) - Pi Browser will NOT load HTTP
+const PI_APP_ID = "YOUR_PI_APP_ID";
 let piUser = null;
-let piConnected = false;
-try{
-  if(window.Pi){ Pi.init({version:"2.0", sandbox:true}); console.log("Pi SDK init - TESTNET sandbox:true"); }
-} catch(e){ console.log("Pi SDK not in Pi Browser, demo mode", e); }
-
-async function connectPi(){
-  document.getElementById('piStatus').innerText = "Connecting...";
-  document.getElementById('piStatus2').innerText = "Connecting...";
-  try{
-    if(window.Pi && window.Pi.authenticate){
-      const scopes = ['username','payments'];
-      const onIncomplete = (payment)=>{ console.log("Incomplete payment", payment); };
-      const auth = await Pi.authenticate(scopes, onIncomplete);
-      piUser = auth.user;
-      piConnected = true;
-      let masked = piUser.username ? piUser.username.slice(0,2)+"..."+piUser.username.slice(-2) : "G...XyZ";
-      document.getElementById('piStatus').innerText = "✅ Connected: @"+piUser.username+" (Masked: "+masked+") — Pi KYC Check Pending";
-      document.getElementById('piStatus2').innerText = "✅ Connected: @"+piUser.username;
-      document.getElementById('piUser').innerText = "Wallet: "+masked+" | Pi Verified ✅ | AI Fraud Check: Running...";
-      document.getElementById('piModePill').innerHTML = 'Pi: <span class="ok">CONNECTED TESTNET</span>';
-      alert("Pi Connected: @"+piUser.username+" — Welcome to GREYX!");
-    } else {
-      // DEMO MODE - Outside Pi Browser
-      piConnected = true;
-      document.getElementById('piStatus').innerText = "✅ DEMO Connected: G...Demo (Open in Pi Browser for real Pi Wallet)";
-      document.getElementById('piStatus2').innerText = "✅ DEMO Connected";
-      document.getElementById('piModePill').innerHTML = 'Pi: <span class="warn">DEMO — Open in Pi Browser</span>';
-    }
-  } catch(err){
-    document.getElementById('piStatus').innerText = "❌ Connect failed: "+err.message+" — Try in Pi Browser";
-  }
-}
-async function testPiPayment(){
-  if(!piConnected){ alert("Connect Pi Wallet first!"); return; }
-  try{
-    if(window.Pi && window.Pi.createPayment){
-      const payment = await Pi.createPayment({amount:1, memo:"GREYX Test Deposit 1 Pi = 1,000 GREYX", metadata:{type:"deposit", greyx:1000}}, {
-        onReadyForServerApproval: (id)=>{ console.log("Ready approval", id); },
-        onReadyForServerCompletion: (id, txid)=>{ console.log("Ready completion", id, txid); document.getElementById('piUser').innerText = "✅ Test Payment Sent! Tx: "+txid+" — 1 Pi = 1,000 GREYX (Testnet)"; },
-        onCancel: ()=>{ alert("Payment cancelled"); },
-        onError: (e)=>{ alert("Payment error: "+e.message); }
-      });
-    } else {
-      document.getElementById('piUser').innerText = "✅ DEMO: Test Pay 1 Pi sent (Demo) — Tx: TEST...demo123 — 1 Pi = 1,000 GREYX";
-      // Add to Tx table demo
-      addTxRow("Deposit","1 Pi","TEST...demo123");
-    }
-  } catch(e){ alert("Payment failed: "+e.message); }
-}
-function depositPi(){ testPiPayment(); }
-function claimBonus(){
-  if(!piConnected){ document.getElementById('bonusClaimOut').innerText = "Connect Pi Wallet first to claim bonus."; return; }
-  document.getElementById('bonusClaimOut').innerText = "✅ Bonus Claim Request Sent — AI Checking: HAS Score + Vesting + Pi KYC... Payout 2/5 = 100 GREYX in 12 Days.";
-}
-function createLock(){
-  let amt = document.getElementById('lockAmt').value; let term = document.getElementById('lockTerm').value;
-  if(!piConnected){ document.getElementById('lockOut').innerText = "Connect Pi Wallet first to lock. Demo Lock: "+amt+" GREYX for "+term+" months (local only)."; return; }
-  document.getElementById('lockOut').innerText = "✅ Lock Request Sent: "+amt+" GREYX for "+term+" months — AI Checking Dynamic Cap + Pi KYC...";
-  addTxRow("Lock", amt+" GREYX", "TEST...lock"+Date.now().toString().slice(-4));
-}
-function addTxRow(type, amt, hash){
-  let tbody = document.getElementById('txHome');
-  let row = document.createElement('tr');
-  row.innerHTML = '<td>Now</td><td>'+mode+'</td><td>'+type+'</td><td>'+amt+'</td><td>'+hash+'</td><td>✅ Confirmed (
+let mode='TESTNET';
+let refCount = 12;
+try{ if(window.Pi){ Pi.init({version:"2.0", sandbox: true}); } }catch(e){}
+async function loginPi(){
+  if(!window.Pi || !Pi.authenticate){
+    piUser = {username:"demo_pioneer", uid:"demo123"};
+    document.getElementById('piStatus').innerHTML = "✅ Demo Login: <b>@demo_pioneer</b> — Pi-Verified ✅ — Pi KYC ✅";
+    document.getElementById('step1').innerHTML = "✅ Done"; document.getElementById('step2').innerHTML
