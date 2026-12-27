@@ -1,0 +1,60 @@
+// GREYX™ Payment Tender - © 2026 GREYX™
+// Shop usage:
+// <script src="https://greyx.vercel.app/greyx-pay.js"></script>
+// <button onclick="payWithGreyX(100,'Tutoring','G...XyZ')">Pay With GREYX™</button>
+
+(function(){
+  const GREYX_PEG = 1000; // 1 Pi = 1000 GREYX
+
+  window.payWithGreyX = async function(amountGreyX, purpose, toWallet){
+    purpose = purpose || "GREYX Payment";
+    toWallet = toWallet || "G...GREYX";
+    const amountPi = amountGreyX / GREYX_PEG;
+    const tx = (window.Pi ? "MAIN" : "TEST") + "..." + Math.random().toString(36).slice(2,6);
+
+    // ISO 20022-style structured record
+    const record = {
+      sender: "Pi-Verified Holder",
+      receiver: toWallet,
+      amountGreyX: amountGreyX,
+      amountPi: amountPi,
+      purpose: purpose,
+      txHash: tx,
+      kyc: "Pi KYC Required",
+      timestamp: new Date().toISOString()
+    };
+
+    if(window.Pi && Pi.createPayment){
+      try{
+        await Pi.createPayment(
+          {amount: amountPi, memo: "GREYX: "+purpose+" - "+amountGreyX+" GREYX", metadata: record},
+          {
+            onReadyForServerApproval: function(id){ console.log("GREYX approval", id); },
+            onReadyForServerCompletion: function(id, txid){ alert("✅ Paid "+amountGreyX+" GREYX™\nTx: "+txid); },
+            onCancel: function(){ alert("Payment cancelled"); },
+            onError: function(e){ alert("Payment error, try in Pi Browser"); }
+          }
+        );
+        return record;
+      }catch(e){ console.log(e); }
+    }
+    // Demo mode outside Pi Browser
+    alert("✅ Demo Paid "+amountGreyX+" GREYX™ ("+amountPi+" Pi)\nFor: "+purpose+"\nTo: "+toWallet+"\nTx: "+tx+"\n© 2026 GREYX™");
+    console.log("GREYX Payment Record", record);
+    return record;
+  };
+
+  window.createGreyXPaymentLink = function(amountGreyX, purpose, toWallet){
+    const base = "https://greyx.vercel.app/pay";
+    return base + "?to=" + encodeURIComponent(toWallet||"G...XyZ") +
+           "&amount=" + amountGreyX +
+           "&for=" + encodeURIComponent(purpose||"Payment");
+  };
+
+  window.addGreyXAsTender = function(shopName, location, toWallet){
+    const link = window.createGreyXPaymentLink(100, shopName, toWallet);
+    const qrText = "GREYX Accepted Here\n" + shopName + "\n" + location + "\nScan With Pi Browser\n" + link + "\n© 2026 GREYX™";
+    alert("✅ GREYX™ Added As Tender\n\n" + qrText + "\n\nPrint this as QR and stick on counter.");
+    return {shopName, location, toWallet, link, qrText};
+  };
+})();
