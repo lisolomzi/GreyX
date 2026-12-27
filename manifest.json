@@ -1,0 +1,24 @@
+{
+  "name": "GREYX™ - Not For Traders, For Holders",
+  "short_name": "GREYX™",
+  "description": "GREYX™ Pi Ecosystem App. Battle Trivia, AMM, Marketplace, Payment Tender. 1 Pi = 1,000 GREYX™. © 2026 GREYX™",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#1a1033",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
