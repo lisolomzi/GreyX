@@ -1,0 +1,91 @@
+{
+  "version": "1.0",
+  "copyright": "© 2026 GREYX™",
+  "topics": [
+    "Pi Network","GREYX Rules","Baskets","Locks Bonus Vesting","AMM Repricing",
+    "Marketplace Payment Tender","ISO 20022 Finance","South Africa","Africa","World History",
+    "Science Technology","Maths Logic","Languages","Sport","Music Movies Culture",
+    "Business Money","Health Nature","Gold Silver","BTC AI","General Knowledge"
+  ],
+  "questions": [
+    {"topic":"Pi Network","q":"Pi Network was founded by graduates of which university?","opts":["Harvard","Stanford","Oxford","UCT"],"a":1},
+    {"topic":"Pi Network","q":"What must a Pioneer pass to move Pi to Mainnet?","opts":["Quiz","KYC","Mining 1 year","Paying fee"],"a":1},
+    {"topic":"Pi Network","q":"Pi Browser is used to access what?","opts":["Only mining","Pi Apps","Bank account","Email"],"a":1},
+
+    {"topic":"GREYX Rules","q":"GREYX Max Supply?","opts":["21M","100B","1B","21B"],"a":0},
+    {"topic":"GREYX Rules","q":"1 Pi = ? GREYX first 30 days peg?","opts":["100","500","1000","10000"],"a":2},
+    {"topic":"GREYX Rules","q":"GREYX motto?","opts":["For Traders","Not For Traders, For Holders","Moon Soon","589"],"a":1},
+
+    {"topic":"Baskets","q":"Gold % in GREYX Baskets?","opts":["10%","25%","35%","50%"],"a":2},
+    {"topic":"Baskets","q":"Silver % in GREYX Baskets?","opts":["10%","15%","25%","35%"],"a":0},
+    {"topic":"Baskets","q":"Which is NOT in GREYX Baskets?","opts":["Gold","BTC","XRP","Silver"],"a":2},
+
+    {"topic":"Locks Bonus Vesting","q":"Bonus total people?","opts":["50","100","500","1000"],"a":1},
+    {"topic":"Locks Bonus Vesting","q":"Vesting period for Bonus?","opts":["30 days","60 days","120 days","1 year"],"a":2},
+    {"topic":"Locks Bonus Vesting","q":"Lock reward Year 3-5 per month?","opts":["0.3%","0.5%","1%","5%"],"a":2},
+
+    {"topic":"AMM Repricing","q":"AMM formula?","opts":["X+Y=K","X x Y = K","X-Y=K","X/Y=0"],"a":1},
+    {"topic":"AMM Repricing","q":"Dynamic Cap formula?","opts":["Pool x 2%","Pool x 20%","Fixed $100","Pool / 2"],"a":0},
+    {"topic":"AMM Repricing","q":"Repricing max change per time?","opts":["1%","10%","27%","50%"],"a":1},
+
+    {"topic":"Marketplace Payment Tender","q":"GREYX Marketplace pays with?","opts":["Cash only","Pi only","Card only","Cheque"],"a":1},
+    {"topic":"Marketplace Payment Tender","q":"Easiest way for spaza to accept GREYX?","opts":["Card machine","QR Code","Bank loan","20 page form"],"a":1},
+    {"topic":"Marketplace Payment Tender","q":"Auto-convert option converts GREYX to?","opts":["Cash","Pi","Gold","Airtime"],"a":1},
+
+    {"topic":"ISO 20022 Finance","q":"ISO 20022 is?","opts":["A coin","Bank messaging standard","$589 price","A comic"],"a":1},
+    {"topic":"ISO 20022 Finance","q":"ISO 20022 first published?","opts":["2004","2016","2018","2023"],"a":0},
+    {"topic":"ISO 20022 Finance","q":"Old SWIFT customer payment message?","opts":["pacs.008","MT103","pain.001","camt.053"],"a":1},
+
+    {"topic":"South Africa","q":"Capital cities of South Africa?","opts":["1","2","3","4"],"a":2},
+    {"topic":"South Africa","q":"Soweto is in which province?","opts":["Western Cape","Gauteng","KZN","Limpopo"],"a":1},
+    {"topic":"South Africa","q":"South Africa currency?","opts":["Dollar","Rand","Pound","Kwacha"],"a":1},
+
+    {"topic":"Africa","q":"Largest country in Africa by area?","opts":["Nigeria","Algeria","Sudan","DRC"],"a":1},
+    {"topic":"Africa","q":"Longest river in Africa?","opts":["Congo","Niger","Nile","Zambezi"],"a":2},
+    {"topic":"Africa","q":"Mount Kilimanjaro is in?","opts":["Kenya","Tanzania","Ethiopia","Uganda"],"a":1},
+
+    {"topic":"World History","q":"World War II ended in?","opts":["1918","1939","1945","1960"],"a":2},
+    {"topic":"World History","q":"First man on the moon?","opts":["Buzz Aldrin","Neil Armstrong","Yuri Gagarin","Elon Musk"],"a":1},
+    {"topic":"World History","q":"Great Wall is in?","opts":["Japan","China","India","Korea"],"a":1},
+
+    {"topic":"Science Technology","q":"Chemical symbol for Gold?","opts":["Gd","Au","Ag","Go"],"a":1},
+    {"topic":"Science Technology","q":"Water formula?","opts":["CO2","H2O","O2","NaCl"],"a":1},
+    {"topic":"Science Technology","q":"Planet closest to Sun?","opts":["Venus","Earth","Mercury","Mars"],"a":2},
+
+    {"topic":"Maths Logic","q":"15 x 4 = ?","opts":["45","60","75","90"],"a":1},
+    {"topic":"Maths Logic","q":"Next number: 2,4,8,16,?","opts":["20","24","32","64"],"a":2},
+    {"topic":"Maths Logic","q":"1000 GREYX = ? Pi at peg?","opts":["0.1 Pi","1 Pi","10 Pi","100 Pi"],"a":1},
+
+    {"topic":"Languages","q":"Ngiyabonga means?","opts":["Hello","Thank you","Goodbye","Please"],"a":1},
+    {"topic":"Languages","q":"Dankie is which language?","opts":["Zulu","Xhosa","Afrikaans","Sesotho"],"a":2},
+    {"topic":"Languages","q":"Molo is greeting in?","opts":["Xhosa","Zulu","Venda","Tsonga"],"a":0},
+
+    {"topic":"Sport","q":"How many players in soccer team on field?","opts":["9","10","11","12"],"a":2},
+    {"topic":"Sport","q":"Springboks play which sport?","opts":["Soccer","Rugby","Cricket","Hockey"],"a":1},
+    {"topic":"Sport","q":"Olympics every how many years?","opts":["2","3","4","5"],"a":2},
+
+    {"topic":"Music Movies Culture","q":"Amapiano originated in?","opts":["Nigeria","South Africa","Ghana","Kenya"],"a":1},
+    {"topic":"Music Movies Culture","q":"How many strings on standard guitar?","opts":["4","5","6","7"],"a":2},
+    {"topic":"Music Movies Culture","q":"Shaka Zulu was king of?","opts":["Xhosa","Zulu","Sotho","Swazi"],"a":1},
+
+    {"topic":"Business Money","q":"Profit = ?","opts":["Income - Expenses","Income + Expenses","Income x Tax","Expenses - Income"],"a":0},
+    {"topic":"Business Money","q":"VAT in South Africa is?","opts":["10%","14%","15%","20%"],"a":2},
+    {"topic":"Business Money","q":"ATM stands for?","opts":["Auto Teller Machine","All Time Money","Africa Trade Market","Auto Transfer Money"],"a":0},
+
+    {"topic":"Health Nature","q":"How many bones in adult human body approx?","opts":["106","206","306","406"],"a":1},
+    {"topic":"Health Nature","q":"Photosynthesis needs?","opts":["Moonlight","Sunlight","Fire","Wind only"],"a":1},
+    {"topic":"Health Nature","q":"Largest mammal?","opts":["Elephant","Blue Whale","Giraffe","Hippo"],"a":1},
+
+    {"topic":"Gold Silver","q":"Chemical symbol for Silver?","opts":["Si","Ag","Au","Sv"],"a":1},
+    {"topic":"Gold Silver","q":"Gold is measured in?","opts":["Litres","Troy ounces","Metres","Watts"],"a":1},
+    {"topic":"Gold Silver","q":"Which is cheaper per ounce usually?","opts":["Gold","Silver","Same","Platinum"],"a":1},
+
+    {"topic":"BTC AI","q":"BTC max supply?","opts":["21M","100M","1B","Unlimited"],"a":0},
+    {"topic":"BTC AI","q":"AI stands for?","opts":["Auto Internet","Artificial Intelligence","Africa Internet","Advanced Input"],"a":1},
+    {"topic":"BTC AI","q":"BTC creator name used?","opts":["Elon Musk","Satoshi Nakamoto","Vitalik","CZ"],"a":1},
+
+    {"topic":"General Knowledge","q":"How many days in leap year?","opts":["364","365","366","367"],"a":2},
+    {"topic":"General Knowledge","q":"How many continents?","opts":["5","6","7","8"],"a":2},
+    {"topic":"General Knowledge","q":"Colours in South African flag?","opts":["4","5","6","7"],"a":2}
+  ]
+}
