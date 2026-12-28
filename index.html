@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GREYX™ v1.8.1 — Battle Trivia All Topics + Payment Tender — © 2026 GREYX™</title>
+<title>GREYX™ v1.8.2 — Battle Trivia + Marketplace Pictures — © 2026 GREYX™</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.png">
 <meta name="theme-color" content="#1a1033">
@@ -26,6 +26,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;borde
 input,textarea,select{width:100%;background:#0f0f16;border:1px solid #2a2a3a;color:#fff;padding:11px;border-radius:12px;margin-top:8px}
 .kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}.kpi div{background:#17171f;border:1px solid #262633;border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font-size:18px}
 .post{background:#0f0f16;border:1px solid #262633;border-radius:12px;padding:12px;margin-top:10px;overflow-wrap:anywhere}
+.listingImg{width:100%;height:240px;object-fit:cover;border-radius:12px;margin-bottom:10px;background:#1e1e2e}
 .aiBox{background:#0f1e1a;border:1px solid #2a4a3a;border-radius:12px;padding:12px;margin-top:10px}
 .piBox,.ammBox{background:#1a1033;border:1px solid #5a3aff;border-radius:12px;padding:14px;margin-top:10px}
 .battleBox{background:linear-gradient(135deg,#2a0a1a,#1a1033);border:2px solid #ffd84d;border-radius:16px;padding:16px;margin-top:10px;text-align:center}
@@ -35,14 +36,13 @@ input,textarea,select{width:100%;background:#0f0f16;border:1px solid #2a2a3a;col
 .codeBox{background:#0f0f16;border:1px solid #262633;border-radius:12px;padding:12px;margin-top:10px;font-family:monospace;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;color:#c9b8ff}
 footer{color:#888;font-size:12px;text-align:center;padding:20px;line-height:1.8}
 footer a{color:#ffd84d}
-.ok{color:#7dffb8}
 </style></head><body>
 <div class="sticky"><a href="#top">🏠 Top</a><a href="#battle">⚔️ Battle Trivia</a><a href="#tender">💳 Payment Tender</a><a href="#amm">⚡ AMM</a><a href="#market">🛒 Marketplace</a><a href="#referral">👥 Referral</a><a href="#picore">🟣 Pi Core</a><a href="#claim">🌐 Early Claim</a></div>
 <div class="top" id="top">
 <div class="hero">
 <img src="logo.png" alt="GREYX™ Logo © 2026 GREYX™" onerror="this.style.display='none'">
 <div class="small">© 2026 GREYX™</div>
-<span class="badge">GREYX™ v1.8.1 • ONE PAGE • ALL TOPICS TRIVIA • PAYMENT TENDER</span>
+<span class="badge">GREYX™ v1.8.2 • ONE PAGE • ALL TOPICS TRIVIA • MARKETPLACE PICTURES</span>
 <h1>GREYX™ — Not For Traders.<br><span>For Holders.</span></h1>
 <p class="muted">21M Max, 1 Pi = 1,000 GREYX™, Founder Locked 3 Years, Repricing Upon Need Thereof Only.</p>
 <div class="kpi"><div><b>1 Pi = 1,000</b><span>GREYX™ Peg</span></div><div><b>21,000,000</b><span>Max Supply</span></div><div><b>$100 → $100,100</b><span>Pool Target</span></div></div>
@@ -59,8 +59,7 @@ footer a{color:#ffd84d}
 
 <div class="card section" id="battle"><h2>⚔️ BATTLE TRIVIA — All Topics Catered For</h2>
 <p class="muted">Pick a topic or Random All Topics. 1 vs 1, 5 rounds, 10s each, fastest correct wins. Winner +10 Score, Loser -3.</p>
-<div id="topicPills"></div>
-<p class="small" id="qStatus">Loading questions.json...</p>
+<div id="topicPills"></div><p class="small" id="qStatus">Loading questions.json...</p>
 <div class="battleBox">
 <div class="vs"><div class="player"><b>You</b><br><span class="small">Score 85</span><br><b id="scoreYou">0</b></div>
 <div><b style="color:#ffd84d;font-size:24px">VS</b><br><span class="small" id="roundInfo">Round 0/5</span><br><b id="timer">10s</b></div>
@@ -68,8 +67,6 @@ footer a{color:#ffd84d}
 <p id="battleQ"><b>Pick topic, then Start Battle</b></p><div id="battleOpts"></div>
 <button class="btn" onclick="startBattle()">⚔️ Start Battle</button>
 <p class="small" id="battleResult"></p></div>
-<table><tr><th>Rank</th><th>Holder</th><th>Wins</th><th>Champion Topic</th></tr>
-<tr><td>1</td><td>G...XyZ</td><td>12</td><td>GREYX™</td></tr><tr><td>2</td><td>G...AbC</td><td>9</td><td>Gold</td></tr></table>
 </div>
 
 <div class="card section" id="tender"><h2>💳 Add GREYX™ As Payment Tender — 2 Minutes, Not Difficult</h2>
@@ -98,14 +95,36 @@ Pay With GREYX™
 </div>
 
 <div class="card section" id="market"><h2>🛒 Pi Marketplace</h2>
-<div class="post"><b>Gold Coin 1 oz — 50 Pi</b><br><span class="small">G...XyZ Pi-Verified ✅ Soweto</span><br>
-<button class="btn" onclick="payWithGreyX(50000,'Gold Coin 1 oz','G...XyZ')">Buy With GREYX™ / Pi</button></div>
-<input id="itemTitle" placeholder="List item title"><input id="itemPrice" type="number" placeholder="Price in GREYX™">
-<button class="btn" onclick="listItem()">List Item</button><div id="marketPosts"></div>
+<p class="muted">Seller: share a clear picture of the item or service. Buyer: only buy what you can see. No picture = no listing.</p>
+
+<div class="post">
+<img class="listingImg" src="logo.png" alt="Gold Coin 1 oz" onerror="this.style.display='none'">
+<b>Gold Coin 1 oz — 50 Pi</b><br>
+<span class="small">G...XyZ Pi-Verified ✅ Soweto • Item for sale</span><br>
+<span class="small">Example listing. Real sellers must upload their own picture below.</span><br>
+<button class="btn" onclick="payWithGreyX(50000,'Gold Coin 1 oz','G...XyZ')">Buy With GREYX™ / Pi</button>
+<button class="btn2" onclick="shareListing('Gold Coin 1 oz',50000)">Share</button>
+</div>
+
+<h3 style="margin-top:16px">Sell Item / Service</h3>
+<select id="itemType"><option>Item for sale</option><option>Service</option></select>
+<input id="itemTitle" placeholder="Title e.g. Haircut, Tutoring, Gold Coin, Phone">
+<input id="itemPrice" type="number" placeholder="Price in GREYX™">
+<input id="itemLoc" placeholder="Location e.g. Soweto, Gauteng">
+<textarea id="itemDesc" rows="3" placeholder="Describe it: condition, size, what is included, delivery / collection, service area"></textarea>
+
+<label class="small">📸 Picture of item / service (required)</label>
+<input id="itemPhoto" type="file" accept="image/*" capture="environment">
+<img id="photoPreview" class="listingImg" style="display:none;margin-top:10px" alt="Your listing picture preview">
+<p class="small" id="photoStatus">No picture yet. Tap above to take a photo or choose from gallery.</p>
+
+<button class="btn" onclick="listItem()">List Item With Picture</button>
+<div id="marketPosts"></div>
+<p class="small" style="margin-top:10px">Phase 1: picture preview is saved on this device for testing. Phase 2: pictures will upload to storage so all buyers see them.</p>
 </div>
 
 <div class="card section" id="referral"><h2>👥 GREYX™ Referrals + Become MM</h2>
-<p class="small">Your link: <b>greyx.vercel.app/?ref=G...XyZ</b> — Counts only if Pi KYC + Deposit 1 Pi + Lock 500 GREYX™. You +10, They +5. Max 20, no pyramid.</p>
+<p class="small">Your link: <b>lisolomzi.github.io/GreyX/?ref=G...XyZ</b> — Counts only if Pi KYC + Deposit 1 Pi + Lock 500 GREYX™. You +10, They +5. Max 20, no pyramid.</p>
 <p class="small">Become MM: Pi owners only, 6 MMs, Score ≥85, Uptime 90%+, Earnings Mon+Thu.</p>
 </div>
 
@@ -113,11 +132,11 @@ Pay With GREYX™
 <p class="small">GREYX™ Ecosystem App in progress. Request: Ecosystem listing review, Early Claim priority for greyx.pi, AMM/Pi Server guidance. We do NOT ask Pi Founders to be MMs, fund, or endorse.</p></div>
 
 <div class="card section" id="claim"><h2>🌐 Early Claim — greyx.pi — In Progress</h2>
-<p class="small">No Bid, missed auction, building now. Request early claim priority while completing usage: 1,000 testers, 10,000 TEST trades, Battle Trivia battles. Update every 30 days.</p></div>
+<p class="small">No Bid, missed auction, building now. Request early claim priority while completing usage: 1,000 testers, 10,000 TEST trades, Battle Trivia battles, Marketplace listings with pictures. Update every 30 days.</p></div>
 
 <footer><b>© 2026 GREYX™ — All Rights Reserved.</b><br>
 <a href="privacy.html">Privacy Policy</a> • <a href="terms.html">Terms of Use</a> • <a href="disclaimer.html">Disclaimer</a><br>
-GREYX™ v1.8.1 One Page • All Topics Battle Trivia • Payment Tender</footer>
+GREYX™ v1.8.2 One Page • All Topics Battle Trivia • Marketplace Pictures • Payment Tender</footer>
 </div>
 <script>
 const PI_APP_ID="YOUR_PI_APP_ID";
@@ -177,5 +196,53 @@ function addTender(){
     '<div class="codeBox">&lt;script src="greyx-pay.js"&gt;&lt;/script&gt;\n&lt;button onclick="payWithGreyX(500,\''+name+'\',\''+wallet+'\')"&gt;\nPay With GREYX™\n&lt;/button&gt;</div>';
 }
 function ammSwap(){let pi=parseFloat(document.getElementById('ammIn').value||0);let out=10000-(100000/(10+pi));document.getElementById('ammOut').value=out.toFixed(2)+" GREYX™";document.getElementById('ammNote').innerText=pi+" Pi → "+out.toFixed(2)+" GREYX™"}
-function listItem(){let t=document.getElementById('itemTitle').value,p=document.getElementById('itemPrice').value;if(!t||!p)return;let d=document.createElement('div');d.className='post';d.innerHTML="<b>"+t+" — "+p+" GREYX™</b><br><button class='btn' onclick=\"payWithGreyX("+p+",'"+t+"','G...XyZ')\">Buy With GREYX™</button>";document.getElementById('marketPosts').prepend(d)}
+
+// Marketplace pictures
+let itemPhotoData="";
+document.getElementById('itemPhoto').addEventListener('change',function(e){
+  const file=e.target.files[0]; if(!file)return;
+  if(!file.type.startsWith('image/')){alert('Please choose a picture');return;}
+  const reader=new FileReader();
+  reader.onload=function(ev){
+    const img=new Image();
+    img.onload=function(){
+      const canvas=document.createElement('canvas');
+      const scale=Math.min(1,900/img.width);
+      canvas.width=img.width*scale; canvas.height=img.height*scale;
+      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+      itemPhotoData=canvas.toDataURL('image/jpeg',0.72);
+      const prev=document.getElementById('photoPreview');
+      prev.src=itemPhotoData; prev.style.display='block';
+      document.getElementById('photoStatus').innerText='✅ Picture ready, compressed for mobile data. Clear picture required, no stolen/scam pictures.';
+    };
+    img.src=ev.target.result;
+  };
+  reader.readAsDataURL(file);
+});
+function escapeHtml(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function listItem(){
+  let type=document.getElementById('itemType').value;
+  let t=document.getElementById('itemTitle').value.trim();
+  let p=document.getElementById('itemPrice').value;
+  let loc=document.getElementById('itemLoc').value.trim()||'Soweto, Gauteng';
+  let desc=document.getElementById('itemDesc').value.trim();
+  if(!t||!p){alert('Add title and price');return;}
+  if(!itemPhotoData){alert('Seller must share a picture of the item or service');return;}
+  let safeTitle=escapeHtml(t), safeLoc=escapeHtml(loc), safeDesc=escapeHtml(desc), safeType=escapeHtml(type);
+  let d=document.createElement('div'); d.className='post';
+  d.innerHTML='<img class="listingImg" src="'+itemPhotoData+'" alt="'+safeTitle+'">'+
+    '<b>'+safeTitle+' — '+p+' GREYX™</b><br>'+
+    '<span class="small">G...You Pi-Verified ✅ '+safeLoc+' • '+safeType+'</span><br>'+
+    '<span class="small">'+safeDesc+'</span><br>'+
+    '<button class="btn" onclick="payWithGreyX('+p+',\''+safeTitle.replace(/'/g,"")+'\',\'G...XyZ\')">Buy With GREYX™ / Pi</button> '+
+    '<button class="btn2" onclick="shareListing(\''+safeTitle.replace(/'/g,"")+'\','+p+')">Share</button>';
+  document.getElementById('marketPosts').prepend(d);
+  document.getElementById('photoStatus').innerText='✅ Listed with picture. Tap Share to send to WhatsApp / Pi Chat.';
+}
+function shareListing(title,price){
+  const text='GREYX™ Marketplace: '+title+' — '+price+' GREYX™\n'+location.href.split('#')[0]+'#market\n© 2026 GREYX™';
+  if(navigator.share){navigator.share({title:title,text:text,url:location.href.split('#')[0]+'#market'});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(text);alert('Listing copied. Paste on WhatsApp.');}
+  else{alert(text);}
+}
 </script></body></html>
