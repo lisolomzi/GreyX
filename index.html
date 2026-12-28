@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GREYX™ v1.8.2 — Battle Trivia + Marketplace Pictures — © 2026 GREYX™</title>
+<title>GREYX™ v1.8.3 — Battle Trivia + Marketplace Pictures — © 2026 GREYX™</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="logo.png">
 <meta name="theme-color" content="#1a1033">
@@ -11,7 +11,7 @@
 .top{max-width:1150px;margin:0 auto;padding:14px}
 .sticky{position:sticky;top:0;z-index:90;background:#0a0a0f;border-bottom:1px solid #2a2a3a;padding:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .sticky a{background:#13131c;color:#fff;border:1px solid #2a2a3a;padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px}
-.hero{background:linear-gradient(135deg,#1a1033,#0f1e3a 55%,#0a2a2a);border:1px solid #2a2a3a;border-radius:20px;padding:26px 20px;margin:14px 0;text-align:center}
+.hero{background:linear-gradient(135deg,#1a1033,#0f1e3a 55%,#0a2a2a);border:1px solid #2a2a3a;border-radius:20px;padding:26px 16px;margin:14px 0;text-align:center;overflow:hidden}
 .hero img{width:140px;height:140px;object-fit:cover;border-radius:18px;border:2px solid #ffd84d}
 .hero h1{font-size:30px;margin-top:12px}.hero h1 span{color:#c9b8ff}
 .badge{display:inline-block;background:#ffd84d;color:#111;padding:6px 12px;border-radius:999px;font-weight:800;font-size:12px}
@@ -24,7 +24,11 @@ table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:8px;borde
 .btn{background:#ffd84d;color:#111;font-weight:800;padding:11px 16px;border-radius:12px;margin-top:10px;cursor:pointer;border:none}
 .btn2{background:#fff;color:#111;font-weight:800;padding:11px 16px;border-radius:12px;margin-top:10px;cursor:pointer;border:none}
 input,textarea,select{width:100%;background:#0f0f16;border:1px solid #2a2a3a;color:#fff;padding:11px;border-radius:12px;margin-top:8px}
-.kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}.kpi div{background:#17171f;border:1px solid #262633;border-radius:12px;padding:12px;text-align:center}.kpi b{display:block;font-size:18px}
+.kpi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin:12px 0;width:100%}
+.kpi div{background:#17171f;border:1px solid #262633;border-radius:12px;padding:12px 6px;text-align:center;min-width:0;overflow-wrap:anywhere}
+.kpi b{display:block;font-size:16px;line-height:1.3}
+.kpi span{display:block;font-size:12px;line-height:1.3;margin-top:4px;color:#b8b8cc}
+@media(max-width:380px){.kpi b{font-size:14px}.kpi span{font-size:11px}}
 .post{background:#0f0f16;border:1px solid #262633;border-radius:12px;padding:12px;margin-top:10px;overflow-wrap:anywhere}
 .listingImg{width:100%;height:240px;object-fit:cover;border-radius:12px;margin-bottom:10px;background:#1e1e2e}
 .aiBox{background:#0f1e1a;border:1px solid #2a4a3a;border-radius:12px;padding:12px;margin-top:10px}
@@ -42,10 +46,14 @@ footer a{color:#ffd84d}
 <div class="hero">
 <img src="logo.png" alt="GREYX™ Logo © 2026 GREYX™" onerror="this.style.display='none'">
 <div class="small">© 2026 GREYX™</div>
-<span class="badge">GREYX™ v1.8.2 • ONE PAGE • ALL TOPICS TRIVIA • MARKETPLACE PICTURES</span>
+<span class="badge">GREYX™ v1.8.3 • ONE PAGE • ALL TOPICS TRIVIA • MARKETPLACE PICTURES</span>
 <h1>GREYX™ — Not For Traders.<br><span>For Holders.</span></h1>
 <p class="muted">21M Max, 1 Pi = 1,000 GREYX™, Founder Locked 3 Years, Repricing Upon Need Thereof Only.</p>
-<div class="kpi"><div><b>1 Pi = 1,000</b><span>GREYX™ Peg</span></div><div><b>21,000,000</b><span>Max Supply</span></div><div><b>$100 → $100,100</b><span>Pool Target</span></div></div>
+<div class="kpi">
+<div><b>1 Pi =<br>1,000</b><span>GREYX™<br>Pi Peg Value</span></div>
+<div><b>21,000,000</b><span>Max GREYX™<br>Supply</span></div>
+<div><b>$100 →<br>$100,100</b><span>Pool<br>Target</span></div>
+</div>
 <div class="piBox"><h3>🟣 Pi Login + Deposit</h3><p class="small" id="piStatus">Not logged in</p>
 <button class="btn2" onclick="loginPi()">Login With Pi</button> <button class="btn" onclick="depositPi()">Deposit 1 Pi</button>
 <p class="small" id="piTx"></p></div>
@@ -96,7 +104,6 @@ Pay With GREYX™
 
 <div class="card section" id="market"><h2>🛒 Pi Marketplace</h2>
 <p class="muted">Seller: share a clear picture of the item or service. Buyer: only buy what you can see. No picture = no listing.</p>
-
 <div class="post">
 <img class="listingImg" src="logo.png" alt="Gold Coin 1 oz" onerror="this.style.display='none'">
 <b>Gold Coin 1 oz — 50 Pi</b><br>
@@ -105,19 +112,16 @@ Pay With GREYX™
 <button class="btn" onclick="payWithGreyX(50000,'Gold Coin 1 oz','G...XyZ')">Buy With GREYX™ / Pi</button>
 <button class="btn2" onclick="shareListing('Gold Coin 1 oz',50000)">Share</button>
 </div>
-
 <h3 style="margin-top:16px">Sell Item / Service</h3>
 <select id="itemType"><option>Item for sale</option><option>Service</option></select>
 <input id="itemTitle" placeholder="Title e.g. Haircut, Tutoring, Gold Coin, Phone">
 <input id="itemPrice" type="number" placeholder="Price in GREYX™">
 <input id="itemLoc" placeholder="Location e.g. Soweto, Gauteng">
 <textarea id="itemDesc" rows="3" placeholder="Describe it: condition, size, what is included, delivery / collection, service area"></textarea>
-
 <label class="small">📸 Picture of item / service (required)</label>
 <input id="itemPhoto" type="file" accept="image/*" capture="environment">
 <img id="photoPreview" class="listingImg" style="display:none;margin-top:10px" alt="Your listing picture preview">
 <p class="small" id="photoStatus">No picture yet. Tap above to take a photo or choose from gallery.</p>
-
 <button class="btn" onclick="listItem()">List Item With Picture</button>
 <div id="marketPosts"></div>
 <p class="small" style="margin-top:10px">Phase 1: picture preview is saved on this device for testing. Phase 2: pictures will upload to storage so all buyers see them.</p>
@@ -136,113 +140,26 @@ Pay With GREYX™
 
 <footer><b>© 2026 GREYX™ — All Rights Reserved.</b><br>
 <a href="privacy.html">Privacy Policy</a> • <a href="terms.html">Terms of Use</a> • <a href="disclaimer.html">Disclaimer</a><br>
-GREYX™ v1.8.2 One Page • All Topics Battle Trivia • Marketplace Pictures • Payment Tender</footer>
+GREYX™ v1.8.3 One Page • All Topics Battle Trivia • Marketplace Pictures • Payment Tender</footer>
 </div>
 <script>
 const PI_APP_ID="YOUR_PI_APP_ID";
 try{if(window.Pi)Pi.init({version:"2.0",sandbox:true})}catch(e){}
 function loginPi(){document.getElementById('piStatus').innerHTML="✅ Demo @demo_pioneer Pi-Verified ✅"}
 function depositPi(){payWithGreyX(1000,"Pi Deposit Demo","G...GREYX")}
-
 let ALL=[],TOPICS=[],selectedTopic="Random All Topics",battleQs=[],round=0,scoreYou=0,scoreOpp=0,timerInt=null,timeLeft=10,startTime=0;
 const fallback=[{topic:"GREYX Rules",q:"GREYX Max Supply?",opts:["21M","100B","1B","21B"],a:0}];
-fetch('questions.json').then(r=>r.json()).then(d=>{
-  ALL=d.questions;TOPICS=d.topics;
-  document.getElementById('qStatus').innerText="✅ Loaded "+ALL.length+" questions, "+TOPICS.length+" topics catered for";
-  renderTopics();
-}).catch(()=>{ALL=fallback;TOPICS=["GREYX Rules"];document.getElementById('qStatus').innerText="Using fallback questions - upload questions.json";renderTopics()});
-
-function renderTopics(){
-  let html='<span class="pill active" onclick="pickTopic(this,\'Random All Topics\')">🎲 Random All Topics</span>';
-  TOPICS.forEach(t=>{html+='<span class="pill" onclick="pickTopic(this,\''+t.replace(/'/g,"")+'\')">'+t+'</span>'});
-  document.getElementById('topicPills').innerHTML=html;
-}
+fetch('questions.json').then(r=>r.json()).then(d=>{ALL=d.questions;TOPICS=d.topics;document.getElementById('qStatus').innerText="✅ Loaded "+ALL.length+" questions, "+TOPICS.length+" topics catered for";renderTopics();}).catch(()=>{ALL=fallback;TOPICS=["GREYX Rules"];document.getElementById('qStatus').innerText="Using fallback questions - upload questions.json";renderTopics()});
+function renderTopics(){let html='<span class="pill active" onclick="pickTopic(this,\'Random All Topics\')">🎲 Random All Topics</span>';TOPICS.forEach(t=>{html+='<span class="pill" onclick="pickTopic(this,\''+t.replace(/'/g,"")+'\')">'+t+'</span>'});document.getElementById('topicPills').innerHTML=html;}
 function pickTopic(el,t){selectedTopic=t;document.querySelectorAll('#topicPills .pill').forEach(p=>p.classList.remove('active'));el.classList.add('active')}
-function startBattle(){
-  let pool=selectedTopic==="Random All Topics"?ALL:ALL.filter(q=>q.topic===selectedTopic);
-  if(pool.length<5)pool=ALL;
-  battleQs=[...pool].sort(()=>Math.random()-0.5).slice(0,5);
-  round=0;scoreYou=0;scoreOpp=0;
-  document.getElementById('scoreYou').innerText=0;document.getElementById('scoreOpp').innerText=0;
-  nextRound();
-}
-function nextRound(){
-  if(round>=5){document.getElementById('battleQ').innerHTML="<b>Finished! You "+scoreYou+" vs Opp "+scoreOpp+" - "+(scoreYou>scoreOpp?"🏆 WIN +10 Score":"Lose -3 Score")+"</b>";document.getElementById('battleOpts').innerHTML="";return}
-  let qq=battleQs[round];
-  document.getElementById('roundInfo').innerText="Round "+(round+1)+"/5 • "+qq.topic;
-  document.getElementById('battleQ').innerHTML="<b>"+qq.q+"</b>";
-  document.getElementById('battleOpts').innerHTML=qq.opts.map((o,i)=>'<button class="btn2 opt" onclick="answer('+i+')">'+o+'</button>').join('');
-  timeLeft=10;startTime=Date.now();document.getElementById('timer').innerText="10s";
-  clearInterval(timerInt);timerInt=setInterval(()=>{timeLeft--;document.getElementById('timer').innerText=timeLeft+"s";if(timeLeft<=0)answer(-1)},1000);
-}
-function answer(i){
-  clearInterval(timerInt);let qq=battleQs[round];let el=(Date.now()-startTime)/1000;
-  let pts=i===qq.a?Math.max(20,Math.round(100-el*8)):0;
-  scoreYou+=pts;scoreOpp+=Math.random()>0.5?60:0;
-  document.getElementById('scoreYou').innerText=scoreYou;document.getElementById('scoreOpp').innerText=scoreOpp;
-  document.getElementById('battleResult').innerText=i===qq.a?"✅ Correct "+el.toFixed(1)+"s +"+pts:"❌ Wrong/timeout";
-  round++;setTimeout(nextRound,1100);
-}
-function addTender(){
-  let name=document.getElementById('shopName').value||"My Shop";
-  let loc=document.getElementById('shopLoc').value||"Soweto, Gauteng";
-  let wallet=document.getElementById('shopWallet').value||"G...XyZ";
-  let mode=document.getElementById('tenderMode').value;
-  let link=createGreyXPaymentLink(100,name,wallet);
-  document.getElementById('tenderOut').innerHTML=
-    "<b>✅ GREYX™ Accepted Here</b><br>"+name+"<br>"+loc+"<br>Mode: "+mode+"<br>Wallet: "+wallet+
-    "<br><br><b>Payment Link:</b><br>"+link+
-    "<br><br><b>QR Text (print this):</b><br>GREYX Accepted Here<br>"+name+"<br>Scan With Pi Browser<br>"+link+
-    '<div class="codeBox">&lt;script src="greyx-pay.js"&gt;&lt;/script&gt;\n&lt;button onclick="payWithGreyX(500,\''+name+'\',\''+wallet+'\')"&gt;\nPay With GREYX™\n&lt;/button&gt;</div>';
-}
+function startBattle(){let pool=selectedTopic==="Random All Topics"?ALL:ALL.filter(q=>q.topic===selectedTopic);if(pool.length<5)pool=ALL;battleQs=[...pool].sort(()=>Math.random()-0.5).slice(0,5);round=0;scoreYou=0;scoreOpp=0;document.getElementById('scoreYou').innerText=0;document.getElementById('scoreOpp').innerText=0;nextRound();}
+function nextRound(){if(round>=5){document.getElementById('battleQ').innerHTML="<b>Finished! You "+scoreYou+" vs Opp "+scoreOpp+" - "+(scoreYou>scoreOpp?"🏆 WIN +10 Score":"Lose -3 Score")+"</b>";document.getElementById('battleOpts').innerHTML="";return}let qq=battleQs[round];document.getElementById('roundInfo').innerText="Round "+(round+1)+"/5 • "+qq.topic;document.getElementById('battleQ').innerHTML="<b>"+qq.q+"</b>";document.getElementById('battleOpts').innerHTML=qq.opts.map((o,i)=>'<button class="btn2 opt" onclick="answer('+i+')">'+o+'</button>').join('');timeLeft=10;startTime=Date.now();document.getElementById('timer').innerText="10s";clearInterval(timerInt);timerInt=setInterval(()=>{timeLeft--;document.getElementById('timer').innerText=timeLeft+"s";if(timeLeft<=0)answer(-1)},1000);}
+function answer(i){clearInterval(timerInt);let qq=battleQs[round];let el=(Date.now()-startTime)/1000;let pts=i===qq.a?Math.max(20,Math.round(100-el*8)):0;scoreYou+=pts;scoreOpp+=Math.random()>0.5?60:0;document.getElementById('scoreYou').innerText=scoreYou;document.getElementById('scoreOpp').innerText=scoreOpp;document.getElementById('battleResult').innerText=i===qq.a?"✅ Correct "+el.toFixed(1)+"s +"+pts:"❌ Wrong/timeout";round++;setTimeout(nextRound,1100);}
+function addTender(){let name=document.getElementById('shopName').value||"My Shop";let loc=document.getElementById('shopLoc').value||"Soweto, Gauteng";let wallet=document.getElementById('shopWallet').value||"G...XyZ";let mode=document.getElementById('tenderMode').value;let link=createGreyXPaymentLink(100,name,wallet);document.getElementById('tenderOut').innerHTML="<b>✅ GREYX™ Accepted Here</b><br>"+name+"<br>"+loc+"<br>Mode: "+mode+"<br>Wallet: "+wallet+"<br><br><b>Payment Link:</b><br>"+link+"<br><br><b>QR Text (print this):</b><br>GREYX Accepted Here<br>"+name+"<br>Scan With Pi Browser<br>"+link+'<div class="codeBox">&lt;script src="greyx-pay.js"&gt;&lt;/script&gt;\n&lt;button onclick="payWithGreyX(500,\''+name+'\',\''+wallet+'\')"&gt;\nPay With GREYX™\n&lt;/button&gt;</div>';}
 function ammSwap(){let pi=parseFloat(document.getElementById('ammIn').value||0);let out=10000-(100000/(10+pi));document.getElementById('ammOut').value=out.toFixed(2)+" GREYX™";document.getElementById('ammNote').innerText=pi+" Pi → "+out.toFixed(2)+" GREYX™"}
-
-// Marketplace pictures
 let itemPhotoData="";
-document.getElementById('itemPhoto').addEventListener('change',function(e){
-  const file=e.target.files[0]; if(!file)return;
-  if(!file.type.startsWith('image/')){alert('Please choose a picture');return;}
-  const reader=new FileReader();
-  reader.onload=function(ev){
-    const img=new Image();
-    img.onload=function(){
-      const canvas=document.createElement('canvas');
-      const scale=Math.min(1,900/img.width);
-      canvas.width=img.width*scale; canvas.height=img.height*scale;
-      canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
-      itemPhotoData=canvas.toDataURL('image/jpeg',0.72);
-      const prev=document.getElementById('photoPreview');
-      prev.src=itemPhotoData; prev.style.display='block';
-      document.getElementById('photoStatus').innerText='✅ Picture ready, compressed for mobile data. Clear picture required, no stolen/scam pictures.';
-    };
-    img.src=ev.target.result;
-  };
-  reader.readAsDataURL(file);
-});
+document.getElementById('itemPhoto').addEventListener('change',function(e){const file=e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose a picture');return;}const reader=new FileReader();reader.onload=function(ev){const img=new Image();img.onload=function(){const canvas=document.createElement('canvas');const scale=Math.min(1,900/img.width);canvas.width=img.width*scale;canvas.height=img.height*scale;canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);itemPhotoData=canvas.toDataURL('image/jpeg',0.72);const prev=document.getElementById('photoPreview');prev.src=itemPhotoData;prev.style.display='block';document.getElementById('photoStatus').innerText='✅ Picture ready, compressed for mobile data. Clear picture required, no stolen/scam pictures.';};img.src=ev.target.result;};reader.readAsDataURL(file);});
 function escapeHtml(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function listItem(){
-  let type=document.getElementById('itemType').value;
-  let t=document.getElementById('itemTitle').value.trim();
-  let p=document.getElementById('itemPrice').value;
-  let loc=document.getElementById('itemLoc').value.trim()||'Soweto, Gauteng';
-  let desc=document.getElementById('itemDesc').value.trim();
-  if(!t||!p){alert('Add title and price');return;}
-  if(!itemPhotoData){alert('Seller must share a picture of the item or service');return;}
-  let safeTitle=escapeHtml(t), safeLoc=escapeHtml(loc), safeDesc=escapeHtml(desc), safeType=escapeHtml(type);
-  let d=document.createElement('div'); d.className='post';
-  d.innerHTML='<img class="listingImg" src="'+itemPhotoData+'" alt="'+safeTitle+'">'+
-    '<b>'+safeTitle+' — '+p+' GREYX™</b><br>'+
-    '<span class="small">G...You Pi-Verified ✅ '+safeLoc+' • '+safeType+'</span><br>'+
-    '<span class="small">'+safeDesc+'</span><br>'+
-    '<button class="btn" onclick="payWithGreyX('+p+',\''+safeTitle.replace(/'/g,"")+'\',\'G...XyZ\')">Buy With GREYX™ / Pi</button> '+
-    '<button class="btn2" onclick="shareListing(\''+safeTitle.replace(/'/g,"")+'\','+p+')">Share</button>';
-  document.getElementById('marketPosts').prepend(d);
-  document.getElementById('photoStatus').innerText='✅ Listed with picture. Tap Share to send to WhatsApp / Pi Chat.';
-}
-function shareListing(title,price){
-  const text='GREYX™ Marketplace: '+title+' — '+price+' GREYX™\n'+location.href.split('#')[0]+'#market\n© 2026 GREYX™';
-  if(navigator.share){navigator.share({title:title,text:text,url:location.href.split('#')[0]+'#market'});}
-  else if(navigator.clipboard){navigator.clipboard.writeText(text);alert('Listing copied. Paste on WhatsApp.');}
-  else{alert(text);}
-}
+function listItem(){let type=document.getElementById('itemType').value;let t=document.getElementById('itemTitle').value.trim();let p=document.getElementById('itemPrice').value;let loc=document.getElementById('itemLoc').value.trim()||'Soweto, Gauteng';let desc=document.getElementById('itemDesc').value.trim();if(!t||!p){alert('Add title and price');return;}if(!itemPhotoData){alert('Seller must share a picture of the item or service');return;}let safeTitle=escapeHtml(t),safeLoc=escapeHtml(loc),safeDesc=escapeHtml(desc),safeType=escapeHtml(type);let d=document.createElement('div');d.className='post';d.innerHTML='<img class="listingImg" src="'+itemPhotoData+'" alt="'+safeTitle+'"><b>'+safeTitle+' — '+p+' GREYX™</b><br><span class="small">G...You Pi-Verified ✅ '+safeLoc+' • '+safeType+'</span><br><span class="small">'+safeDesc+'</span><br><button class="btn" onclick="payWithGreyX('+p+',\''+safeTitle.replace(/'/g,"")+'\',\'G...XyZ\')">Buy With GREYX™ / Pi</button> <button class="btn2" onclick="shareListing(\''+safeTitle.replace(/'/g,"")+'\','+p+')">Share</button>';document.getElementById('marketPosts').prepend(d);document.getElementById('photoStatus').innerText='✅ Listed with picture. Tap Share to send to WhatsApp / Pi Chat.';}
+function shareListing(title,price){const text='GREYX™ Marketplace: '+title+' — '+price+' GREYX™\n'+location.href.split('#')[0]+'#market\n© 2026 GREYX™';if(navigator.share){navigator.share({title:title,text:text,url:location.href.split('#')[0]+'#market'});}else if(navigator.clipboard){navigator.clipboard.writeText(text);alert('Listing copied. Paste on WhatsApp.');}else{alert(text);}}
 </script></body></html>
