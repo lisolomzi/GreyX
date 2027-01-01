@@ -1,150 +1,71 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GREYX™ v1.8.4 — Battle Trivia + Marketplace Pictures — © 2026 GREYX™</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" href="logo.png">
-<meta name="theme-color" content="#1a1033">
-<script src="https://sdk.minepi.com/pi-sdk.js"></script><script src="greyx-pay.js"></script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#0a0a0f;color:#e8e8ef;font-family:Inter,system-ui,sans-serif;line-height:1.6}
-.top{max-width:1150px;margin:0 auto;padding:14px}
-.sticky{position:sticky;top:0;z-index:90;background:#0a0a0f;border-bottom:1px solid #2a2a3a;padding:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.sticky a{background:#13131c;color:#fff;border:1px solid #2a2a3a;padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px}
-.hero{background:linear-gradient(135deg,#1a1033,#0f1e3a 55%,#0a2a2a);border:1px solid #2a2a3a;border-radius:20px;padding:26px 16px;margin:14px 0;text-align:center;overflow:hidden}
-.hero img{width:140px;height:140px;object-fit:cover;border-radius:18px;border:2px solid #ffd84d}
-.hero h1{font-size:30px;margin-top:12px}.hero h1 span{color:#c9b8ff}
-.badge{display:inline-block;background:#ffd84d;color:#111;padding:6px 12px;border-radius:999px;font-weight:800;font-size:12px}
-.section{scroll-margin-top:70px}.card{background:#13131c;border:1px solid #262633;border-radius:16px;padding:16px;margin-bottom:12px}
-.card h2{font-size:20px;color:#ffd84d;margin-bottom:8px}.small{font-size:12px;color:#9a9aad}.muted{color:#a8a8bb;font-size:13px}
-.row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px dashed #2a2a3a;font-size:14px}
-.pill{display:inline-block;background:#1e1e2e;border:1px solid #333344;padding:4px 10px;border-radius:999px;font-size:12px;margin:2px;cursor:pointer}.pill.active{background:#ffd84d;color:#111}
-.btn{background:#ffd84d;color:#111;font-weight:800;padding:11px 16px;border-radius:12px;margin-top:10px;cursor:pointer;border:none}
-.btn2{background:#fff;color:#111;font-weight:800;padding:11px 16px;border-radius:12px;margin-top:10px;cursor:pointer;border:none}
-input,textarea,select{width:100%;background:#0f0f16;border:1px solid #2a2a3a;color:#fff;padding:11px;border-radius:12px;margin-top:8px}
-.kpi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:8px;margin:12px 0;width:100%}
-.kpi div{background:#17171f;border:1px solid #262633;border-radius:12px;padding:12px 6px;text-align:center;min-width:0;overflow-wrap:anywhere}
-.kpi b{display:block;font-size:16px;line-height:1.3}.kpi span{display:block;font-size:12px;line-height:1.3;margin-top:4px;color:#b8b8cc}
-@media(max-width:380px){.kpi b{font-size:14px}.kpi span{font-size:11px}}
-.post{background:#0f0f16;border:1px solid #262633;border-radius:12px;padding:12px;margin-top:10px;overflow-wrap:anywhere}
-.listingImg{width:100%;height:240px;object-fit:cover;border-radius:12px;margin-bottom:10px;background:#1e1e2e}
-.aiBox{background:#0f1e1a;border:1px solid #2a4a3a;border-radius:12px;padding:12px;margin-top:10px}
-.piBox,.ammBox{background:#1a1033;border:1px solid #5a3aff;border-radius:12px;padding:14px;margin-top:10px}
-.battleBox{background:linear-gradient(135deg,#2a0a1a,#1a1033);border:2px solid #ffd84d;border-radius:16px;padding:16px;margin-top:10px;text-align:center}
-.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin:12px 0}
-.player{background:#0f0f16;border:1px solid #333344;border-radius:12px;padding:12px}.opt{width:100%;text-align:left}
-.codeBox{background:#0f0f16;border:1px solid #262633;border-radius:12px;padding:12px;margin-top:10px;font-family:monospace;font-size:12px;line-height:1.6;white-space:pre-wrap;word-break:normal;overflow-wrap:break-word;color:#c9b8ff}
-footer{color:#888;font-size:12px;text-align:center;padding:20px;line-height:1.8}footer a{color:#ffd84d}
-</style></head><body>
-<div class="sticky"><a href="#top">🏠 Top</a><a href="#battle">⚔️ Battle Trivia</a><a href="#tender">💳 Payment Tender</a><a href="#amm">⚡ AMM</a><a href="#market">🛒 Marketplace</a><a href="#referral">👥 Referral</a><a href="#picore">🟣 Pi Core</a><a href="#claim">🌐 Early Claim</a></div>
-<div class="top" id="top">
-<div class="hero">
-<img src="logo.png" alt="GREYX™ Logo © 2026 GREYX™" onerror="this.style.display='none'">
-<div class="small">© 2026 GREYX™</div>
-<span class="badge">GREYX™ v1.8.4 • ONE PAGE • ALL TOPICS TRIVIA • MARKETPLACE PICTURES</span>
-<h1>GREYX™ — Not For Traders.<br><span>For Holders.</span></h1>
-<p class="muted">21M Max, 1 Pi = 1,000 GREYX™, Founder Locked 3 Years, Repricing Upon Need Thereof Only.</p>
-<div class="kpi">
-<div><b>1 Pi =<br>1,000</b><span>GREYX™<br>Pi Peg Value</span></div>
-<div><b>21,000,000</b><span>Max GREYX™<br>Supply</span></div>
-<div><b>$100 →<br>$100,100</b><span>Pool<br>Target</span></div>
-</div>
-<div class="piBox"><h3>🟣 Pi Login + Deposit</h3><p class="small" id="piStatus">Not logged in</p>
-<button class="btn2" onclick="loginPi()">Login With Pi</button> <button class="btn" onclick="depositPi()">Deposit 1 Pi</button><p class="small" id="piTx"></p></div>
-</div>
-
-<div class="card section" id="home"><h2>1. HOME</h2>
-<div class="row"><span>Pool</span><b>$10,100</b></div><div class="row"><span>Dynamic Cap Pool x 2%</span><b>$202</b></div>
-<div class="aiBox"><b>🤖 AI Auditor:</b> ✅ 30 Days Clean, 0 Wash, 0 Collusion</div>
-<p class="small" style="margin-top:10px">GREYX™ uses automated systems for AMM, moderation and audit. See <a href="disclaimer.html" style="color:#ffd84d">Disclaimer</a>.</p></div>
-
-<div class="card section" id="battle"><h2>⚔️ BATTLE TRIVIA — All Topics Catered For</h2>
-<p class="muted">Pick a topic or Random All Topics. 1 vs 1, 5 rounds, 10s each, fastest correct wins. Winner +10 Score, Loser -3.</p>
-<div id="topicPills"></div><p class="small" id="qStatus">Loading questions.json...</p>
-<div class="battleBox"><div class="vs"><div class="player"><b>You</b><br><span class="small">Score 85</span><br><b id="scoreYou">0</b></div>
-<div><b style="color:#ffd84d;font-size:24px">VS</b><br><span class="small" id="roundInfo">Round 0/5</span><br><b id="timer">10s</b></div>
-<div class="player"><b>Opponent</b><br><span class="small">Score 82</span><br><b id="scoreOpp">0</b></div></div>
-<p id="battleQ"><b>Pick topic, then Start Battle</b></p><div id="battleOpts"></div>
-<button class="btn" onclick="startBattle()">⚔️ Start Battle</button><p class="small" id="battleResult"></p></div></div>
-
-<div class="card section" id="tender"><h2>💳 Add GREYX™ As Payment Tender — 2 Minutes, Not Difficult</h2>
-<p class="muted">For spaza, shop, freelancer, website. No card machine, no 20-page form. Pi KYC is enough.</p>
-<input id="shopName" placeholder="Shop Name e.g. Soweto Spaza"><input id="shopLoc" placeholder="Location e.g. Soweto, Gauteng">
-<input id="shopWallet" placeholder="Your masked wallet e.g. G...XyZ">
-<select id="tenderMode"><option>Hold GREYX™</option><option>Auto-Convert To Pi</option><option>Split 50/50</option></select>
-<button class="btn" onclick="addTender()">Add My Shop — Generate QR / Link</button>
-<div class="post" id="tenderOut">Your QR text, payment link and button code will show here.</div>
-<h3 style="margin-top:14px">Test Payment</h3>
-<button class="btn2" onclick="payWithGreyX(100,'Test Payment','G...XyZ')">Pay With GREYX™ — 100 GREYX™</button><br>
-<button class="btn2" onclick="payWithGreyX(500,'Haircut','G...XyZ')">Pay With GREYX™ — 500 GREYX™</button>
-<p class="small" style="margin-top:12px">Shop copy-paste code:</p>
-<div class="codeBox">&lt;script
-  src="greyx-pay.js"&gt;
-&lt;/script&gt;
-&lt;button onclick="payWithGreyX(
-  500,
-  'Haircut',
-  'G...XyZ'
-)"&gt;
-  Pay With GREYX™
-&lt;/button&gt;</div>
-</div>
-
-<div class="card section" id="amm"><h2>⚡ AMM + Repricing Upon Need Thereof</h2>
-<div class="ammBox">AMM X x Y = K. 10,000 GREYX™ x 10 Pi = 100,000. Max trade = Cap $202.</div>
-<input id="ammIn" type="number" value="1"><input id="ammOut" readonly placeholder="You get GREYX™">
-<button class="btn" onclick="ammSwap()">Swap Pi → GREYX™</button><p class="small" id="ammNote"></p>
-<p class="small">Reprice ONLY if: Pool +20%, Basket +15%, Demand/Liquidity &gt;2 or &lt;0.5 for 7 days, Supply ±10%, Slippage &gt;5% for 3 days. AI proposes, DAO 4/6, Community 51%, 24h delay, max 10%, 30 days cooling.</p></div>
-
-<div class="card section" id="market"><h2>🛒 Pi Marketplace</h2>
-<p class="muted">Seller: share a clear picture of the item or service. Buyer: only buy what you can see. No picture = no listing.</p>
-<div class="post"><img class="listingImg" src="logo.png" alt="Gold Coin 1 oz" onerror="this.style.display='none'">
-<b>Gold Coin 1 oz — 50 Pi</b><br><span class="small">G...XyZ Pi-Verified ✅ Soweto • Item for sale</span><br>
-<span class="small">Example listing. Real sellers must upload their own picture below.</span><br>
-<button class="btn" onclick="payWithGreyX(50000,'Gold Coin 1 oz','G...XyZ')">Buy With GREYX™ / Pi</button>
-<button class="btn2" onclick="shareListing('Gold Coin 1 oz',50000)">Share</button></div>
-<h3 style="margin-top:16px">Sell Item / Service</h3>
-<select id="itemType"><option>Item for sale</option><option>Service</option></select>
-<input id="itemTitle" placeholder="Title e.g. Haircut, Tutoring, Gold Coin, Phone">
-<input id="itemPrice" type="number" placeholder="Price in GREYX™"><input id="itemLoc" placeholder="Location e.g. Soweto, Gauteng">
-<textarea id="itemDesc" rows="3" placeholder="Describe it: condition, size, what is included, delivery / collection, service area"></textarea>
-<label class="small">📸 Picture of item / service (required)</label>
-<input id="itemPhoto" type="file" accept="image/*" capture="environment">
-<img id="photoPreview" class="listingImg" style="display:none;margin-top:10px" alt="Your listing picture preview">
-<p class="small" id="photoStatus">No picture yet. Tap above to take a photo or choose from gallery.</p>
-<button class="btn" onclick="listItem()">List Item With Picture</button><div id="marketPosts"></div>
-<p class="small" style="margin-top:10px">Phase 1: picture preview is saved on this device for testing. Phase 2: pictures will upload to storage so all buyers see them.</p></div>
-
-<div class="card section" id="referral"><h2>👥 GREYX™ Referrals + Become MM</h2>
-<p class="small">Your link: <b>lisolomzi.github.io/GreyX/?ref=G...XyZ</b> — Counts only if Pi KYC + Deposit 1 Pi + Lock 500 GREYX™. You +10, They +5. Max 20, no pyramid.</p>
-<p class="small">Become MM: Pi owners only, 6 MMs, Score ≥85, Uptime 90%+, Earnings Mon+Thu.</p></div>
-
-<div class="card section" id="picore"><h2>🟣 For Pi Core Team</h2>
-<p class="small">GREYX™ Ecosystem App in progress. Request: Ecosystem listing review, Early Claim priority for greyx.pi, AMM/Pi Server guidance. We do NOT ask Pi Founders to be MMs, fund, or endorse.</p></div>
-
-<div class="card section" id="claim"><h2>🌐 Early Claim — greyx.pi — In Progress</h2>
-<p class="small">No Bid, missed auction, building now. Request early claim priority while completing usage: 1,000 testers, 10,000 TEST trades, Battle Trivia battles, Marketplace listings with pictures. Update every 30 days.</p></div>
-
-<footer><b>© 2026 GREYX™ — All Rights Reserved.</b><br>
-<a href="privacy.html">Privacy Policy</a> • <a href="terms.html">Terms of Use</a> • <a href="disclaimer.html">Disclaimer</a><br>
-GREYX™ v1.8.4 One Page • All Topics Battle Trivia • Marketplace Pictures • Payment Tender</footer>
-</div>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GREYX™ v1.9.0</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4b0082">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GREYX™">
+<link rel="apple-touch-icon" href="logo.png"><link rel="icon" href="logo.png">
+<!-- GREYX™ v1.9.0 — Original © 2026-2027 GREYX™ — See LICENSE.md -->
+<script src="https://cdn.jsdelivr.net/npm/stellar-sdk@12.0.0/dist/stellar-sdk.min.js"></script>
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.0/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>body{background:#0a0a0f;color:#fff;font-family:system-ui,Arial;padding:12px;margin:0}.card{background:#15151f;border:1px solid #2a2a3a;border-radius:16px;padding:16px;margin:12px 0}.btn{background:#ffd84d;color:#111;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;margin:4px 2px}.btn2{background:#222;color:#fff;border:1px solid #444;padding:8px 12px;border-radius:10px;cursor:pointer;margin:4px 2px}.pill{display:inline-block;background:#222;padding:6px 12px;border-radius:999px;margin:3px;cursor:pointer;font-size:13px}.pill.active{background:#ffd84d;color:#111;font-weight:800}.post{background:#0f0f18;border:1px solid #2a2a3a;border-radius:12px;padding:12px;margin:8px 0}input,select,textarea{width:100%;background:#0f0f18;color:#fff;border:1px solid #333;border-radius:10px;padding:10px;margin:6px 0;box-sizing:border-box}.small{font-size:12px;color:#aaa}.muted{color:#aaa}.gold{color:#ffd84d}.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi div{background:#0f0f18;border:1px solid #2a2a3a;border-radius:12px;padding:12px;text-align:center}</style></head><body>
+<img src="logo.png" alt="GREYX™ Logo — Gold X on Purple" style="width:72px;height:72px;border-radius:16px">
+<h1>GREYX™ <span class="gold">v1.9.0</span></h1>
+<p class="muted">Pi Ecosystem App • AI v1.9.0 • 1 Jan 2027 • Testnet Only • 1 Pi = 1,000 GREYX™ • Max Supply 21M • Cap $202</p>
+<p class="small">Official: Gold X on Purple • Name: GREYX™ • Site: lisolomzi.github.io/GreyX • If any is different, it is fake.</p>
+<p><button class="btn" onclick="installApp()">📲 Install As App</button> <button class="btn" onclick="piLogin()">Login with Pi</button> <span id="piStatus" class="small">Not logged in</span></p>
+<div class="kpi"><div><b>Pool Target</b><br>$100 → $100,100</div><div><b>Max Trade</b><br>$202</div><div><b>AI Version</b><br>v1.9.0 • ≥90%</div><div><b>Fee</b><br>5% = 1/20 • Escrow 1% = 1/100</div></div>
+<div class="card"><h3>📊 Pool Chart</h3><canvas id="poolChart" height="100"></canvas></div>
+<div class="card"><h3>💳 GREYX™ Pay QR</h3><div id="payQR"></div><p class="small">Never share passphrase.</p></div>
+<div class="card"><h3>🧮 Fee Calculator</h3><input id="feePrice" type="number" value="20000"><button class="btn" onclick="calcFeeUI()">Calculate</button><div id="feeOut" class="small"></div><p class="small">Split: Developers 40% (2/5) • Treasury 20% (1/5) • Hosting 15% (3/20) • Marketing 15% (3/20) • Operations 10% (1/10)</p></div>
+<div class="card"><h2>🛒 Developers Marketplace</h2><div class="post"><b>Thabo M. — Pi Pay Button — 20,000 GREYX™</b><br><span class="small">⭐ Seller 4.9 • ⭐ Buyer Trust 4.9</span><br><button class="btn" onclick="payWithGreyX(20000,'Pi Pay Button','G...XyZ')">Buy — 20,000 GREYX™</button></div><input id="svcName" placeholder="Your name"><input id="svcTitle" placeholder="Service title"><input id="svcPrice" type="number" placeholder="Price in GREYX™"><select id="svcCat"><option>AI Service</option><option>App Development</option><option>Voiceover</option><option>Animated Video</option><option>Translation</option><option>Design</option><option>On-Call</option><option>Physical Service</option></select><textarea id="svcDesc" rows="2" placeholder="What do you do? Delivery time?"></textarea><button class="btn" onclick="addListing()">List Service — 500 GREYX™ / 30 days</button><div id="listings"></div></div>
+<div class="card"><h2>🤖 AI Services</h2><p class="small">AI Tutor • AI Logo 4,000 • AI Script 2,500 • AI Shop Assistant 15,000 • AI Scam Detector Free 1/day • AI Video from 3,000 • AI Voice from 500</p><select id="aiTool"><option>AI Tutor</option><option>AI Logo</option><option>AI Script</option><option>AI Shop Assistant</option><option>AI Scam Detector</option><option>AI Video</option><option>AI Voice</option></select><textarea id="aiPrompt" rows="2" placeholder="What do you need AI to do?"></textarea><button class="btn" onclick="orderAI()">Order AI Tool</button><div id="aiOrders"></div></div>
+<div class="card"><h2>🧠 AI Contributors + 💻 Code Suggestions</h2><select id="aiTaskType"><option>Add Regional Questions</option><option>Translate AI</option><option>Fix AI Mistake</option><option>Test AI / Find Bug</option><option>Build AI Tool</option></select><textarea id="aiContribution" rows="2" placeholder="Contribution + source"></textarea><input id="aiContribName" placeholder="Developer name"><button class="btn" onclick="submitAI()">Submit — Pending Review</button><div id="aiContribPosts"></div><h3>💻 Suggest Code</h3><textarea id="codeProblem" rows="2" placeholder="What problem does code fix?"></textarea><textarea id="codeSnippet" rows="3" placeholder="Paste code. NO passphrase / private key / seed."></textarea><button class="btn" onclick="submitCode()">Submit Code — Sandbox Review</button><div id="codePosts"></div></div>
+<div class="card"><h2>🛡️ AI Protection</h2><input id="checkLink" placeholder="Paste link to check"><button class="btn2" onclick="checkPhish()">Check Link</button><span id="phishOut" class="small"></span><p class="small">Wash, Collusion, Front-Run, Spoofing, Pump, Cap, Sybil • Today: 1,240 checked, 2 blocked</p></div>
+<div class="card"><h2>🎬 Animated Videos + 🎙️ Voiceover</h2><select id="videoType"><option>Shop Ad — 30 sec</option><option>App Explainer — 60 sec</option><option>Birthday — 30 sec</option><option>Tutorial — 2 min</option></select><select id="videoLang"><option>English</option><option>Zulu</option><option>Xhosa</option><option>Yoruba</option><option>Tagalog</option><option>Portuguese</option><option>Spanish</option><option>French</option></select><textarea id="videoBrief" rows="2" placeholder="Brief: What is video for?"></textarea><button class="btn" onclick="orderVideo()">Order Video — From 3,000 GREYX™</button><div id="videoOrders"></div><h3>Sell Your Voice</h3><input id="voiceName" placeholder="Artist name"><input id="voicePrice" type="number" placeholder="Price per 30 sec"><button class="btn" onclick="addVoice()">Create Voice Profile</button><div id="voicePosts"></div></div>
+<div class="card"><h2>🎮 Battle Trivia</h2><p class="small">MCQ +10, Fill +15, Wrong -3</p><div id="regionPills"></div><div id="topicPills"></div><p><button class="btn" onclick="startBattle()">Start Battle — 5 Rounds</button> <span id="battleScore" class="small">Score: 0</span></p><div id="battleQ"></div><div id="battleOpts"></div><div id="battleFeedback" class="small"></div></div>
+<div class="card"><h2>📊 Progress Tracker + Escrow</h2><p class="small">Seller Done + Buyer Approved + AI Check = Money per milestone. 7 days no response + proof = Auto-release.</p><div style="background:#222;border-radius:10px;overflow:hidden"><div id="progressBar" style="width:50%;background:#ffd84d;color:#111;text-align:center;font-weight:800;padding:4px">50%</div></div><div id="milestones"></div><input id="milestoneProof" placeholder="Seller: Proof link / photo / tracking"><button class="btn" onclick="sellerMarkDone()">Seller: Mark Done</button><button class="btn2" onclick="buyerApprove()">Buyer: ✅ Approve</button><button class="btn2" onclick="buyerReject()">Buyer: ❌ Request Fix</button><div id="escrowStatus" class="small"></div></div>
+<div class="card"><h2>💡 Suggestions</h2><select id="fbType"><option>Suggestion</option><option>Constructive Criticism</option><option>Bug Report</option></select><input id="fbTitle" placeholder="Title"><textarea id="fbDetail" rows="2" placeholder="What is wrong? What is fix? 20+ chars."></textarea><button class="btn" onclick="addFeedback()">Post Suggestion</button><div id="fbPosts"></div></div>
+<div class="card"><p class="small">© 2026-2027 GREYX™ • Original Code • <a href="LICENSE.md" style="color:#ffd84d">License & Attribution</a> • GREYX™ is not Pi. No guaranteed profit. Never share passphrase. Testnet Only.</p></div>
 <script>
-const PI_APP_ID="YOUR_PI_APP_ID";
-try{if(window.Pi)Pi.init({version:"2.0",sandbox:true})}catch(e){}
-function loginPi(){document.getElementById('piStatus').innerHTML="✅ Demo @demo_pioneer Pi-Verified ✅"}
-function depositPi(){payWithGreyX(1000,"Pi Deposit Demo","G...GREYX")}
-let ALL=[],TOPICS=[],selectedTopic="Random All Topics",battleQs=[],round=0,scoreYou=0,scoreOpp=0,timerInt=null,timeLeft=10,startTime=0;
-const fallback=[{topic:"GREYX Rules",q:"GREYX Max Supply?",opts:["21M","100B","1B","21B"],a:0}];
-fetch('questions.json').then(r=>r.json()).then(d=>{ALL=d.questions;TOPICS=d.topics;document.getElementById('qStatus').innerText="✅ Loaded "+ALL.length+" questions, "+TOPICS.length+" topics catered for";renderTopics();}).catch(()=>{ALL=fallback;TOPICS=["GREYX Rules"];document.getElementById('qStatus').innerText="Using fallback questions - upload questions.json";renderTopics()});
-function renderTopics(){let html='<span class="pill active" onclick="pickTopic(this,\'Random All Topics\')">🎲 Random All Topics</span>';TOPICS.forEach(t=>{html+='<span class="pill" onclick="pickTopic(this,\''+t.replace(/'/g,"")+'\')">'+t+'</span>'});document.getElementById('topicPills').innerHTML=html;}
-function pickTopic(el,t){selectedTopic=t;document.querySelectorAll('#topicPills .pill').forEach(p=>p.classList.remove('active'));el.classList.add('active')}
-function startBattle(){let pool=selectedTopic==="Random All Topics"?ALL:ALL.filter(q=>q.topic===selectedTopic);if(pool.length<5)pool=ALL;battleQs=[...pool].sort(()=>Math.random()-0.5).slice(0,5);round=0;scoreYou=0;scoreOpp=0;document.getElementById('scoreYou').innerText=0;document.getElementById('scoreOpp').innerText=0;nextRound();}
-function nextRound(){if(round>=5){document.getElementById('battleQ').innerHTML="<b>Finished! You "+scoreYou+" vs Opp "+scoreOpp+" - "+(scoreYou>scoreOpp?"🏆 WIN +10 Score":"Lose -3 Score")+"</b>";document.getElementById('battleOpts').innerHTML="";return}let qq=battleQs[round];document.getElementById('roundInfo').innerText="Round "+(round+1)+"/5 • "+qq.topic;document.getElementById('battleQ').innerHTML="<b>"+qq.q+"</b>";document.getElementById('battleOpts').innerHTML=qq.opts.map((o,i)=>'<button class="btn2 opt" onclick="answer('+i+')">'+o+'</button>').join('');timeLeft=10;startTime=Date.now();document.getElementById('timer').innerText="10s";clearInterval(timerInt);timerInt=setInterval(()=>{timeLeft--;document.getElementById('timer').innerText=timeLeft+"s";if(timeLeft<=0)answer(-1)},1000);}
-function answer(i){clearInterval(timerInt);let qq=battleQs[round];let el=(Date.now()-startTime)/1000;let pts=i===qq.a?Math.max(20,Math.round(100-el*8)):0;scoreYou+=pts;scoreOpp+=Math.random()>0.5?60:0;document.getElementById('scoreYou').innerText=scoreYou;document.getElementById('scoreOpp').innerText=scoreOpp;document.getElementById('battleResult').innerText=i===qq.a?"✅ Correct "+el.toFixed(1)+"s +"+pts:"❌ Wrong/timeout";round++;setTimeout(nextRound,1100);}
-function addTender(){let name=document.getElementById('shopName').value||"My Shop";let loc=document.getElementById('shopLoc').value||"Soweto, Gauteng";let wallet=document.getElementById('shopWallet').value||"G...XyZ";let mode=document.getElementById('tenderMode').value;let link=createGreyXPaymentLink(100,name,wallet);document.getElementById('tenderOut').innerHTML="<b>✅ GREYX™ Accepted Here</b><br>"+name+"<br>"+loc+"<br>Mode: "+mode+"<br>Wallet: "+wallet+"<br><br><b>Payment Link:</b><br>"+link+"<br><br><b>QR Text (print this):</b><br>GREYX Accepted Here<br>"+name+"<br>Scan With Pi Browser<br>"+link+'<div class="codeBox">&lt;script\n  src="greyx-pay.js"&gt;\n&lt;/script&gt;\n&lt;button onclick="payWithGreyX(\n  500,\n  \''+name+'\',\n  \''+wallet+'\'\n)"&gt;\n  Pay With GREYX™\n&lt;/button&gt;</div>';}
-function ammSwap(){let pi=parseFloat(document.getElementById('ammIn').value||0);let out=10000-(100000/(10+pi));document.getElementById('ammOut').value=out.toFixed(2)+" GREYX™";document.getElementById('ammNote').innerText=pi+" Pi → "+out.toFixed(2)+" GREYX™"}
-let itemPhotoData="";
-document.getElementById('itemPhoto').addEventListener('change',function(e){const file=e.target.files[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Please choose a picture');return;}const reader=new FileReader();reader.onload=function(ev){const img=new Image();img.onload=function(){const canvas=document.createElement('canvas');const scale=Math.min(1,900/img.width);canvas.width=img.width*scale;canvas.height=img.height*scale;canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);itemPhotoData=canvas.toDataURL('image/jpeg',0.72);const prev=document.getElementById('photoPreview');prev.src=itemPhotoData;prev.style.display='block';document.getElementById('photoStatus').innerText='✅ Picture ready, compressed for mobile data. Clear picture required, no stolen/scam pictures.';};img.src=ev.target.result;};reader.readAsDataURL(file);});
-function escapeHtml(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function listItem(){let type=document.getElementById('itemType').value;let t=document.getElementById('itemTitle').value.trim();let p=document.getElementById('itemPrice').value;let loc=document.getElementById('itemLoc').value.trim()||'Soweto, Gauteng';let desc=document.getElementById('itemDesc').value.trim();if(!t||!p){alert('Add title and price');return;}if(!itemPhotoData){alert('Seller must share a picture of the item or service');return;}let safeTitle=escapeHtml(t),safeLoc=escapeHtml(loc),safeDesc=escapeHtml(desc),safeType=escapeHtml(type);let d=document.createElement('div');d.className='post';d.innerHTML='<img class="listingImg" src="'+itemPhotoData+'" alt="'+safeTitle+'"><b>'+safeTitle+' — '+p+' GREYX™</b><br><span class="small">G...You Pi-Verified ✅ '+safeLoc+' • '+safeType+'</span><br><span class="small">'+safeDesc+'</span><br><button class="btn" onclick="payWithGreyX('+p+',\''+safeTitle.replace(/'/g,"")+'\',\'G...XyZ\')">Buy With GREYX™ / Pi</button> <button class="btn2" onclick="shareListing(\''+safeTitle.replace(/'/g,"")+'\','+p+')">Share</button>';document.getElementById('marketPosts').prepend(d);document.getElementById('photoStatus').innerText='✅ Listed with picture. Tap Share to send to WhatsApp / Pi Chat.';}
-function shareListing(title,price){const text='GREYX™ Marketplace: '+title+' — '+price+' GREYX™\n'+location.href.split('#')[0]+'#market\n© 2026 GREYX™';if(navigator.share){navigator.share({title:title,text:text,url:location.href.split('#')[0]+'#market'});}else if(navigator.clipboard){navigator.clipboard.writeText(text);alert('Listing copied. Paste on WhatsApp.');}else{alert(text);}}
+let ALL=[],REGIONS=[],TOPICS=[],selectedRegion="Worldwide Mix",selectedTopic="Random All Topics",score=0,currentQ=null,currentIdx=0,battlePool=[];
+function safeText(t){return DOMPurify.sanitize(String(t||''));}
+let lastAction={}; function rateLimit(k,s){let n=Date.now(); if(lastAction[k]&&n-lastAction[k]<s*1000){alert('Slow down.');return false;} lastAction[k]=n; return true;}
+let deferredPrompt=null; window.addEventListener('beforeinstallprompt',e=>{e.preventDefault(); deferredPrompt=e;});
+function installApp(){ if(deferredPrompt){deferredPrompt.prompt(); deferredPrompt.userChoice.then(c=>{alert(c.outcome==='accepted'?'✅ GREYX™ App Installing — Check Home Screen':'Use Share → Add to Home Screen'); deferredPrompt=null;});} else {alert('📲 Android Chrome → Menu → Add to Home Screen. iPhone Safari → Share → Add to Home Screen. Icon = Gold X on Purple.');} }
+if('serviceWorker' in navigator){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(e=>console.log('SW',e)); }); }
+try{ Pi.init({version:"2.0",sandbox:true}); }catch(e){}
+function piLogin(){ try{ Pi.authenticate(['username','payments'],function(p){console.log(p);}).then(a=>{document.getElementById('piStatus').innerText='Logged in: '+a.user.username;}).catch(e=>{alert('Pi login — Testnet only');}); }catch(e){alert('Open in Pi Browser');} }
+new Chart(document.getElementById('poolChart'),{type:'line',data:{labels:['Day 1','Day 2','Day 3','Day 4','Day 5'],datasets:[{label:'Pool $',data:[100,[STRIPPED]
+new QRCode(document.getElementById('payQR'),{text:'GREYX Pay: G...XyZ — 20000 GREYX™',width:140,height:140});
+function calcFeeUI(){ let p=parseFloat(document.getElementById('feePrice').value)||0; let comm=p*0.05, esc=p*0.01; document.getElementById('feeOut').innerHTML='Seller Gets: '+(p-comm)+' (19/20) • GREYX™ Fee: '+comm+' (1/20) • Escrow: '+esc+' (1/100) • Buyer Pays: '+(p+esc); } calcFeeUI();
+function payWithGreyX(a,w,wal){ alert('GREYX™ Pay: '+a+' for '+w+' — Testnet Only. Escrow holds safely.'); }
+function addListing(){ if(!rateLimit('listing',10)) return; let n=safeText(document.getElementById('svcName').value), t=safeText(document.getElementById('svcTitle').value), p=document.getElementById('svcPrice').value, d=safeText(document.getElementById('svcDesc').value); if(!n||!t||!p){alert('Add name, title, price');return;} let div=document.createElement('div'); div.className='post'; div.innerHTML='<b>'+t+' — '+p+' GREYX™</b><br><span class="small">'+n+'</span><br><span class="small">'+d+'</span>'; document.getElementById('listings').prepend(div); }
+function orderAI(){ let tool=document.getElementById('aiTool').value, pr=safeText(document.getElementById('aiPrompt').value); if(pr.length<10){alert('Add details');return;} let div=document.createElement('div'); div.className='post'; div.innerHTML='<b>🤖 '+tool+'</b><br><span class="small">'+pr+'</span>'; document.getElementById('aiOrders').prepend(div); }
+function submitAI(){ let t=document.getElementById('aiTaskType').value, c=safeText(document.getElementById('aiContribution').value), n=safeText(document.getElementById('aiContribName').value)||'Dev'; if(c.length<20){alert('20+ chars');return;} let div=document.createElement('div'); div.className='post'; div.innerHTML='<b>🧠 '+t+' — Pending Review</b><br><span class="small">'+n+' • 🟡 Needs 2 approvals</span><br><span class="small">'+c+'</span>'; document.getElementById('aiContribPosts').prepend(div); }
+function submitCode(){ let prob=safeText(document.getElementById('codeProblem').value), code=document.getElementById('codeSnippet').value; if(code.toLowerCase().includes('passphrase')||code.toLowerCase().includes('private key')){alert('❌ Rejected: Never passphrase / private key');return;} if(prob.length<20||code.length<30){alert('Add problem + code');return;} let div=document.createElement('div'); div.className='post'; div.innerHTML='<b>💻 Code — Sandbox Review</b><br><span class="small">'+prob+'</span><pre style="white-space:pre-wrap">'+safeText(code)+'</pre>'; document.getElementById('codePosts').prepend(div); }
+function checkPhish(){ let u=document.getElementById('checkLink').value.toLowerCase(); document.getElementById('phishOut').innerText = (u.includes('pi-wallet-free')||u.includes('pi-giveaway')||u.includes('lobstrr')) ? ' ❌ Phishing — Blocked' : (u.includes('minepi.com')||u.includes('lobstr.co')||u.includes('lisolomzi.github.io')) ? ' ✅ Official' : ' ⚠️ Unknown — Check first'; }
+function orderVideo(){ let b=safeText(document.getElementById('videoBrief').value); if(b.length<20){alert('Add brief');return;} let div=document.createElement('div'); div.className='post'; div.innerHTML='<b>🎬 Video Order — '+document.getElementById('videoType').value+'</b><br><span class="small">'+b+'</span>'; document.getElementById('videoOrders').prepend(div); }
+function addVoice(){ let n=safeText(document.getElementById('voiceName').value), p=document.getElementById('voicePrice').value; if(!n||!p){alert('Add name + price');return;} let div=document.createElement('div'); div.className='post'; div.innerHTML='<b>🎙️ '+n+' — '+p+' GREYX™ / 30 sec</b>'; document.getElementById('voicePosts').prepend(div); }
+fetch('questions.json').then(r=>r.json()).then(d=>{ ALL=d.questions; REGIONS=d.regions; TOPICS=d.topics; renderRegions(); renderTopics(); }).catch(e=>{ document.getElementById('battleQ').innerText='Upload questions.json v3'; });
+function renderRegions(){ let h=''; REGIONS.forEach(r=>{ h+='<span class="pill '+(r===selectedRegion?'active':'')+'" onclick="pickRegion(\''+r+'\')">'+r+'</span>'; }); document.getElementById('regionPills').innerHTML=h; }
+function pickRegion(r){ selectedRegion=r; renderRegions(); }
+function renderTopics(){ let all=['Random All Topics'].concat(TOPICS||[]); let h=''; all.forEach(t=>{ h+='<span class="pill '+(t===selectedTopic?'active':'')+'" onclick="pickTopic(\''+t.replace(/'/g,"")+'\')">'+t+'</span>'; }); document.getElementById('topicPills').innerHTML=h; }
+function pickTopic(t){ selectedTopic=t; renderTopics(); }
+function startBattle(){ let pool=ALL.filter(q=> selectedRegion==="Worldwide Mix" ? true : q.region===selectedRegion || q.region==="Worldwide Mix"); if(selectedTopic!=="Random All Topics") pool=pool.filter(q=>q.topic===selectedTopic); if(pool.length<5) pool=ALL; battlePool=pool.sort(()=>Math.random()-0.5).slice(0,5); currentIdx=0; score=0; document.getElementById('battleScore').innerText='Score: 0'; nextQ(); }
+function nextQ(){ if(currentIdx>=battlePool.length){ document.getElementById('battleQ').innerHTML='<b>✅ Battle Done! Final: '+score+'</b>'; document.getElementById('battleOpts').innerHTML=''; return; } currentQ=battlePool[currentIdx]; document.getElementById('battleQ').innerHTML='<b>Q'+(currentIdx+1)+'/5 ['+currentQ.region+' • '+currentQ.topic+']</b><br>'+safeText(currentQ.q); if(currentQ.type==='fill'){ document.getElementById('battleOpts').innerHTML='<span class="small">Hint: '+(currentQ.hint||'')+'</span><br><input id="fillAnswer" placeholder="Type missing word"><button class="btn" onclick="checkFill()">Submit</button>'; } else { let h=''; currentQ.opts.forEach((o,i)=>{ h+='<button class="btn2" onclick="checkMCQ('+i+')">'+safeText(o)+'</button> '; }); document.getElementById('battleOpts').innerHTML=h; } }
+function checkMCQ(i){ if(i===currentQ.a){ score+=10; document.getElementById('battleFeedback').innerText='✅ +10'; } else { score-=3; document.getElementById('battleFeedback').innerText='❌ -3 Correct: '+currentQ.opts[currentQ.a]; } document.getElementById('battleScore').innerText='Score: '+score; currentIdx++; setTimeout(nextQ,800); }
+function checkFill(){ let user=document.getElementById('fillAnswer').value.trim().toLowerCase().replace(/[^a-z0-9]/g,''); let cor=String(currentQ.answer).trim().toLowerCase().replace(/[^a-z0-9]/g,''); if(user===cor){ score+=15; document.getElementById('battleFeedback').innerText='✅ +15 Fill'; } else { score-=3; document.getElementById('battleFeedback').innerText='❌ -3 Correct: '+currentQ.answer; } document.getElementById('battleScore').innerText='Score: '+score; currentIdx++; setTimeout(nextQ,800); }
+let curM=3, totalM=5, prog=[{n:"1. Start",s:"✅ Approved",p:"Scope"},{n:"2. 25% Design",s:"✅ Approved",p:"Screenshot"},{n:"3. 50% Demo",s:"🟡 Waiting Buyer",p:"Test link"},{n:"4. 75% Full",s:"⏳ Not started",p:""},{n:"5. 100% Done",s:"⏳ Not started",p:""}];
+function renderProg(){ let h=''; prog.forEach(m=>{ h+='<div class="post"><b>'+m.n+'</b><br><span class="small">'+m.s+' • '+m.p+'</span></div>'; }); document.getElementById('milestones').innerHTML=h; let pct=Math.round((curM-1)/totalM*100); document.getElementById('progressBar').style.width=pct+'%'; document.getElementById('progressBar').innerText=pct+'%'; } renderProg();
+function sellerMarkDone(){ let p=safeText(document.getElementById('milestoneProof').value); if(!p){alert('Upload proof');return;} prog[curM-1].p=p; prog[curM-1].s='🟡 Seller Done, Waiting Buyer'; renderProg(); }
+function buyerApprove(){ prog[curM-1].s='✅ Approved — GREYX™ released'; renderProg(); curM++; }
+function buyerReject(){ let r=prompt('Why reject? What to fix?'); if(r){ prog[curM-1].s='❌ Fix: '+safeText(r); renderProg(); } }
+function addFeedback(){ if(!rateLimit('fb',10)) return; let t=document.getElementById('fbType').value, title=safeText(document.getElementById('fbTitle').value), detail=safeText(document.getElementById('fbDetail').value); if(!title||detail.length<20){alert('Add title + details 20+');return;} let div=document.createElement('div'); div.className='post'; div.innerHTML='<b>💡 '+t+' — '+title+'</b><br><span class="small">🟡 Under Review</span><br><span class="small">'+detail+'</span>'; document.getElementById('fbPosts').prepend(div); }
 </script></body></html>
