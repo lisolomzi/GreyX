@@ -15,11 +15,45 @@
 <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>body{background:#0a0a0f;color:#fff;font-family:system-ui,Arial;padding:12px;margin:0}.card{background:#15151f;border:1px solid #2a2a3a;border-radius:16px;padding:16px;margin:12px 0}.btn{background:#ffd84d;color:#111;border:0;padding:10px 14px;border-radius:10px;font-weight:800;cursor:pointer;margin:4px 2px}.btn2{background:#222;color:#fff;border:1px solid #444;padding:8px 12px;border-radius:10px;cursor:pointer;margin:4px 2px}.pill{display:inline-block;background:#222;padding:6px 12px;border-radius:999px;margin:3px;cursor:pointer;font-size:13px}.pill.active{background:#ffd84d;color:#111;font-weight:800}.post{background:#0f0f18;border:1px solid #2a2a3a;border-radius:12px;padding:12px;margin:8px 0}input,select,textarea{width:100%;background:#0f0f18;color:#fff;border:1px solid #333;border-radius:10px;padding:10px;margin:6px 0;box-sizing:border-box}.small{font-size:12px;color:#aaa}.muted{color:#aaa}.gold{color:#ffd84d}.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi div{background:#0f0f18;border:1px solid #2a2a3a;border-radius:12px;padding:12px;text-align:center}</style></head><body>
+<style>
+.v18-sticky{position:sticky;top:0;z-index:90;background:#0a0a0f;border-bottom:1px solid #2a2a3a;padding:10px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.v18-sticky a{background:#13131c;color:#fff;border:1px solid #2a2a3a;padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px}
+.v18-top{max-width:1150px;margin:0 auto;padding:14px}
+.v18-hero{background:linear-gradient(135deg,#1a1033,#0f1e3a 55%,#0a2a2a);border:1px solid #2a2a3a;border-radius:20px;padding:26px 16px;margin:14px 0;text-align:center;overflow:hidden}
+.v18-hero img{width:140px!important;height:140px!important;object-fit:cover;border-radius:18px;border:2px solid #ffd84d}
+.v18-hero h1{font-size:30px;margin-top:12px}
+.v18-hero h1 span{color:#c9b8ff}
+.v18-badge{display:inline-block;background:#ffd84d;color:#111;padding:6px 12px;border-radius:999px;font-weight:800;font-size:12px;margin-top:10px}
+.v18-top .card{background:#13131c;border-color:#262633;margin-bottom:12px}
+.v18-top .kpi{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0;width:100%}
+.v18-top .kpi div{background:#17171f;border-color:#262633;min-width:0;overflow-wrap:anywhere}
+.v18-top .kpi b{display:block;font-size:16px;line-height:1.3}
+.v18-top .kpi span{display:block;font-size:12px;line-height:1.3;margin-top:4px;color:#b8b8cc}
+.v18-hero #userPosition{width:auto;min-width:160px}
+.v18-hero p:last-of-type{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px}
+@media(max-width:500px){.v18-top .kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<nav class="v18-sticky" aria-label="GREYX sections">
+  <a href="#top">🏠 Top</a>
+  <a href="#marketplace">🛒 Marketplace</a>
+  <a href="#ai-services">🤖 AI Services</a>
+  <a href="#contributors">🧠 Contributors</a>
+  <a href="#protection">🛡️ Protection</a>
+  <a href="#video-voice">🎬 Video + Voice</a>
+  <a href="#battle">🎮 Battle Trivia</a>
+  <a href="#progress">📊 Progress</a>
+  <a href="#suggestions">💡 Suggestions</a>
+</nav>
+<main class="v18-top" id="top">
+<header class="v18-hero">
 <img src="logo.png" alt="GREYX™ Logo — Gold X on Purple" style="width:72px;height:72px;border-radius:16px">
+<br><span class="v18-badge">ONE PAGE • ALL TOPICS TRIVIA • MARKETPLACE</span>
 <h1>GREYX™ <span class="gold">v1.9.0</span></h1>
 <p class="muted">Pi Ecosystem App • AI v1.9.0 • 1 Jan 2027 • Testnet Only • 1 Pi = 1,000 GREYX™ • Max Supply 21M • Cap $202</p>
 <p class="small">Official: Gold X on Purple • Name: GREYX™ • Site: lisolomzi.github.io/GreyX • If any is different, it is fake.</p>
-<p><button class="btn" onclick="installApp()">📲 Install As App</button> <button class="btn" onclick="piLogin()">Login with Pi</button> <span id="piStatus" class="small">Not logged in</span></p>
+<p><button class="btn" onclick="installApp()">📲 Install As App</button> <select id="userPosition" aria-label="Choose your position"><option>Holder</option><option>Seller</option><option>Developer</option><option>AI Contributor</option><option>Shop Owner</option><option>Voice Artist</option><option>Learner</option></select> <button class="btn" onclick="piLogin()">Login with Pi</button> <span id="piStatus" class="small">Not logged in</span></p>
+</header>
+<section id="positionDashboard" class="card" style="display:none" aria-live="polite"><h2 id="positionDashboardTitle"></h2><div id="positionDashboardContent"></div></section>
 <div class="kpi"><div><b>Pool Target</b><br>$100 → $100,100</div><div><b>Max Trade</b><br>$202</div><div><b>AI Version</b><br>v1.9.0 • ≥90%</div><div><b>Fee</b><br>5% = 1/20 • Escrow 1% = 1/100</div></div>
 <div class="card"><h3>📊 Pool Chart</h3><canvas id="poolChart" height="100"></canvas></div>
 <div class="card"><h3>💳 GREYX™ Pay QR</h3><div id="payQR"></div><p class="small">Never share passphrase.</p></div>
@@ -33,6 +67,7 @@
 <div class="card"><h2>📊 Progress Tracker + Escrow</h2><p class="small">Seller Done + Buyer Approved + AI Check = Money per milestone. 7 days no response + proof = Auto-release.</p><div style="background:#222;border-radius:10px;overflow:hidden"><div id="progressBar" style="width:50%;background:#ffd84d;color:#111;text-align:center;font-weight:800;padding:4px">50%</div></div><div id="milestones"></div><input id="milestoneProof" placeholder="Seller: Proof link / photo / tracking"><button class="btn" onclick="sellerMarkDone()">Seller: Mark Done</button><button class="btn2" onclick="buyerApprove()">Buyer: ✅ Approve</button><button class="btn2" onclick="buyerReject()">Buyer: ❌ Request Fix</button><div id="escrowStatus" class="small"></div></div>
 <div class="card"><h2>💡 Suggestions</h2><select id="fbType"><option>Suggestion</option><option>Constructive Criticism</option><option>Bug Report</option></select><input id="fbTitle" placeholder="Title"><textarea id="fbDetail" rows="2" placeholder="What is wrong? What is fix? 20+ chars."></textarea><button class="btn" onclick="addFeedback()">Post Suggestion</button><div id="fbPosts"></div></div>
 <div class="card"><p class="small">© 2026-2027 GREYX™ • Original Code • <a href="LICENSE.md" style="color:#ffd84d">License & Attribution</a> • GREYX™ is not Pi. No guaranteed profit. Never share passphrase. Testnet Only.</p></div>
+</main>
 <script>
 let ALL=[],REGIONS=[],TOPICS=[],selectedRegion="Worldwide Mix",selectedTopic="Random All Topics",score=0,currentQ=null,currentIdx=0,battlePool=[];
 function safeText(t){return DOMPurify.sanitize(String(t||''));}
@@ -68,4 +103,74 @@ function sellerMarkDone(){ let p=safeText(document.getElementById('milestoneProo
 function buyerApprove(){ prog[curM-1].s='✅ Approved — GREYX™ released'; renderProg(); curM++; }
 function buyerReject(){ let r=prompt('Why reject? What to fix?'); if(r){ prog[curM-1].s='❌ Fix: '+safeText(r); renderProg(); } }
 function addFeedback(){ if(!rateLimit('fb',10)) return; let t=document.getElementById('fbType').value, title=safeText(document.getElementById('fbTitle').value), detail=safeText(document.getElementById('fbDetail').value); if(!title||detail.length<20){alert('Add title + details 20+');return;} let div=document.createElement('div'); div.className='post'; div.innerHTML='<b>💡 '+t+' — '+title+'</b><br><span class="small">🟡 Under Review</span><br><span class="small">'+detail+'</span>'; document.getElementById('fbPosts').prepend(div); }
+</script>
+<script>
+const positionDashboardInfo={
+  "Holder":{summary:"Your GREYX™ holdings and account safety at a glance.",items:["Review your GREYX™ balance and recent activity.","Check the pool target and current trade limit.","Use AI Protection to check a link before opening it."],action:"Holder action: review your activity and protect your account."},
+  "Seller":{summary:"Manage your services, buyer trust, and escrow milestones.",items:["Create or update a Marketplace service listing.","Track buyer approval and escrow progress.","Share delivery proof for your current milestone."],action:"Seller action: keep your listing and delivery proof up to date."},
+  "Developer":{summary:"Find work, publish tools, and track your development services.",items:["List an app, integration, or development service.","Review service orders and milestone progress.","Submit code suggestions for sandbox review."],action:"Developer action: publish a clear service with delivery details."},
+  "AI Contributor":{summary:"Contribute regional knowledge and improve GREYX™ AI tools.",items:["Submit regional questions or translations for review.","Report AI mistakes with supporting sources.","Track pending contribution approvals."],action:"Contributor action: submit a sourced improvement for review."},
+  "Shop Owner":{summary:"Promote your shop and manage creative and AI service orders.",items:["Create a shop-ad video or AI assistant request.","List a product or service in the Marketplace.","Check order status and escrow milestones."],action:"Shop Owner action: prepare a clear brief for your next order."},
+  "Voice Artist":{summary:"Showcase your voice profile and discover voiceover opportunities.",items:["Create a voice profile with your rate per 30 seconds.","Review voiceover requests and delivery details.","Use escrow milestones to track approved work."],action:"Voice Artist action: keep your profile rate and samples current."},
+  "Learner":{summary:"Build knowledge through Battle Trivia and AI learning tools.",items:["Choose a region and topic for Battle Trivia.","Start a five-round quiz and track your score.","Use AI Tutor to explore a learning question."],action:"Learner action: start a trivia round or ask the AI Tutor."}
+};
+function renderPositionDashboard(){
+  const position=document.getElementById('userPosition').value;
+  const info=positionDashboardInfo[position];
+  if(!info) return;
+  document.getElementById('positionDashboardTitle').innerText=position+' Dashboard';
+  const content=document.getElementById('positionDashboardContent');
+  content.replaceChildren();
+  const summary=document.createElement('p');
+  summary.className='small';
+  summary.innerText=info.summary;
+  content.appendChild(summary);
+  info.items.forEach(item=>{
+    const row=document.createElement('div');
+    row.className='post';
+    row.innerText=item;
+    content.appendChild(row);
+  });
+  const action=document.createElement('p');
+  action.className='gold';
+  action.innerText=info.action;
+  content.appendChild(action);
+  document.getElementById('positionDashboard').style.display='';
+}
+const existingPiLogin=window.piLogin;
+new MutationObserver(renderPositionDashboard).observe(document.getElementById('piStatus'),{childList:true,subtree:true,characterData:true});
+window.piLogin=function(){
+  if(existingPiLogin){
+    existingPiLogin();
+    return;
+  }
+  try{
+    if(!window.Pi){alert('Open in Pi Browser');return;}
+    try{Pi.init({version:"2.0",sandbox:true});}catch(e){console.log('Pi init',e);}
+    Pi.authenticate(['username','payments'],function(p){console.log(p);}).then(a=>{
+      document.getElementById('piStatus').innerText='Logged in: '+a.user.username;
+      renderPositionDashboard();
+    }).catch(e=>{alert('Pi login — Testnet only');});
+  }catch(e){alert('Open in Pi Browser');}
+};
+document.getElementById('userPosition').addEventListener('change',()=>{
+  if(document.getElementById('piStatus').innerText.startsWith('Logged in:')) renderPositionDashboard();
+});
+function attachV18Navigation(){
+  const sectionIds={
+    "🛒 Developers Marketplace":"marketplace",
+    "🤖 AI Services":"ai-services",
+    "🧠 AI Contributors + 💻 Code Suggestions":"contributors",
+    "🛡️ AI Protection":"protection",
+    "🎬 Animated Videos + 🎙️ Voiceover":"video-voice",
+    "🎮 Battle Trivia":"battle",
+    "📊 Progress Tracker + Escrow":"progress",
+    "💡 Suggestions":"suggestions"
+  };
+  document.querySelectorAll('.v18-top .card h2').forEach(heading=>{
+    const id=sectionIds[heading.innerText.trim()];
+    if(id) heading.parentElement.id=id;
+  });
+}
+attachV18Navigation();
 </script></body></html>
